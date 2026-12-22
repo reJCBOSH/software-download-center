@@ -36,10 +36,7 @@ SoftwareDownloadCenter/
 │  ├─ generate-sample-data.mjs 重新生成示例数据（仅初始化/重置演示数据时使用，会清空目录，需加 --force）
 │  └─ generate-sample-pngs.ps1 渲染示例长图教程（仅初始化示例时使用）
 ├─ site-data/                 唯一的数据目录：开发、打包、部署共用这一份（无需拷来拷去）
-│  ├─ data/software.example.json 软件清单通用示例（提交到仓库）
-│  ├─ data/faq.example.json   联系方式与全局 FAQ 通用示例（提交到仓库）
-│  ├─ data/software.json      实际软件清单（已忽略，需由示例复制后修改）
-│  ├─ data/faq.json           实际联系方式与 FAQ（已忽略，需由示例复制后修改）
+│  ├─ data/.gitkeep          数据目录占位；software.json / faq.json 由使用者自行创建，不提交仓库
 │  └─ software/               软件安装包与教程目录（Git 中只保留 .gitkeep 占位）
 │     └─ <软件id>/            每款软件一个文件夹，放它的安装包/压缩包 + 教程（PDF / 长图）
 │                             （不需要图标文件，页面自动显示软件名首字）
@@ -69,9 +66,9 @@ site-data/software/dingtalk/
 
 远端仓库：<https://github.com/reJCBOSH/software-download-center.git>（默认分支 `master`）。
 
-- **纳入版本管理**：`src/`、`public/`、`scripts/`、`deploy/`、根目录配置、`README.md`、`site-data/data/software.example.json`、`site-data/data/faq.example.json`，以及 `site-data/software/.gitkeep`。
-- **已忽略，不提交推送**：`node_modules/`、`dist/`、`release/`、`.env`、实际运行的 `site-data/data/software.json` 与 `site-data/data/faq.json`，以及 `site-data/software/` 下的所有安装包与教程子文件夹。
-- 拉取仓库后首次使用，请先由示例复制出实际数据文件（见下文「本地开发」）；安装包和教程文件只保存在本地与部署服务器，需要另行拷贝或同步到 `site-data/software/<软件id>/`。
+- **纳入版本管理**：`src/`、`public/`、`scripts/`、`deploy/`、根目录配置、`README.md`，以及 `site-data/data/.gitkeep`、`site-data/software/.gitkeep`。
+- **已忽略，不提交推送**：`node_modules/`、`dist/`、`release/`、`.env`，`site-data/data/` 下的所有 JSON 数据文件，以及 `site-data/software/` 下的所有安装包与教程子文件夹。
+- 拉取仓库后首次使用，请按「七、数据文件初始化（自行创建）」自行创建 `software.json` 与 `faq.json`，并把实际安装包和教程放入 `site-data/software/<软件id>/`。
 
 ```bash
 git add -A
@@ -85,17 +82,11 @@ git push
 
 环境要求：Node.js 22+、pnpm 12+（本项目使用 `pnpm`）。
 
-首次拉取仓库后，先把通用示例复制为本地实际数据文件（仓库不提交实际 JSON）：
+首次拉取仓库后，需要自行创建数据文件（仓库不提交任何实际 JSON 数据）：
 
-```bash
-cp site-data/data/software.example.json site-data/data/software.json
-cp site-data/data/faq.example.json site-data/data/faq.json
-# Windows PowerShell 可用：
-# Copy-Item site-data/data/software.example.json site-data/data/software.json
-# Copy-Item site-data/data/faq.example.json site-data/data/faq.json
-```
-
-再按需把安装包与教程放入 `site-data/software/<软件id>/`，并修改实际 JSON 中的站点名称、软件清单与联系方式。
+1. 创建 `site-data/data/software.json`（软件清单、分类、站点信息），最小示例见「七、数据文件初始化（自行创建）」。
+2. 创建 `site-data/data/faq.json`（联系方式与全局 FAQ），最小示例同样见第七节。
+3. 按需把安装包与教程放入 `site-data/software/<软件id>/`，并在 `software.json` 中填写对应的软件名称与路径。
 
 ```bash
 pnpm install          # 安装依赖
@@ -307,7 +298,7 @@ pnpm run check        # 校验字段、路径、文件是否存在以及 sizeByt
 
 ## 六、常见问题
 
-- **首页提示「软件列表加载失败」**：确认 `site-data/data/software.json` 已由示例复制生成且为合法 JSON（`${DATA_DIR}/data/software.json`），`docker compose logs` 查看 Nginx 是否有权限报错。
+- **首页提示「软件列表加载失败」**：确认已按第七节自行创建 `site-data/data/software.json` 且为合法 JSON（`${DATA_DIR}/data/software.json`），`docker compose logs` 查看 Nginx 是否有权限报错。
 - **改了 JSON 刷新没变化**：确认改的是项目里的 `site-data/data/software.json`（Docker 方式还要确认 `.env` 的 `DATA_DIR` 指向该目录），并确认挂载路径正确：`docker compose exec software-download-center ls /usr/share/nginx/html/data`。
 - **下载按钮点击后页面直接打开文件而不是下载**：多为 Nginx 未加载本项目的 `nginx.conf`；确认 Dockerfile 构建时已把 `nginx.conf` 拷到 `/etc/nginx/conf.d/default.conf`。
 - **PDF 预览区域空白**：部分精简系统缺少内置 PDF 插件，使用教程右上角「新窗口打开」或「下载 PDF」即可。
@@ -331,14 +322,99 @@ pnpm run check        # 校验字段、路径、文件是否存在以及 sizeByt
   - `favicon.svg`：浏览器标签页图标
 - 示例长图教程（`scripts/generate-sample-pngs.ps1`）的生成配色已同步为「帆与浪」V2.2 主题；已有占位截图待替换真实教程时一并替换
 
-## 七、示例数据与初始化说明
+## 七、数据文件初始化（自行创建）
 
-仓库只提交 `site-data/data/software.example.json` 与 `site-data/data/faq.example.json` 两份通用样本；实际使用的 `software.json`、`faq.json`、`site-data/software/` 下的安装包与教程文件均不提交。
+仓库**不包含任何实际使用的 JSON 数据文件**，`site-data/data/*.json` 与 `site-data/software/` 下的安装包、教程均已加入 `.gitignore`。首次使用请自行创建 `site-data/data/software.json` 与 `site-data/data/faq.json`，字段含义可结合第 5.2 节填写。
 
-- 示例软件包含 10 款常见办公软件（钉钉、企业微信、WPS Office、腾讯文档、腾讯会议、Google Chrome、7-Zip、搜狗输入法、向日葵远程控制、火绒安全软件），站点名称与联系方式均为通用占位内容
-- 示例 `faq.example.json` 中的电话、邮箱为占位信息，请复制为 `faq.json` 后改为公司实际联系方式
-- 示例 `software.example.json` 引用的安装包、教程文件需要自行放入 `site-data/software/<软件id>/`；文件缺失时 `pnpm run check` 会逐条列出
-- 占位安装包（`.exe` / `.zip`）和示例教程（`install-guide.*`、`settings-guide.*`）都不是真实文件，上线前请替换为真实安装包与教程，并把 `download.sizeBytes` 改成实际大小（如 `"128 MB"`）
-- 不再需要图标文件：示例 JSON 不含 `icon` 字段，页面自动用软件名首字显示图标（如“钉钉”→ 钉、“WPS Office”→ W）
-- 替换完真实文件后执行 `pnpm run check` 复查
-- 如需用脚本重新灌一份示例数据（会重新生成 `site-data/data/software.json`、`faq.json` 并覆盖示例目录，真实文件会被删除），执行 `node scripts/generate-sample-data.mjs --force`，再执行 `pwsh -File scripts/generate-sample-pngs.ps1` 生成长图
+### 7.1 创建 `site-data/data/software.json`
+
+最小示例（可直接复制后按实际软件修改）：
+
+```json
+{
+  "site": {
+    "brand": "示例公司",
+    "title": "软件下载中心",
+    "subtitle": "常用办公软件统一入口：快速下载、自助安装、按步骤完成设置",
+    "notice": ""
+  },
+  "categories": [
+    { "id": "office", "name": "办公协作", "icon": "💬", "description": "即时通讯与协同办公" },
+    { "id": "browser", "name": "浏览器", "icon": "🌐", "description": "网页浏览" }
+  ],
+  "apps": [
+    {
+      "id": "demo-app",
+      "name": "示例软件",
+      "category": "office",
+      "summary": "一句话说明这款软件的主要用途。",
+      "order": 1,
+      "download": {
+        "label": "示例软件 Windows 版（64 位）",
+        "kind": "installer",
+        "file": "software/demo-app/DemoApp_1.0.0_x64.exe",
+        "version": "1.0.0",
+        "updatedAt": "2026-01-01",
+        "sizeBytes": "128 MB",
+        "note": "下载完成后双击运行，按安装向导提示完成安装"
+      },
+      "installTutorial": {
+        "type": "pdf",
+        "src": "software/demo-app/install-guide.pdf"
+      },
+      "settingsTutorial": {
+        "type": "image",
+        "src": "software/demo-app/settings-guide.png"
+      },
+      "faqs": [
+        { "question": "安装后打不开怎么办？", "answer": "请确认已按安装教程完成安装，仍有问题请联系 IT 支持。" }
+      ]
+    }
+  ]
+}
+```
+
+对应的文件目录示例：
+
+```
+site-data/
+├─ data/
+│  ├─ software.json
+│  └─ faq.json
+└─ software/
+   └─ demo-app/
+      ├─ DemoApp_1.0.0_x64.exe      ← 实际安装包（或 .zip/.7z/.rar 压缩包）
+      ├─ install-guide.pdf          ← 安装教程（PDF 或长图 PNG/JPG/WebP）
+      └─ settings-guide.png         ← 设置教程
+```
+
+### 7.2 创建 `site-data/data/faq.json`
+
+最小示例：
+
+```json
+{
+  "contacts": [
+    {
+      "name": "IT 支持 · 服务台",
+      "role": "工作日 09:00–18:00",
+      "phone": "内线 8001",
+      "email": "it-support@example.com",
+      "remark": "报障时请说明软件名称与报错截图"
+    }
+  ],
+  "faqs": [
+    {
+      "question": "下载后双击安装包没有反应怎么办？",
+      "answer": "先右键选择「以管理员身份运行」；仍无法安装请联系 IT 支持。"
+    }
+  ]
+}
+```
+
+### 7.3 检查与替换
+
+- 安装包、教程文件的实际文件名需与 JSON 中 `download.file`、`installTutorial.src`、`settingsTutorial.src` 保持一致；文件缺失时 `pnpm run check` 会逐条列出
+- 图标一般不需要准备，页面会自动用软件名首字显示（如“钉钉”→ 钉）；如需专属图标，在对应软件文件夹放图片并填写 `icon` 字段
+- 替换完真实文件后，把 `download.sizeBytes` 改为实际大小（如 `"128 MB"`），再执行 `pnpm run check` 复查
+- 如需快速生成一份演示数据（会重新生成 `site-data/data/software.json`、`faq.json` 并覆盖示例目录，原有文件会被删除），执行 `node scripts/generate-sample-data.mjs --force`，再执行 `pwsh -File scripts/generate-sample-pngs.ps1` 生成长图
