@@ -10,6 +10,7 @@ const lightboxOpen = ref(false)
 const src = computed(() => assetUrl(props.tutorial.src))
 const isPdf = computed(() => props.tutorial.type === 'pdf')
 const fname = computed(() => fileName(props.tutorial.src))
+const label = computed(() => props.heading || '教程')
 // 浏览器内置 PDF 阅读器：隐藏自带的缩略图/下载工具栏干扰，保留翻页与缩放
 const pdfSrc = computed(() => `${src.value}#toolbar=1&navpanes=0&view=FitH`)
 </script>
@@ -19,7 +20,6 @@ const pdfSrc = computed(() => `${src.value}#toolbar=1&navpanes=0&view=FitH`)
     <div class="tutorial-head">
       <span class="bar" aria-hidden="true"></span>
       <h2 v-if="heading">{{ heading }}</h2>
-      <span class="tutorial-file" :title="tutorial.title">{{ tutorial.title }}</span>
       <div v-if="isPdf" class="tutorial-actions">
         <a class="btn btn-outline btn-sm" :href="src" target="_blank" rel="noopener">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -48,21 +48,21 @@ const pdfSrc = computed(() => `${src.value}#toolbar=1&navpanes=0&view=FitH`)
 
     <!-- PDF 内嵌预览 -->
     <div v-if="isPdf" class="pdf-wrap">
-      <iframe :src="pdfSrc" :title="tutorial.title" class="pdf-frame" loading="lazy"></iframe>
+      <iframe :src="pdfSrc" :title="label" class="pdf-frame" loading="lazy"></iframe>
     </div>
 
     <!-- 长图直接展示，点击放大 -->
     <div v-else class="img-wrap">
       <img
         :src="src"
-        :alt="tutorial.title"
+        :alt="label"
         class="tutorial-img"
         loading="lazy"
         @click="lightboxOpen = true"
       />
     </div>
 
-    <ImageLightbox :open="lightboxOpen" :src="src" :alt="tutorial.title" @close="lightboxOpen = false" />
+    <ImageLightbox :open="lightboxOpen" :src="src" :alt="label" @close="lightboxOpen = false" />
   </div>
 </template>
 
@@ -93,17 +93,6 @@ const pdfSrc = computed(() => `${src.value}#toolbar=1&navpanes=0&view=FitH`)
   font-weight: 700;
   color: var(--ink);
   line-height: 1.4;
-}
-
-.tutorial-file {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: 16px;
-  font-weight: 600;
-  color: var(--ink-soft);
 }
 
 .tutorial-actions {
@@ -158,9 +147,6 @@ const pdfSrc = computed(() => `${src.value}#toolbar=1&navpanes=0&view=FitH`)
   }
   .tutorial-head h2 {
     font-size: 17px;
-  }
-  .tutorial-file {
-    font-size: 13px;
   }
   .tutorial-actions {
     gap: 6px;

@@ -20,7 +20,6 @@ export interface DownloadItem {
 }
 
 export interface TutorialItem {
-  title: string
   type: TutorialType
   /** 相对站点根目录的路径，如 software/dingtalk/install-guide.pdf（与安装包放在同一软件文件夹） */
   src: string

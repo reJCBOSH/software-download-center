@@ -194,7 +194,6 @@ let tutorialCount = 0
     }
     const at = `${name} ${key}`
     tutorialCount++
-    if (!isStr(t.title)) err(`${at}：缺少 title`)
     if (!['pdf', 'image'].includes(t.type)) {
       err(`${at}：type 只能是 pdf 或 image`)
       continue
@@ -229,6 +228,7 @@ const softwareDir = path.join(dir, 'software')
 if (fs.existsSync(softwareDir)) {
   const walk = (d) => {
     for (const entry of fs.readdirSync(d, { withFileTypes: true })) {
+      if (entry.name.startsWith('.')) continue
       const full = path.join(d, entry.name)
       if (entry.isDirectory()) walk(full)
       else if (!referencedFiles.has(path.relative(dir, full).replace(/\\/g, '/'))) {

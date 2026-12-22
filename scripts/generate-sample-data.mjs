@@ -462,7 +462,6 @@ for (const d of appDefs) {
     })
   }
   installTutorial = {
-    title: d.install.title,
     type: d.install.type === 'pdf' ? 'pdf' : 'image',
     src: iFile,
   }
@@ -482,7 +481,6 @@ for (const d of appDefs) {
       })
     }
     settingsTutorial = {
-      title: d.settings.title,
       type: d.settings.type === 'pdf' ? 'pdf' : 'image',
       src: sFile,
     }

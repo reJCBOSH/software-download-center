@@ -60,12 +60,10 @@
         "note": "下载完成后双击运行，按安装向导提示选择安装目录并完成安装"
       },
       "installTutorial": {
-        "title": "钉钉安装教程（PDF）",
         "type": "pdf",
         "src": "software/dingtalk/install-guide.pdf"
       },
       "settingsTutorial": {
-        "title": "钉钉首次设置长图教程",
         "type": "image",
         "src": "software/dingtalk/settings-guide.png"
       },
@@ -81,36 +79,20 @@
       ]
     },
     {
-      "id": "wecom",
-      "name": "企业微信",
+      "id": "wechat",
+      "name": "微信",
       "category": "office",
-      "summary": "公司对外客户联系与内部沟通工具，可与企业微信客户群、审批和会议互通。",
+      "summary": "微信，超过10亿人使用，能够通过网络给好友发送文字消息、表情和图片，还可以传送文件，与朋友视频聊天，让你的沟通更方便。 并提供有多种语言界面。",
       "order": 2,
       "download": {
-        "label": "企业微信 Windows 版（64 位）",
+        "label": "微信 4.2.1 for Windows",
         "kind": "installer",
-        "file": "software/wecom/WeCom_4.1.30_x64.exe",
-        "version": "4.1.30",
-        "sizeBytes": "229 B",
-        "updatedAt": "2026-12-02",
-        "note": "下载完成后双击运行，点击「立即安装」即可，默认安装到 C 盘"
-      },
-      "installTutorial": {
-        "title": "企业微信安装教程（PDF）",
-        "type": "pdf",
-        "src": "software/wecom/install-guide.pdf"
-      },
-      "settingsTutorial": {
-        "title": "企业微信首次设置长图教程",
-        "type": "image",
-        "src": "software/wecom/settings-guide.png"
-      },
-      "faqs": [
-        {
-          "question": "登录后看不到内部通讯录？",
-          "answer": "请确认已通过管理员发送的邀请加入企业，并联系信息部核实账号是否已开通对应部门权限。"
-        }
-      ]
+        "file": "software/wechat/WeChatWin_4.2.1.exe",
+        "version": "4.2.1",
+        "sizeBytes": "247 MB",
+        "updatedAt": "2026-11-24",
+        "note": ""
+      }
     },
     {
       "id": "wps",
@@ -128,12 +110,10 @@
         "note": "下载完成后双击运行，建议点击「自定义安装」把安装位置改到 D 盘"
       },
       "installTutorial": {
-        "title": "WPS Office 安装教程（PDF）",
         "type": "pdf",
         "src": "software/wps/install-guide.pdf"
       },
       "settingsTutorial": {
-        "title": "WPS Office 首次设置长图教程",
         "type": "image",
         "src": "software/wps/settings-guide.png"
       },
@@ -160,12 +140,10 @@
         "note": "下载完成后双击运行，按提示完成安装并用微信扫码登录"
       },
       "installTutorial": {
-        "title": "腾讯文档安装长图教程",
         "type": "image",
         "src": "software/tencent-docs/install-guide.png"
       },
       "settingsTutorial": {
-        "title": "腾讯文档同步设置长图教程",
         "type": "image",
         "src": "software/tencent-docs/settings-guide.png"
       },
@@ -187,12 +165,10 @@
         "note": "下载完成后双击运行，按提示完成安装；首次入会前建议先测试麦克风与摄像头"
       },
       "installTutorial": {
-        "title": "腾讯会议安装教程（PDF）",
         "type": "pdf",
         "src": "software/tencent-meeting/install-guide.pdf"
       },
       "settingsTutorial": {
-        "title": "腾讯会议音视频设置长图教程",
         "type": "image",
         "src": "software/tencent-meeting/settings-guide.png"
       },
@@ -219,12 +195,10 @@
         "note": "离线完整安装包，下载完成后双击自动完成安装，无需联网下载组件"
       },
       "installTutorial": {
-        "title": "Chrome 安装教程（PDF）",
         "type": "pdf",
         "src": "software/chrome/install-guide.pdf"
       },
       "settingsTutorial": {
-        "title": "Chrome 首次设置长图教程",
         "type": "image",
         "src": "software/chrome/settings-guide.png"
       },
@@ -251,12 +225,10 @@
         "note": "绿色免安装版：下载后解压到任意目录（建议 D:\\Tools\\7-Zip），双击 7zFM.exe 即可使用"
       },
       "installTutorial": {
-        "title": "7-Zip 解压使用长图教程",
         "type": "image",
         "src": "software/7zip/install-guide.png"
       },
       "settingsTutorial": {
-        "title": "7-Zip 常用设置长图教程",
         "type": "image",
         "src": "software/7zip/settings-guide.png"
       },
@@ -283,12 +255,10 @@
         "note": "下载完成后双击运行，安装时请取消勾选「设为默认浏览器主页」等捆绑选项"
       },
       "installTutorial": {
-        "title": "搜狗输入法安装长图教程",
         "type": "image",
         "src": "software/sogou-pinyin/install-guide.png"
       },
       "settingsTutorial": {
-        "title": "搜狗输入法设置教程（PDF）",
         "type": "pdf",
         "src": "software/sogou-pinyin/settings-guide.pdf"
       },
@@ -311,12 +281,10 @@
         "unzipPassword": "sdc@2026"
       },
       "installTutorial": {
-        "title": "向日葵解压安装长图教程",
         "type": "image",
         "src": "software/sunlogin/install-guide.png"
       },
       "settingsTutorial": {
-        "title": "向日葵安全设置长图教程",
         "type": "image",
         "src": "software/sunlogin/settings-guide.png"
       },
@@ -343,12 +311,10 @@
         "note": "下载完成后双击运行，按提示完成安装后建议立即进行一次全盘查杀"
       },
       "installTutorial": {
-        "title": "火绒安全软件安装教程（PDF）",
         "type": "pdf",
         "src": "software/huorong/install-guide.pdf"
       },
       "settingsTutorial": {
-        "title": "火绒安全软件设置长图教程",
         "type": "image",
         "src": "software/huorong/settings-guide.png"
       },
