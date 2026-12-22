@@ -170,10 +170,11 @@ onBeforeUnmount(() => {
 
 /* ---------- 头部卡片 ---------- */
 .app-hero {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-  padding: 26px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, 460px);
+  gap: 32px;
+  align-items: center;
+  padding: 28px;
   background:
     radial-gradient(520px 240px at 92% -10%, rgba(239, 244, 249, 0.16), transparent 70%),
     repeating-radial-gradient(circle at 104% 128%, transparent 0 28px, rgba(239, 244, 249, 0.06) 28px 29px),
@@ -197,13 +198,15 @@ onBeforeUnmount(() => {
   position: relative;
   z-index: 1;
   width: 100%;
-  max-width: 860px;
+  justify-self: end;
+}
+
+.hero-download :deep(.dl-full) {
+  padding: 16px;
 }
 
 .hero-download :deep(.dl-btn) {
-  width: auto;
-  min-width: 220px;
-  align-self: flex-start;
+  width: 100%;
 }
 
 .app-hero::after {
@@ -390,6 +393,10 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 960px) {
+  .app-hero {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
   .detail-grid {
     grid-template-columns: 1fr;
   }
@@ -403,9 +410,6 @@ onBeforeUnmount(() => {
   .hero-top {
     flex-direction: column;
     gap: 14px;
-  }
-  .hero-download :deep(.dl-btn) {
-    width: 100%;
   }
   .hero-icon {
     width: 72px;
