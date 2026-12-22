@@ -169,8 +169,7 @@ let tutorialCount = 0
         }
       }
       if (d.updatedAt && !DATE_RE.test(d.updatedAt)) warn(`${at}：updatedAt 建议使用 YYYY-MM-DD 格式`)
-      if (d.unzipPassword !== undefined && typeof d.unzipPassword !== 'string') err(`${at}：unzipPassword 应为字符串`)
-
+      
       if (d.sizeBytes === undefined || d.sizeBytes === null || d.sizeBytes === '') {
         err(`${at}：缺少 sizeBytes（请填写带单位的字符串，如 "128 MB" 或 "356 KB"）`)
       } else if (typeof d.sizeBytes !== 'string') {

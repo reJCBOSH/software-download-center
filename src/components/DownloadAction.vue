@@ -5,7 +5,6 @@ import {
   assetUrl,
   downloadButtonText,
   downloadHint,
-  fileExt,
   fileName,
   formatSize,
   kindBadge,
@@ -22,7 +21,6 @@ const props = withDefaults(
 
 const href = computed(() => assetUrl(props.item.file))
 const name = computed(() => fileName(props.item.file))
-const ext = computed(() => fileExt(props.item.file).toUpperCase())
 const buttonText = computed(() => downloadButtonText(props.item))
 const hint = computed(() => downloadHint(props.item))
 const badge = computed(() => kindBadge(props.item))
@@ -37,7 +35,7 @@ const isArchiveLike = computed(() => badge.value !== '安装包')
     class="btn btn-primary btn-sm dl-compact"
     :href="href"
     :download="name"
-    :title="`${item.label}（${sizeText || ext}）`"
+    :title="sizeText ? `${item.label}（${sizeText}）` : item.label"
   >
     <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
       <path d="M12 3v11m0 0l-4.2-4.2M12 14l4.2-4.2M4.5 17.5v1.8c0 .7.5 1.2 1.2 1.2h12.6c.7 0 1.2-.5 1.2-1.2v-1.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
@@ -57,7 +55,6 @@ const isArchiveLike = computed(() => badge.value !== '安装包')
         <span v-if="item.version">版本 {{ item.version }}</span>
         <span v-if="sizeText">大小 {{ sizeText }}</span>
         <span v-if="item.updatedAt">更新于 {{ item.updatedAt }}</span>
-        <span>格式 {{ ext }}</span>
       </div>
     </div>
 

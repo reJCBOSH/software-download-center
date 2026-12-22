@@ -14,8 +14,6 @@ export interface DownloadItem {
   updatedAt?: string
   /** 下载提示；不填时按 kind 给出默认提示 */
   note?: string
-  /** 压缩包解压密码（可选） */
-  unzipPassword?: string
 }
 
 export interface TutorialItem {

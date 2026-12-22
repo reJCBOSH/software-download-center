@@ -369,8 +369,8 @@ const appDefs = [
     kind: 'archive',
     dlLabel: '向日葵远程控制 Windows 版（压缩包）',
     dlNote: '下载后请先解压压缩包，双击 SunloginClient.exe 按提示完成安装',
-    unzipPassword: 'sdc@2026',    install: { type: 'pdf', title: '向日葵解压安装使用教程', steps: [
-      { t: '下载并解压', d: '点击「下载压缩包」，下载完成后右键压缩包 →「全部解压缩」；如提示输入密码，请填写页面上显示的解压密码。' },
+    install: { type: 'pdf', title: '向日葵解压安装使用教程', steps: [
+      { t: '下载并解压', d: '点击「下载压缩包」，下载完成后右键压缩包 →「全部解压缩」。' },
       { t: '运行安装程序', d: '打开解压后的文件夹，双击 SunloginClient.exe，点击「立即安装」。' },
       { t: '等待安装完成', d: '安装完成后勾选「运行向日葵」，点击「完成」打开主界面。' },
       { t: '把识别码告诉 IT', d: '需要远程协助时，把主界面上的「本机识别码」和「验证码」发给IT 支持即可。' },
@@ -420,9 +420,7 @@ for (const d of appDefs) {
     version: d.version,
     sizeBytes: `${sizeBytes} B`,
     updatedAt: d.updatedAt,
-    note: d.dlNote,
-    ...(d.unzipPassword ? { unzipPassword: d.unzipPassword } : {}),
-  }
+    note: d.dlNote,}
 
   apps.push({
     id: d.id,
@@ -469,7 +467,7 @@ const faq = {
     },
     {
       question: '压缩包怎么打开？',
-      answer: '右键压缩包选择「全部解压缩」，或用 7-Zip 解压。绿色版解压后直接运行文件夹里的主程序即可；带密码的压缩包，解压密码会显示在软件详情页的下载按钮下方。',
+      answer: '右键压缩包选择「全部解压缩」，或用 7-Zip 解压。绿色版解压后直接运行文件夹里的主程序即可。',
     },
     {
       question: '安装时提示需要管理员权限或无法写入？',
