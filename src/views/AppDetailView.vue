@@ -107,19 +107,7 @@ onBeforeUnmount(() => {
             <section v-if="tutorial" id="tutorial" class="panel">
               <TutorialViewer :tutorial="tutorial" heading="使用教程" />
             </section>
-
-            </div>
-
-          <!-- 右侧边栏 -->
-          <aside class="detail-aside">
-            <div class="aside-card">
-              <div class="aside-help">
-                <p>安装或使用过程中遇到问题？</p>
-                <RouterLink to="/help" class="btn btn-outline btn-sm">联系 IT 支持</RouterLink>
-              </div>
-            </div>
-
-            </aside>
+          </div>
         </div>
       </template>
     </div>
@@ -253,11 +241,7 @@ onBeforeUnmount(() => {
 
 /* ---------- 布局 ---------- */
 .detail-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
-  gap: 24px;
   margin-top: 24px;
-  align-items: start;
 }
 
 .detail-main {
@@ -308,28 +292,6 @@ onBeforeUnmount(() => {
 }
 
 
-/* ---------- 侧栏 ---------- */
-.detail-aside {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-  min-width: 0;
-}
-
-.aside-card {
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 20px;
-  box-shadow: var(--shadow-xs);
-}
-
-.aside-help p {
-  font-size: 13px;
-  color: var(--ink-soft);
-  margin-bottom: 10px;
-}
-
 /* ---------- 返回顶部 ---------- */
 .back-top {
   position: fixed;
@@ -373,12 +335,6 @@ onBeforeUnmount(() => {
 .backtop-leave-to {
   opacity: 0;
   transform: translateY(8px);
-}
-
-@media (max-width: 960px) {
-  .detail-grid {
-    grid-template-columns: 1fr;
-  }
 }
 
 @media (max-width: 640px) {
