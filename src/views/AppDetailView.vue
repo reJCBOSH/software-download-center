@@ -76,31 +76,31 @@ onBeforeUnmount(() => {
           <span class="current">{{ app.name }}</span>
         </nav>
 
-        <!-- 软件头部 -->
+        <!-- 软件信息 -->
         <header class="app-hero">
-          <div class="hero-top">
-            <div class="hero-icon">
-              <img v-if="app.icon" :src="assetUrl(app.icon)" :alt="`${app.name} 图标`" width="76" height="76" />
-              <span v-else class="fallback">{{ app.name.slice(0, 1) }}</span>
-            </div>
-            <div class="hero-main">
-              <div class="hero-title-row">
-                <h1>{{ app.name }}</h1>
-              </div>
-              <p class="hero-summary">{{ app.summary }}</p>
-            </div>
+          <div class="hero-icon">
+            <img v-if="app.icon" :src="assetUrl(app.icon)" :alt="`${app.name} 图标`" width="76" height="76" />
+            <span v-else class="fallback">{{ app.name.slice(0, 1) }}</span>
           </div>
-
-          <!-- 下载（与顶部应用卡片合并） -->
-          <div v-if="app.download" id="download" class="hero-download">
-            <SiteNotice inline />
-            <DownloadAction :item="app.download" variant="full" />
+          <div class="hero-main">
+            <h1>{{ app.name }}</h1>
+            <p class="hero-summary">{{ app.summary }}</p>
           </div>
         </header>
 
         <div class="detail-grid">
           <!-- 左侧主内容 -->
           <div class="detail-main">
+            <!-- 下载 -->
+            <section v-if="app.download" id="download" class="panel download-panel">
+              <div class="download-head">
+                <span class="bar" aria-hidden="true"></span>
+                <h2>下载</h2>
+              </div>
+              <SiteNotice inline />
+              <DownloadAction :item="app.download" variant="full" />
+            </section>
+
             <!-- 使用教程 -->
             <section v-if="tutorial" id="tutorial" class="panel">
               <TutorialViewer :tutorial="tutorial" heading="使用教程" />
@@ -111,13 +111,12 @@ onBeforeUnmount(() => {
           <!-- 右侧边栏 -->
           <aside class="detail-aside">
             <div class="aside-card">
-              <div class="aside-help">
-                <p>安装或使用过程中遇到问题？</p>
-                <RouterLink to="/help" class="btn btn-outline btn-sm">联系 IT 支持</RouterLink>
-              </div>
+              <span class="aside-label">需要帮助？</span>
+              <p class="aside-title">安装或使用遇到问题</p>
+              <p class="aside-desc">可查看帮助中心，或直接联系 IT 支持获取远程协助。</p>
+              <RouterLink to="/help" class="btn btn-outline btn-sm">联系 IT 支持</RouterLink>
             </div>
-
-            </aside>
+          </aside>
         </div>
       </template>
     </div>
@@ -168,80 +167,37 @@ onBeforeUnmount(() => {
   color: var(--line);
 }
 
-/* ---------- 头部卡片 ---------- */
+/* ---------- 软件信息 ---------- */
 .app-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(360px, 460px);
-  gap: 32px;
-  align-items: center;
-  padding: 28px;
-  background:
-    radial-gradient(520px 240px at 92% -10%, rgba(239, 244, 249, 0.16), transparent 70%),
-    repeating-radial-gradient(circle at 104% 128%, transparent 0 28px, rgba(239, 244, 249, 0.06) 28px 29px),
-    linear-gradient(150deg, var(--world), var(--world-2));
-  color: #fff;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-sm);
-  position: relative;
-  overflow: hidden;
-}
-
-.hero-top {
   display: flex;
-  align-items: flex-start;
-  gap: 22px;
-  position: relative;
-  z-index: 1;
-}
-
-.hero-download {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  justify-self: end;
-}
-
-.hero-download :deep(.dl-full) {
-  padding: 16px;
-}
-
-.hero-download :deep(.dl-btn) {
-  width: 100%;
-}
-
-.app-hero::after {
-  content: '';
-  position: absolute;
-  right: -40px;
-  bottom: -50px;
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
-  border: 1px solid rgba(197, 214, 242, 0.22);
-  pointer-events: none;
+  align-items: center;
+  gap: 20px;
+  padding: 6px 2px 24px;
+  border-bottom: 1px solid var(--line);
 }
 
 .hero-icon {
   flex: none;
-  width: 92px;
-  height: 92px;
-  border-radius: 24px;
+  width: 82px;
+  height: 82px;
+  border-radius: 20px;
   background: #fff;
+  border: 1px solid var(--line);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 10px 24px rgba(7, 22, 46, 0.28);
+  box-shadow: var(--shadow-xs);
   overflow: hidden;
 }
 
 .hero-icon img {
-  width: 72px;
-  height: 72px;
+  width: 62px;
+  height: 62px;
   object-fit: contain;
 }
 
 .hero-icon .fallback {
-  font-size: 38px;
+  font-size: 34px;
   font-weight: 700;
   color: var(--world);
 }
@@ -251,41 +207,35 @@ onBeforeUnmount(() => {
   flex: 1;
 }
 
-.hero-title-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.hero-title-row h1 {
-  font-size: 28px;
+.hero-main h1 {
+  font-size: 30px;
   font-weight: 800;
   letter-spacing: 0.01em;
   line-height: 1.25;
+  color: var(--ink);
 }
-
 
 .hero-summary {
   margin-top: 8px;
-  color: rgba(239, 244, 249, 0.84);
-  font-size: 14.5px;
-  max-width: 720px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.7;
+  max-width: 780px;
 }
 
 /* ---------- 布局 ---------- */
 .detail-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
+  grid-template-columns: minmax(0, 1fr) 320px;
   gap: 24px;
-  margin-top: 24px;
+  margin-top: 22px;
   align-items: start;
 }
 
 .detail-main {
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: 20px;
   min-width: 0;
 }
 
@@ -296,6 +246,31 @@ onBeforeUnmount(() => {
   padding: 22px;
   box-shadow: var(--shadow-xs);
   scroll-margin-top: 88px;
+}
+
+.download-panel {
+  border-top: 3px solid var(--world);
+  padding-top: 20px;
+}
+
+.download-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.download-head .bar {
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--world);
+}
+
+.download-head h2 {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--ink);
 }
 
 .panel-title {
@@ -341,10 +316,26 @@ onBeforeUnmount(() => {
   box-shadow: var(--shadow-xs);
 }
 
-.aside-help p {
+.aside-label {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--world);
+  letter-spacing: 0.04em;
+}
+
+.aside-title {
+  margin-top: 8px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.aside-desc {
+  margin: 6px 0 14px;
   font-size: 13px;
-  color: var(--ink-soft);
-  margin-bottom: 10px;
+  line-height: 1.65;
+  color: var(--ink-mute);
 }
 
 /* ---------- 返回顶部 ---------- */
@@ -393,10 +384,6 @@ onBeforeUnmount(() => {
 }
 
 @media (max-width: 960px) {
-  .app-hero {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
   .detail-grid {
     grid-template-columns: 1fr;
   }
@@ -404,24 +391,28 @@ onBeforeUnmount(() => {
 
 @media (max-width: 640px) {
   .app-hero {
-    padding: 20px;
-    gap: 16px;
-  }
-  .hero-top {
-    flex-direction: column;
+    align-items: flex-start;
     gap: 14px;
+    padding: 4px 2px 20px;
   }
   .hero-icon {
-    width: 72px;
-    height: 72px;
-    border-radius: 18px;
+    width: 64px;
+    height: 64px;
+    border-radius: 16px;
   }
   .hero-icon img {
-    width: 56px;
-    height: 56px;
+    width: 48px;
+    height: 48px;
   }
-  .hero-title-row h1 {
+  .hero-icon .fallback {
+    font-size: 28px;
+  }
+  .hero-main h1 {
     font-size: 23px;
+  }
+  .hero-summary {
+    font-size: 14px;
+    margin-top: 6px;
   }
   .panel {
     padding: 16px;

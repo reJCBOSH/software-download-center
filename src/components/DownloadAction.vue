@@ -45,17 +45,24 @@ const isArchiveLike = computed(() => badge.value !== '安装包')
 
   <!-- 详情页完整下载条 -->
   <div v-else class="dl-full" :class="{ 'is-archive': isArchiveLike }">
-    <div class="dl-head">
+    <div class="dl-info">
       <div class="dl-title">
         <span class="dl-kind" :class="{ archive: isArchiveLike }">{{ badge }}</span>
         <strong>{{ item.label }}</strong>
       </div>
       <div class="dl-meta">
-        <span>文件名 {{ name }}</span>
-        <span v-if="item.version">版本 {{ item.version }}</span>
-        <span v-if="sizeText">大小 {{ sizeText }}</span>
-        <span v-if="item.updatedAt">更新于 {{ item.updatedAt }}</span>
+        <span><i>文件名</i><b>{{ name }}</b></span>
+        <span v-if="item.version"><i>版本</i><b>{{ item.version }}</b></span>
+        <span v-if="sizeText"><i>大小</i><b>{{ sizeText }}</b></span>
+        <span v-if="item.updatedAt"><i>更新于</i><b>{{ item.updatedAt }}</b></span>
       </div>
+      <p class="dl-hint">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
+          <path d="M12 10.8v5.4M12 7.6v.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        {{ hint }}
+      </p>
     </div>
 
     <a class="btn btn-primary btn-lg dl-btn" :href="href" :download="name">
@@ -64,14 +71,6 @@ const isArchiveLike = computed(() => badge.value !== '安装包')
       </svg>
       {{ buttonText }}
     </a>
-
-    <p class="dl-hint">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-        <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8" />
-        <path d="M12 10.8v5.4M12 7.6v.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-      </svg>
-      {{ hint }}
-    </p>
   </div>
 </template>
 
@@ -82,23 +81,17 @@ const isArchiveLike = computed(() => badge.value !== '安装包')
 }
 
 .dl-full {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 18px;
-  background: #fff;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 20px 24px;
 }
 
-.dl-full + .dl-full {
-  margin-top: 12px;
-}
-
-.dl-head {
+.dl-info {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 9px;
+  min-width: 0;
 }
 
 .dl-title {
@@ -106,7 +99,7 @@ const isArchiveLike = computed(() => badge.value !== '安装包')
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
-  font-size: 15px;
+  font-size: 16px;
   color: var(--navy-900);
 }
 
@@ -130,15 +123,33 @@ const isArchiveLike = computed(() => badge.value !== '安装包')
 .dl-meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px 14px;
+  gap: 6px 20px;
   font-size: 12.5px;
   color: var(--ink-mute);
   font-family: var(--font-mono);
   font-variant-numeric: tabular-nums;
 }
 
+.dl-meta span {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+}
+
+.dl-meta i {
+  font-style: normal;
+  color: var(--ink-mute);
+}
+
+.dl-meta b {
+  font-weight: 500;
+  color: var(--ink-soft);
+}
+
 .dl-btn {
-  width: 100%;
+  min-width: 196px;
+  height: 46px;
+  white-space: nowrap;
 }
 
 .dl-hint {
@@ -154,5 +165,15 @@ const isArchiveLike = computed(() => badge.value !== '安装包')
   flex: none;
   margin-top: 2px;
   color: var(--world);
+}
+
+@media (max-width: 640px) {
+  .dl-full {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .dl-btn {
+    width: 100%;
+  }
 }
 </style>
