@@ -240,7 +240,6 @@ pnpm run check        # 校验字段、路径、文件是否存在以及 sizeByt
 | `name` | 是 | 软件名称 |
 | `category` | 是 | 必须是 `categories` 中已有的 `id` |
 | `summary` | 是 | 一句话简介，显示在卡片和详情页 |
-| `version` / `updatedAt` | 否 | 版本号、更新日期（`YYYY-MM-DD`） |
 | `icon` | 否 | 一般不用填，页面自动用软件名首字显示图标；如需专属图标填同一软件文件夹内的路径，如 `software/dingtalk/icon.png` |
 | `order` | 否 | 排序权重，越小越靠前 |
 | `download` | 是 | 单个下载项对象 |

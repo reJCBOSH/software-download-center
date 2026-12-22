@@ -49,8 +49,6 @@
       "name": "钉钉",
       "category": "office",
       "summary": "企业即时通讯与协同办公平台，支持消息、审批、考勤、视频会议与云文档。",
-      "version": "7.6.20",
-      "updatedAt": "2026-12-01",
       "order": 1,
       "download": {
         "label": "钉钉 Windows 版（64 位）",
@@ -87,8 +85,6 @@
       "name": "企业微信",
       "category": "office",
       "summary": "公司对外客户联系与内部沟通工具，可与企业微信客户群、审批和会议互通。",
-      "version": "4.1.30",
-      "updatedAt": "2026-12-02",
       "order": 2,
       "download": {
         "label": "企业微信 Windows 版（64 位）",
@@ -121,8 +117,6 @@
       "name": "WPS Office",
       "category": "office",
       "summary": "国产办公套件，兼容 Word / Excel / PPT，支持 PDF 查看与编辑。",
-      "version": "12.1.0.18276",
-      "updatedAt": "2026-12-03",
       "order": 3,
       "download": {
         "label": "WPS Office 个人版（64 位）",
@@ -155,8 +149,6 @@
       "name": "腾讯文档",
       "category": "office",
       "summary": "在线协作文档桌面版，支持多人同时编辑表格、文档与收集表。",
-      "version": "3.6.2",
-      "updatedAt": "2026-12-04",
       "order": 4,
       "download": {
         "label": "腾讯文档 Windows 版（64 位）",
@@ -184,8 +176,6 @@
       "name": "腾讯会议",
       "category": "meeting",
       "summary": "视频会议工具，支持快速入会、屏幕共享与会议录制，适合远程沟通和线上培训。",
-      "version": "3.29.11",
-      "updatedAt": "2026-12-05",
       "order": 5,
       "download": {
         "label": "腾讯会议 Windows 版（64 位）",
@@ -218,8 +208,6 @@
       "name": "Google Chrome",
       "category": "browser",
       "summary": "Google 官方浏览器，兼容公司各类在线业务系统，运行稳定、加载速度快。",
-      "version": "131.0.6778.205",
-      "updatedAt": "2026-12-06",
       "order": 6,
       "download": {
         "label": "Google Chrome 离线安装包（64 位）",
@@ -252,8 +240,6 @@
       "name": "7-Zip",
       "category": "utility",
       "summary": "免费开源的高压缩率解压工具，支持 zip、7z、rar 等常见压缩格式。",
-      "version": "25.01",
-      "updatedAt": "2026-12-07",
       "order": 7,
       "download": {
         "label": "7-Zip 绿色压缩版（64 位）",
@@ -286,8 +272,6 @@
       "name": "搜狗输入法",
       "category": "utility",
       "summary": "常用中文拼音输入法，词库丰富，支持人名、专业术语和快捷短语。",
-      "version": "15.1.0",
-      "updatedAt": "2026-12-08",
       "order": 8,
       "download": {
         "label": "搜狗输入法 Windows 版（64 位）",
@@ -315,8 +299,6 @@
       "name": "向日葵远程控制",
       "category": "remote",
       "summary": "远程控制与远程协助工具，信息部可通过它远程帮你排查电脑问题。",
-      "version": "15.2.0",
-      "updatedAt": "2026-12-09",
       "order": 9,
       "download": {
         "label": "向日葵远程控制 Windows 版（压缩包）",
@@ -350,8 +332,6 @@
       "name": "火绒安全软件",
       "category": "security",
       "summary": "轻量安静的终端安全软件，提供病毒查杀、弹窗拦截与 U 盘防护。",
-      "version": "6.0.3.0",
-      "updatedAt": "2026-12-10",
       "order": 10,
       "download": {
         "label": "火绒安全软件（64 位完整安装包）",

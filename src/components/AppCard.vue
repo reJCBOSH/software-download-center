@@ -27,8 +27,8 @@ const iconUrl = computed(() => (props.app.icon ? assetUrl(props.app.icon) : ''))
         </div>
         <div class="card-sub">
           <span v-if="categoryName">{{ categoryName }}</span>
-          <span v-if="app.version">v{{ app.version }}</span>
-          <span v-if="app.updatedAt">{{ app.updatedAt }}</span>
+          <span v-if="download?.version">v{{ download.version }}</span>
+          <span v-if="download?.updatedAt">更新于 {{ download.updatedAt }}</span>
         </div>
       </div>
     </div>

@@ -504,8 +504,6 @@ for (const d of appDefs) {
     name: d.name,
     category: d.category,
     summary: d.summary,
-    version: d.version,
-    updatedAt: d.updatedAt,
     order: d.order,
     download,
     installTutorial,

@@ -50,7 +50,7 @@ const filteredApps = computed(() => {
   return apps.value.filter((a) => {
     if (activeCat.value !== 'all' && a.category !== activeCat.value) return false
     if (!kw) return true
-    const hay = [a.name, a.summary, a.version ?? '', categoryName(a.category)].join(' ').toLowerCase()
+    const hay = [a.name, a.summary, a.download?.version ?? '', categoryName(a.category)].join(' ').toLowerCase()
     return hay.includes(kw)
   })
 })

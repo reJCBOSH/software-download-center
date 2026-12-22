@@ -36,9 +36,7 @@ export interface SoftwareApp {
   name: string
   category: string
   summary: string
-  version?: string
   size?: string
-  updatedAt?: string
   /** 可选：自定义图标路径（如 software/dingtalk/icon.png）；不填则用软件名首字显示图标 */
   icon?: string
   /** 排序权重，越小越靠前 */

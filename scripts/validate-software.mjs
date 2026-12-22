@@ -136,7 +136,6 @@ let tutorialCount = 0
   else if (!categoryIds.has(app.category)) err(`${name}：category「${app.category}」未在 categories 中定义`)
   if (!isStr(app.summary)) err(`${name}：缺少 summary`)
   if (app.order !== undefined && typeof app.order !== 'number') err(`${name}：order 应为数字`)
-  if (app.updatedAt && !DATE_RE.test(app.updatedAt)) warn(`${name}：updatedAt 建议使用 YYYY-MM-DD 格式（当前：${app.updatedAt}）`)
   if (app.icon) {
     if (fileExists(app.icon, `${name} icon`) && appIdPrefix && !app.icon.replace(/\\/g, '/').startsWith(appIdPrefix)) {
       warn(`${name}：icon 建议放在该软件自己的文件夹里（${appIdPrefix}icon.png）；不想放图标可直接删除 icon 字段，页面会用软件名首字显示`)
