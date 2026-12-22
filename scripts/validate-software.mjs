@@ -27,7 +27,6 @@ const ARCHIVE_EXT = ['zip', '7z', 'rar']
 const KINDS = ['installer', 'portable', 'archive']
 const ID_RE = /^[a-z0-9][a-z0-9-]*$/
 const SIZE_RE = /^\d+(\.\d+)?\s*(B|KB|MB|GB|TB)$/i
-const DATE_RE = /^\d{4}-\d{2}-\d{2}$/
 
 const errors = []
 const warnings = []
@@ -168,8 +167,6 @@ let tutorialCount = 0
           }
         }
       }
-      if (d.updatedAt && !DATE_RE.test(d.updatedAt)) warn(`${at}：updatedAt 建议使用 YYYY-MM-DD 格式`)
-      
       if (d.sizeBytes === undefined || d.sizeBytes === null || d.sizeBytes === '') {
         err(`${at}：缺少 sizeBytes（请填写带单位的字符串，如 "128 MB" 或 "356 KB"）`)
       } else if (typeof d.sizeBytes !== 'string') {

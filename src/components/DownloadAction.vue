@@ -55,7 +55,6 @@ const isArchiveLike = computed(() => badge.value !== '安装包')
         <span>文件名 {{ name }}</span>
         <span v-if="item.version">版本 {{ item.version }}</span>
         <span v-if="sizeText">大小 {{ sizeText }}</span>
-        <span v-if="item.updatedAt">更新于 {{ item.updatedAt }}</span>
       </div>
       <p class="dl-hint">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">

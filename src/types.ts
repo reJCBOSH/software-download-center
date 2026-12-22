@@ -11,7 +11,6 @@ export interface DownloadItem {
   version?: string
   /** 文件大小的显示文本（字符串），由维护人员自行填写并标注单位，如 "128 MB"、"356 KB"、"860 B" */
   sizeBytes?: string
-  updatedAt?: string
   /** 下载提示；不填时按 kind 给出默认提示 */
   note?: string
 }
