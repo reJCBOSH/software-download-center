@@ -13,15 +13,7 @@ const { state, apps, categories } = useSoftware()
 const app = computed(() => apps.value.find((a) => a.id === String(route.params.id)))
 const category = computed(() => categories.value.find((c) => c.id === app.value?.category))
 
-const installTutorial = computed(() => app.value?.installTutorial ?? null)
-const settingsTutorial = computed(() => app.value?.settingsTutorial ?? null)
-
-const sections = computed(() => {
-  const list: { id: string; label: string }[] = [{ id: 'download', label: '下载' }]
-  if (installTutorial.value) list.push({ id: 'install-tutorials', label: '安装教程' })
-  if (settingsTutorial.value) list.push({ id: 'settings-tutorials', label: '设置教程' })
-  return list
-})
+const tutorial = computed(() => app.value?.tutorial ?? null)
 
 watch(
   [app, category],
@@ -111,14 +103,9 @@ onBeforeUnmount(() => {
               <DownloadAction :item="app.download" variant="full" />
             </section>
 
-            <!-- 安装教程 -->
-            <section v-if="installTutorial" id="install-tutorials" class="panel">
-              <TutorialViewer :tutorial="installTutorial" heading="安装教程" />
-            </section>
-
-            <!-- 设置教程 -->
-            <section v-if="settingsTutorial" id="settings-tutorials" class="panel">
-              <TutorialViewer :tutorial="settingsTutorial" heading="设置教程" />
+            <!-- 使用教程 -->
+            <section v-if="tutorial" id="tutorial" class="panel">
+              <TutorialViewer :tutorial="tutorial" heading="使用教程" />
             </section>
 
             </div>
@@ -126,15 +113,8 @@ onBeforeUnmount(() => {
           <!-- 右侧边栏 -->
           <aside class="detail-aside">
             <div class="aside-card">
-              <h3>本页导航</h3>
-              <ul class="toc">
-                <li v-for="s in sections" :key="s.id">
-                  <a :href="`#${s.id}`">{{ s.label }}</a>
-                </li>
-              </ul>
-
               <div class="aside-help">
-                <p>安装或设置过程中遇到问题？</p>
+                <p>安装或使用过程中遇到问题？</p>
                 <RouterLink to="/help" class="btn btn-outline btn-sm">联系 IT 支持</RouterLink>
               </div>
             </div>
@@ -344,41 +324,6 @@ onBeforeUnmount(() => {
   box-shadow: var(--shadow-xs);
 }
 
-.aside-card h3 {
-  font-size: 14px;
-  font-weight: 700;
-  color: var(--ink);
-  letter-spacing: 0.06em;
-  margin-bottom: 10px;
-}
-
-.toc {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.toc a {
-  display: block;
-  padding: 7px 10px;
-  border-radius: 8px;
-  font-size: 14px;
-  color: var(--ink-soft);
-  border-left: 3px solid transparent;
-}
-
-.toc a:hover {
-  background: var(--paper);
-  color: var(--world);
-  border-left-color: var(--world);
-}
-
-.aside-help {
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px dashed var(--line);
-}
-
 .aside-help p {
   font-size: 13px;
   color: var(--ink-soft);
@@ -433,17 +378,6 @@ onBeforeUnmount(() => {
 @media (max-width: 960px) {
   .detail-grid {
     grid-template-columns: 1fr;
-  }
-  .toc {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-  .toc a {
-    border-left: 0;
-    background: var(--paper);
-    padding: 5px 12px;
-    border-radius: 999px;
-    font-size: 13px;
   }
 }
 

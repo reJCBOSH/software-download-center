@@ -35,7 +35,7 @@ export function downloadHint(d: DownloadItem): string {
   if (d.note) return d.note
   const k = resolveKind(d)
   if (k === 'portable') return '绿色免安装，下载后解压即可使用'
-  if (k === 'archive') return '下载后请先解压，再按安装教程操作'
+  if (k === 'archive') return '下载后请先解压，再按使用教程操作'
   return '下载完成后双击运行，按安装向导提示完成安装'
 }
 

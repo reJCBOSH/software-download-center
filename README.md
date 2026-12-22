@@ -7,7 +7,7 @@
 - 运行形态：纯静态站点，无后端、无数据库；Nginx（Docker 或原生）托管，数据与安装包通过目录挂载
 - 访问方式：内网免登录，默认端口 **18088**（`http://服务器IP:18088`）
 - 兼容内容：Windows 安装包（`.exe` / `.msi`）与压缩包（`.zip` / `.7z` / `.rar`，含绿色免安装版 / 需解压安装版）
-- 教程形式：PDF（页面内嵌预览 + 新窗口 + 下载）与长图（直接展示、点击放大）
+- 教程形式：统一为 PDF 使用教程（页面内嵌预览 + 新窗口打开 + 下载 PDF）
 
 ---
 
@@ -16,7 +16,7 @@
 | 页面 | 路径 | 说明 |
 |---|---|---|
 | 软件首页 | `/` | 顶部栏（标题 + 搜索框）、使用提醒（不可关闭，位于搜索栏与分类栏之间）、带图标的分类标签（点击筛选、再点取消）、软件卡片网格（显示分类、版本、更新时间、简介与下载按钮） |
-| 软件详情 | `/app/:id` | 顶部应用卡片（软件名 + 简介）、下载面板（内嵌使用提醒与单个下载项，自动区分安装包/压缩包文案与提示）、安装教程 / 设置教程（栏目标题与操作按钮同一行，下方卡片只展示内容）、右侧本页导航；页面滚动后右下角提供「返回顶部」按钮 |
+| 软件详情 | `/app/:id` | 顶部应用卡片（软件名 + 简介）、下载面板（内嵌使用提醒与单个下载项，自动区分安装包/压缩包文案与提示）、安装教程 / 设置教程已合并为单个「使用教程」（栏目标题与操作按钮同一行，下方卡片只展示 PDF 内容）；右侧仅保留联系 IT 支持入口；页面滚动后右下角提供「返回顶部」按钮 |
 | 帮助中心 | `/help` | IT 联系方式卡片、全局常见问题 |
 | 404 | 任意未知路径 | 返回首页引导 |
 
@@ -34,11 +34,10 @@ SoftwareDownloadCenter/
 │  ├─ validate-software.mjs   数据校验脚本（pnpm run check）
 │  ├─ assemble-release.mjs    静态打包脚本（pnpm run pack），组装 release/ 发布目录
 │  ├─ generate-sample-data.mjs 重新生成示例数据（仅初始化/重置演示数据时使用，会清空目录，需加 --force）
-│  └─ generate-sample-pngs.ps1 渲染示例长图教程（仅初始化示例时使用）
 ├─ site-data/                 唯一的数据目录：开发、打包、部署共用这一份（无需拷来拷去）
 │  ├─ data/.gitkeep          数据目录占位；software.json / faq.json 由使用者自行创建，不提交仓库
 │  └─ software/               软件安装包与教程目录（Git 中只保留 .gitkeep 占位）
-│     └─ <软件id>/            每款软件一个文件夹，放它的安装包/压缩包 + 教程（PDF / 长图）
+│     └─ <软件id>/            每款软件一个文件夹，放它的安装包/压缩包 + 使用教程 PDF
 │                             （不需要图标文件，页面自动显示软件名首字）
 ├─ .gitignore                 Git 忽略规则（依赖、构建产物、环境变量、安装包子文件夹）
 ├─ deploy/nginx-standalone.conf 原生 Nginx 独立部署配置（不依赖 Docker，监听 18088）
@@ -56,8 +55,7 @@ SoftwareDownloadCenter/
 ```
 site-data/software/dingtalk/
 ├─ DingTalk_7.6.20_x64.exe     ← 安装包（或 .zip/.7z/.rar 压缩包），文件名建议保留官方原名
-├─ install-guide.pdf            ← 安装教程（PDF 或长图 PNG/JPG，文件名自定，建议加前缀区分）
-└─ settings-guide.png           ← 设置教程
+└─ tutorial.pdf                 ← 使用教程（仅支持 PDF，文件名自定）
 ```
 
 图标：**一般不需要准备图标文件**，不配置 `icon` 时页面会自动取软件名称的第一个字显示（如“钉钉”→ 钉）；如某款软件确实想用专属图标，把图片放进该软件文件夹并写 `"icon": "software/dingtalk/icon.png"` 即可（可选，支持 png/svg/jpg/webp）。
@@ -121,7 +119,7 @@ pnpm run pack
 release/
 ├─ index.html, assets/, brand/ …   ← 前端构建产物
 ├─ data/                           ← software.json、faq.json
-└─ software/<软件id>/              ← 每款一个文件夹：安装包/压缩包 + 教程 PDF/长图
+└─ software/<软件id>/              ← 每款一个文件夹：安装包/压缩包 + 使用教程 PDF
 ```
 
 `release/` 就是完整的站点根目录，**整个目录上传到服务器即可**，服务器不需要安装 Node.js。
@@ -210,7 +208,7 @@ docker compose up -d --build
 
 1. 在 `site-data/software/` 下建一个以软件 `id` 命名的文件夹（如 `site-data/software/dingtalk/`），后面所有文件都放进去。
 2. 把安装包/压缩包放进该文件夹，文件名建议带版本号，例如 `DingTalk_7.7.0_x64.exe`。
-3. 把安装教程、设置教程（PDF 或长图 PNG/JPG/WebP）也放进同一个文件夹，例如 `install-guide.pdf`、`settings-guide.png`（教程文件不会出现在下载按钮里，文件名只需自己能分清即可，避免与安装包重名）。
+3. 把使用教程 PDF 也放进同一个文件夹，例如 `tutorial.pdf`（教程文件不会出现在下载按钮里，文件名只需自己能分清即可，避免与安装包重名）。
 4. 图标一般不需要：不填 `icon` 时页面自动用软件名首字显示；确实想要专属图标就放一张 `icon.png` 到同一文件夹，并写 `"icon": "software/dingtalk/icon.png"`。
 5. 编辑 `site-data/data/software.json` 对应条目：`download.file` 和教程 `src` 都写成 `software/<软件id>/<文件名>`；`download.sizeBytes` 写成带单位的字符串，如 `"128 MB"`、`"356 KB"`（页面上原样显示，想显示成什么就写什么）；新增软件可直接复制一份现有条目再改。
 6. 校验字段与文件是否齐全（在项目目录执行）：
@@ -247,7 +245,7 @@ pnpm run check        # 校验字段、路径、文件是否存在以及 sizeByt
 | `icon` | 否 | 一般不用填，页面自动用软件名首字显示图标；如需专属图标填同一软件文件夹内的路径，如 `software/dingtalk/icon.png` |
 | `order` | 否 | 排序权重，越小越靠前 |
 | `download` | 是 | 单个下载项对象 |
-| `installTutorial` / `settingsTutorial` | 否 | 单个教程对象 `{ type, src }` |
+| `tutorial` | 否 | 单个使用教程对象，仅支持 PDF：`{ src }` |
 
 下载项 `download`：
 
@@ -267,14 +265,13 @@ pnpm run check        # 校验字段、路径、文件是否存在以及 sizeByt
 |---|---|---|
 | `installer` | 下载安装包 | 下载完成后双击运行，按安装向导提示完成安装 |
 | `portable` | 下载压缩包（绿色版） | 绿色免安装，下载后解压即可使用 |
-| `archive` | 下载压缩包 | 下载后请先解压，再按安装教程操作 |
+| `archive` | 下载压缩包 | 下载后请先解压，再按使用教程操作 |
 
-教程项 `installTutorial` / `settingsTutorial`：
+教程项 `tutorial`：
 
 | 字段 | 说明 |
 |---|---|
-| `type` | `pdf` 或 `image` |
-| `src` | 与软件安装包同文件夹的相对路径，如 `software/dingtalk/install-guide.pdf` 或 `software/dingtalk/install-guide.png`；`image` 支持 `.png/.jpg/.jpeg/.webp` |
+| `src` | 与软件安装包同文件夹的相对路径，仅支持 PDF，如 `software/dingtalk/tutorial.pdf` |
 
 `data/faq.json`：
 
@@ -289,7 +286,7 @@ pnpm run check        # 校验字段、路径、文件是否存在以及 sizeByt
 - 下载项 `file`、教程 `src` 是否都放在该软件自己的 `software/<软件id>/` 文件夹下（放错位置会报错）
 - 引用的安装包、教程文件（以及可选的 `icon`）是否真实存在
 - `sizeBytes` 是否为字符串且带有单位（缺失或写成数字会报错；不是「数字 + 单位」写法会提醒，但页面仍原样显示）
-- 教程 `type` 与文件扩展名是否匹配，长图是否过大（超过 15 MB 提醒）
+- 使用教程 `src` 是否存在、扩展名是否为 `.pdf`、是否位于该软件文件夹
 - `software/` 下是否有未被 `software.json` 引用的多余文件（提醒）
 - 有错误时退出码为 1；只有提醒时仍视为通过
 
@@ -312,14 +309,13 @@ pnpm run check        # 校验字段、路径、文件是否存在以及 sizeByt
 - 语义色：成功绿 `#1E7A5F` 只用于成功 / 完成类状态提示
 - 形制：圆角 24（壳层 / 面板）/ 14（卡片）/ 8（控件）/ 999（胶囊），三层藏青调投影，首页顶栏 104px，内容最大宽度 1240px
 - 使用提醒统一由 `src/components/SiteNotice.vue` 提供：首页显示在搜索栏下方、分类栏上方，详情页内嵌在下载面板标题下方，均不可关闭；修改提醒文案只需改该组件
-- 详情页右侧栏包含本页导航与联系 IT 支持入口；页面滚动超过 360px 后显示「返回顶部」悬浮按钮
+- 详情页右侧栏仅保留联系 IT 支持入口（不再提供页内快速定位）；页面滚动超过 360px 后显示「返回顶部」悬浮按钮
 - 主题变量集中在 `src/styles/main.css` 的 `:root`（`--world-*`、`--paper`、`--ink-*`、`--line-*`、`--red-*`、`--radius-*`、`--shadow-*`），换色只改这一处
 - 通用品牌占位素材位于 `public/brand/`，替换为公司自己的 logo 后刷新即可：
   - `brand-mark.svg`：图形标志，用于页头
   - `brand-wordmark-white.svg`：白色字标，用于深色页头 / 页脚
   - `brand-wordmark.svg`：藏青字标，供浅色背景场景使用
   - `favicon.svg`：浏览器标签页图标
-- 示例长图教程（`scripts/generate-sample-pngs.ps1`）的生成配色已同步为「帆与浪」V2.2 主题；已有占位截图待替换真实教程时一并替换
 
 ## 七、数据文件初始化（自行创建）
 
@@ -357,13 +353,8 @@ pnpm run check        # 校验字段、路径、文件是否存在以及 sizeByt
         "sizeBytes": "128 MB",
         "note": "下载完成后双击运行，按安装向导提示完成安装"
       },
-      "installTutorial": {
-        "type": "pdf",
-        "src": "software/demo-app/install-guide.pdf"
-      },
-      "settingsTutorial": {
-        "type": "image",
-        "src": "software/demo-app/settings-guide.png"
+      "tutorial": {
+        "src": "software/demo-app/tutorial.pdf"
       }
     }
   ]
@@ -380,8 +371,7 @@ site-data/
 └─ software/
    └─ demo-app/
       ├─ DemoApp_1.0.0_x64.exe      ← 实际安装包（或 .zip/.7z/.rar 压缩包）
-      ├─ install-guide.pdf          ← 安装教程（PDF 或长图 PNG/JPG/WebP）
-      └─ settings-guide.png         ← 设置教程
+      └─ tutorial.pdf               ← 使用教程（仅支持 PDF）
 ```
 
 ### 7.2 创建 `site-data/data/faq.json`
@@ -410,7 +400,7 @@ site-data/
 
 ### 7.3 检查与替换
 
-- 安装包、教程文件的实际文件名需与 JSON 中 `download.file`、`installTutorial.src`、`settingsTutorial.src` 保持一致；文件缺失时 `pnpm run check` 会逐条列出
+- 安装包、教程文件的实际文件名需与 JSON 中 `download.file`、`tutorial.src` 保持一致（教程仅支持 PDF）；文件缺失时 `pnpm run check` 会逐条列出
 - 图标一般不需要准备，页面会自动用软件名首字显示（如“钉钉”→ 钉）；如需专属图标，在对应软件文件夹放图片并填写 `icon` 字段
 - 替换完真实文件后，把 `download.sizeBytes` 改为实际大小（如 `"128 MB"`），再执行 `pnpm run check` 复查
-- 如需快速生成一份演示数据（会重新生成 `site-data/data/software.json`、`faq.json` 并覆盖示例目录，原有文件会被删除），执行 `node scripts/generate-sample-data.mjs --force`，再执行 `pwsh -File scripts/generate-sample-pngs.ps1` 生成长图
+- 如需快速生成一份演示数据（会重新生成 `site-data/data/software.json`、`faq.json` 与各软件 `tutorial.pdf` 示例，原有文件会被删除），执行 `node scripts/generate-sample-data.mjs --force`

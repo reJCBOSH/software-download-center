@@ -24,7 +24,6 @@ const dir = dirArg ? path.resolve(process.cwd(), dirArg) : path.join(root, 'site
 
 const PACKAGE_EXT = ['exe', 'msi', 'zip', '7z', 'rar']
 const ARCHIVE_EXT = ['zip', '7z', 'rar']
-const IMAGE_EXT = ['png', 'jpg', 'jpeg', 'webp']
 const KINDS = ['installer', 'portable', 'archive']
 const ID_RE = /^[a-z0-9][a-z0-9-]*$/
 const SIZE_RE = /^\d+(\.\d+)?\s*(B|KB|MB|GB|TB)$/i
@@ -184,32 +183,22 @@ let tutorialCount = 0
     fileExists(d.file, at)
   }
 
-  /* 教程：PDF / 长图（单个对象） */
-  for (const key of ['installTutorial', 'settingsTutorial']) {
-    if (app[key] === undefined) continue
-    const t = app[key]
+  /* 使用教程：仅支持单个 PDF */
+  if (app.tutorial !== undefined) {
+    const t = app.tutorial
     if (!t || typeof t !== 'object' || Array.isArray(t)) {
-      err(`${name}：${key} 应为单个教程对象`)
-      continue
-    }
-    const at = `${name} ${key}`
-    tutorialCount++
-    if (!['pdf', 'image'].includes(t.type)) {
-      err(`${at}：type 只能是 pdf 或 image`)
-      continue
-    }
-    if (!isStr(t.src)) {
-      err(`${at}：缺少 src`)
-      continue
-    }
-    const ext = extOf(t.src)
-    if (t.type === 'pdf' && ext !== 'pdf') err(`${at}：type 为 pdf，但文件扩展名是 .${ext}`)
-    if (t.type === 'image' && !IMAGE_EXT.includes(ext)) {
-      err(`${at}：type 为 image，文件只支持 ${IMAGE_EXT.map((e) => '.' + e).join(' / ')}（当前 .${ext}）`)
-    }
-    inAppFolder(t.src, at)
-    if (fileExists(t.src, at) && t.type === 'image' && fs.statSync(path.join(dir, t.src)).size > 15 * 1024 * 1024) {
-      warn(`${at}：长图超过 15 MB，内网加载会较慢，建议压缩后再上传`)
+      err(`${name}：tutorial 应为单个教程对象`)
+    } else {
+      const at = `${name} tutorial`
+      tutorialCount++
+      if (!isStr(t.src)) {
+        err(`${at}：缺少 src`)
+      } else {
+        const ext = extOf(t.src)
+        if (ext !== 'pdf') err(`${at}：使用教程仅支持 PDF 文件（当前 .${ext}）`)
+        inAppFolder(t.src, at)
+        fileExists(t.src, at)
+      }
     }
   }
 

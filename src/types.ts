@@ -1,5 +1,4 @@
 export type DownloadKind = 'installer' | 'portable' | 'archive'
-export type TutorialType = 'pdf' | 'image'
 
 /** 下载项：安装包 / 绿色免安装压缩包 / 需解压的压缩包 */
 export interface DownloadItem {
@@ -20,8 +19,7 @@ export interface DownloadItem {
 }
 
 export interface TutorialItem {
-  type: TutorialType
-  /** 相对站点根目录的路径，如 software/dingtalk/install-guide.pdf（与安装包放在同一软件文件夹） */
+  /** 使用教程 PDF，相对站点根目录的路径，如 software/dingtalk/tutorial.pdf */
   src: string
 }
 
@@ -36,8 +34,8 @@ export interface SoftwareApp {
   /** 排序权重，越小越靠前 */
   order?: number
   download: DownloadItem
-  installTutorial?: TutorialItem
-  settingsTutorial?: TutorialItem
+  /** 使用教程（PDF），可选 */
+  tutorial?: TutorialItem
 }
 
 export interface Category {
