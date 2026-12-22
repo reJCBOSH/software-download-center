@@ -76,33 +76,28 @@ onBeforeUnmount(() => {
           <span class="current">{{ app.name }}</span>
         </nav>
 
-        <!-- 软件头部 -->
+        <!-- 软件头部与下载区 -->
         <header class="app-hero">
-          <div class="hero-icon">
-            <img v-if="app.icon" :src="assetUrl(app.icon)" :alt="`${app.name} 图标`" width="76" height="76" />
-            <span v-else class="fallback">{{ app.name.slice(0, 1) }}</span>
-          </div>
-          <div class="hero-main">
-            <div class="hero-title-row">
-              <h1>{{ app.name }}</h1>
+          <div class="hero-top">
+            <div class="hero-icon">
+              <img v-if="app.icon" :src="assetUrl(app.icon)" :alt="`${app.name} 图标`" width="76" height="76" />
+              <span v-else class="fallback">{{ app.name.slice(0, 1) }}</span>
             </div>
-            <p class="hero-summary">{{ app.summary }}</p>
+            <div class="hero-main">
+              <div class="hero-title-row">
+                <h1>{{ app.name }}</h1>
+              </div>
+              <p class="hero-summary">{{ app.summary }}</p>
+            </div>
           </div>
+
+          <DownloadAction v-if="app.download" :item="app.download" variant="full" />
+          <SiteNotice inline dark />
         </header>
 
         <div class="detail-grid">
-          <!-- 左侧主内容 -->
+          <!-- 主内容 -->
           <div class="detail-main">
-            <!-- 下载 -->
-            <section v-if="app.download" id="download" class="panel download-panel">
-              <div class="panel-title">
-                <span class="bar"></span>
-                <h2>下载</h2>
-              </div>
-              <SiteNotice inline />
-              <DownloadAction :item="app.download" variant="full" />
-            </section>
-
             <!-- 使用教程 -->
             <section v-if="tutorial" id="tutorial" class="panel">
               <TutorialViewer :tutorial="tutorial" heading="使用教程" />
@@ -158,14 +153,11 @@ onBeforeUnmount(() => {
   color: var(--line);
 }
 
-/* ---------- 头部卡片 ---------- */
+/* ---------- 头部卡片与下载区 ---------- */
 .app-hero {
-  display: flex;
-  align-items: flex-start;
-  gap: 22px;
-  padding: 26px;
+  padding: 28px 30px 24px;
   background:
-    radial-gradient(520px 240px at 92% -10%, rgba(239, 244, 249, 0.16), transparent 70%),
+    radial-gradient(520px 260px at 94% -8%, rgba(239, 244, 249, 0.17), transparent 70%),
     repeating-radial-gradient(circle at 104% 128%, transparent 0 28px, rgba(239, 244, 249, 0.06) 28px 29px),
     linear-gradient(150deg, var(--world), var(--world-2));
   color: #fff;
@@ -173,6 +165,14 @@ onBeforeUnmount(() => {
   box-shadow: var(--shadow-sm);
   position: relative;
   overflow: hidden;
+}
+
+.hero-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
 }
 
 .app-hero::after {
@@ -215,6 +215,7 @@ onBeforeUnmount(() => {
 .hero-main {
   min-width: 0;
   flex: 1;
+  padding-top: 4px;
 }
 
 .hero-title-row {
@@ -225,7 +226,7 @@ onBeforeUnmount(() => {
 }
 
 .hero-title-row h1 {
-  font-size: 28px;
+  font-size: 29px;
   font-weight: 800;
   letter-spacing: 0.01em;
   line-height: 1.25;
@@ -233,10 +234,11 @@ onBeforeUnmount(() => {
 
 
 .hero-summary {
-  margin-top: 8px;
-  color: rgba(239, 244, 249, 0.84);
+  margin-top: 9px;
+  color: rgba(239, 244, 249, 0.82);
   font-size: 14.5px;
-  max-width: 720px;
+  line-height: 1.65;
+  max-width: 760px;
 }
 
 /* ---------- 布局 ---------- */
@@ -287,10 +289,6 @@ onBeforeUnmount(() => {
   font-family: var(--font-mono);
 }
 
-.download-panel {
-  border-top: 3px solid var(--world);
-}
-
 
 /* ---------- 返回顶部 ---------- */
 .back-top {
@@ -339,8 +337,10 @@ onBeforeUnmount(() => {
 
 @media (max-width: 640px) {
   .app-hero {
-    flex-direction: column;
     padding: 20px;
+  }
+  .hero-top {
+    flex-direction: column;
     gap: 14px;
   }
   .hero-icon {

@@ -1,9 +1,9 @@
 <script setup lang="ts">
-defineProps<{ inline?: boolean }>()
+defineProps<{ inline?: boolean; dark?: boolean }>()
 </script>
 
 <template>
-  <aside class="site-notice" :class="{ inline }" role="alert" aria-label="使用提醒">
+  <aside class="site-notice" :class="{ inline, dark }" role="alert" aria-label="使用提醒">
     <div class="notice-inner" :class="{ container: !inline }">
       <span class="notice-tag">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -13,7 +13,7 @@ defineProps<{ inline?: boolean }>()
         </svg>
         使用提醒
       </span>
-      <p>建议使用 Chrome / Edge 浏览器访问；压缩包下载后请先解压，再按教程操作；安装遇到问题请联系 IT 支持。</p>
+      <p>建议使用 Chrome / Edge 浏览器访问；可自定义安装位置的建议安装在 C 盘以外的磁盘并统一管理（如 D 盘software文件夹下）；安装遇到问题请联系 IT 支持。</p>
     </div>
   </aside>
 </template>
@@ -35,6 +35,37 @@ defineProps<{ inline?: boolean }>()
 
 .site-notice.inline .notice-inner {
   padding: 7px 12px;
+}
+
+.site-notice.dark {
+  position: relative;
+  z-index: 1;
+  margin-top: 19px;
+  margin-bottom: 0;
+  background: rgba(7, 22, 46, 0.22);
+  border: 1px solid rgba(239, 244, 249, 0.14);
+  border-radius: 10px;
+  color: rgba(239, 244, 249, 0.8);
+  font-size: 12.5px;
+}
+
+.site-notice.dark .notice-inner {
+  min-height: 0;
+  padding: 9px 13px;
+}
+
+.site-notice.dark .notice-tag {
+  height: 23px;
+  padding: 0 8px;
+  border-radius: 6px;
+  background: rgba(200, 27, 29, 0.26);
+  border-color: rgba(255, 138, 128, 0.34);
+  color: #ffd8d4;
+  font-size: 11.5px;
+}
+
+.site-notice.dark p {
+  color: rgba(239, 244, 249, 0.8);
 }
 
 .notice-inner {
@@ -76,6 +107,9 @@ defineProps<{ inline?: boolean }>()
   }
   .notice-tag {
     margin-top: 1px;
+  }
+  .site-notice.dark {
+    margin-top: 16px;
   }
 }
 </style>
