@@ -15,8 +15,8 @@
 
 | 页面 | 路径 | 说明 |
 |---|---|---|
-| 软件首页 | `/` | 紧凑顶部栏（标题 + 搜索框）、分类标签（点击筛选、再点取消）、软件卡片网格 |
-| 软件详情 | `/app/:id` | 下载面板（安装包/压缩包自动区分文案与提示）、系统要求、安装教程、设置教程、软件级 FAQ |
+| 软件首页 | `/` | 顶部栏（标题 + 搜索框）、使用提醒（不可关闭，位于搜索栏与分类栏之间）、带图标的分类标签（点击筛选、再点取消）、软件卡片网格（显示分类、版本、更新时间、简介与下载按钮） |
+| 软件详情 | `/app/:id` | 顶部应用卡片（软件名 + 简介）、下载面板（内嵌使用提醒与单个下载项，自动区分安装包/压缩包文案与提示）、安装教程 / 设置教程（栏目标题、教程名称与操作按钮同一行，下方卡片只展示内容）、右侧本页导航与常见问题；页面滚动后右下角提供「返回顶部」按钮 |
 | 帮助中心 | `/help` | IT 联系方式卡片、全局常见问题 |
 | 404 | 任意未知路径 | 返回首页引导 |
 
@@ -39,8 +39,10 @@ SoftwareDownloadCenter/
 ├─ site-data/                 唯一的数据目录：开发、打包、部署共用这一份（无需拷来拷去）
 │  ├─ data/software.json      软件清单、分类、站点信息
 │  ├─ data/faq.json           联系方式与全局 FAQ
-│  └─ software/<软件id>/      每款软件一个文件夹，放它的安装包/压缩包 + 教程（PDF / 长图）
+│  └─ software/               软件安装包与教程目录（Git 中只保留 .gitkeep 占位）
+│     └─ <软件id>/            每款软件一个文件夹，放它的安装包/压缩包 + 教程（PDF / 长图）
 │                             （不需要图标文件，页面自动显示软件名首字）
+├─ .gitignore                 Git 忽略规则（依赖、构建产物、环境变量、安装包子文件夹）
 ├─ deploy/nginx-standalone.conf 原生 Nginx 独立部署配置（不依赖 Docker，监听 18088）
 ├─ nginx.conf                 容器内 Nginx 配置
 ├─ Dockerfile                 多阶段构建（node 构建 → nginx 运行）
@@ -61,6 +63,20 @@ site-data/software/dingtalk/
 ```
 
 图标：**一般不需要准备图标文件**，不配置 `icon` 时页面会自动取软件名称的第一个字显示（如“钉钉”→ 钉）；如某款软件确实想用专属图标，把图片放进该软件文件夹并写 `"icon": "software/dingtalk/icon.png"` 即可（可选，支持 png/svg/jpg/webp）。
+
+### Git 版本管理
+
+远端仓库：<https://github.com/reJCBOSH/software-download-center.git>（默认分支 `master`）。
+
+- **纳入版本管理**：`src/`、`public/`、`scripts/`、`deploy/`、根目录配置、`README.md`、`site-data/data/*.json`，以及 `site-data/software/.gitkeep`。
+- **已忽略，不提交推送**：`node_modules/`、`dist/`、`release/`、`.env`，以及 `site-data/software/` 下的所有安装包与教程子文件夹。
+- 安装包和教程文件只保存在本地与部署服务器；换电脑拉取仓库后，需要另行拷贝或同步 `site-data/software/<软件id>/` 下的实际文件，才能本地运行或重新打包出完整站点。
+
+```bash
+git add -A
+git commit -m "说明本次改动"
+git push
+```
 
 ---
 
@@ -201,6 +217,8 @@ pnpm run check        # 校验字段、路径、文件是否存在以及 sizeByt
 
 7. 刷新浏览器页面查看效果，无需重启容器或 Nginx。
 
+> 安装包与教程文件位于 `site-data/software/<软件id>/`，默认被 Git 忽略，不会随仓库推送；多人协作或更换电脑时请单独同步这些文件。
+>
 > 把旧的安装包文件从目录中删掉，避免占用空间；`pnpm run check` 会把 `software/` 下未被 JSON 引用的文件列出来提醒。JSON 里引用不到的旧文件不影响运行。
 
 ### 5.2 software.json 字段说明
@@ -210,8 +228,8 @@ pnpm run check        # 校验字段、路径、文件是否存在以及 sizeByt
 | 字段 | 说明 |
 |---|---|
 | `site.brand` / `site.title` / `site.subtitle` | 页头与首页显示的公司名、站点名、副标题 |
-| `site.notice` | 预留字段（首页顶部栏只保留标题与搜索框，当前不展示） |
-| `categories[]` | `{ id, name, icon, description }`，`icon` 用 emoji 即可 |
+| `site.notice` | 预留字段（当前页面使用固定提醒文案，内容在 `src/components/SiteNotice.vue` 中维护） |
+| `categories[]` | `{ id, name, icon, description }`，`icon` 用 emoji 即可，显示在首页分类标签前 |
 | `apps[]` | 软件条目数组 |
 
 软件条目 `apps[]`：
@@ -290,8 +308,10 @@ pnpm run check        # 校验字段、路径、文件是否存在以及 sizeByt
 - 视觉规范：《帆与浪 SAIL & WAVE》V2.2，颜色全部取自公司 logo 三色，logo 本身保持原色呈现
 - 主色：藏青场 `#0E367A` / `#164A94`（页头、页脚、顶部栏、详情 Hero、主按钮、选中态、进度条），纸面 `#EFF4F9`，白卡片 `#FFFFFF`，墨色 `#0B1F3A` / `#304963` / `#5B7086`
 - 点缀色：logo 浪红 `#C81B1D` / 深红字 `#A81416`，只用于使用提醒、复制密码提示等提醒类小元素，全页面积不超过 1%，不铺红底按钮与色块
-- 语义色：成功绿 `#1E7A5F` 只用于「已完成 / 已安装」状态
+- 语义色：成功绿 `#1E7A5F` 只用于成功 / 完成类状态提示
 - 形制：圆角 24（壳层 / 面板）/ 14（卡片）/ 8（控件）/ 999（胶囊），三层藏青调投影，首页顶栏 104px，内容最大宽度 1240px
+- 使用提醒统一由 `src/components/SiteNotice.vue` 提供：首页显示在搜索栏下方、分类栏上方，详情页内嵌在下载面板标题下方，均不可关闭；修改提醒文案只需改该组件
+- 详情页右侧栏包含本页导航、联系信息部入口与软件级常见问题；页面滚动超过 360px 后显示「返回顶部」悬浮按钮
 - 主题变量集中在 `src/styles/main.css` 的 `:root`（`--world-*`、`--paper`、`--ink-*`、`--line-*`、`--red-*`、`--radius-*`、`--shadow-*`），换色只改这一处
 - 原始 logo 更新后重新生成素材：`py scripts/prepare_brand_assets.py`（默认读取 `D:\芮航\芮航图形logo.png` 与 `D:\芮航\芮航文字logo.png`，可在脚本顶部 `MARK_SRC` / `WORD_SRC` 修改路径）
   - `ruihang-mark.png`：图形 logo 去白底、裁切留白，用于页头
