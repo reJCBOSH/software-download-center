@@ -1,7 +1,8 @@
 node_modules/
 dist/
 release/
-site-data/software/
+site-data/software/*
+!site-data/software/.gitkeep
 .env
 *.local
 .DS_Store
