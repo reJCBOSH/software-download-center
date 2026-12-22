@@ -213,15 +213,7 @@ let tutorialCount = 0
     }
   }
 
-  /* 软件级 FAQ */
-  if (app.faqs !== undefined) {
-    if (!Array.isArray(app.faqs)) err(`${name}：faqs 应为数组`)
-    else
-      app.faqs.forEach((f, j) => {
-        if (!isStr(f.question) || !isStr(f.answer)) err(`${name} faqs[${j}]：question 和 answer 都不能为空`)
-      })
-  }
-})
+  })
 
 /* ---------------- software/ 下的孤立文件检查 ---------------- */
 const softwareDir = path.join(dir, 'software')

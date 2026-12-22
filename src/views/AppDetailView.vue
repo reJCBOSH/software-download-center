@@ -2,7 +2,6 @@
 import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import DownloadAction from '../components/DownloadAction.vue'
-import FaqAccordion from '../components/FaqAccordion.vue'
 import SiteNotice from '../components/SiteNotice.vue'
 import TutorialViewer from '../components/TutorialViewer.vue'
 import { useSoftware } from '../composables/useApps'
@@ -16,7 +15,6 @@ const category = computed(() => categories.value.find((c) => c.id === app.value?
 
 const installTutorial = computed(() => app.value?.installTutorial ?? null)
 const settingsTutorial = computed(() => app.value?.settingsTutorial ?? null)
-const faqs = computed(() => app.value?.faqs ?? [])
 
 const sections = computed(() => {
   const list: { id: string; label: string }[] = [{ id: 'download', label: '下载' }]
@@ -141,15 +139,7 @@ onBeforeUnmount(() => {
               </div>
             </div>
 
-            <!-- 常见问题 -->
-            <section v-if="faqs.length" id="faqs" class="panel faq-panel">
-              <div class="panel-title">
-                <span class="bar"></span>
-                <h2>常见问题</h2>
-              </div>
-              <FaqAccordion :items="faqs" />
-            </section>
-          </aside>
+            </aside>
         </div>
       </template>
     </div>
@@ -393,34 +383,6 @@ onBeforeUnmount(() => {
   font-size: 13px;
   color: var(--ink-soft);
   margin-bottom: 10px;
-}
-
-.faq-panel {
-  padding: 18px;
-}
-
-.faq-panel .panel-title {
-  margin-bottom: 12px;
-}
-
-.faq-panel .panel-title h2 {
-  font-size: 17px;
-}
-
-.faq-panel :deep(.faq-list) {
-  gap: 8px;
-}
-
-.faq-panel :deep(.faq-q) {
-  padding: 11px 12px;
-  gap: 8px;
-  font-size: 13.5px;
-}
-
-.faq-panel :deep(.faq-a) {
-  padding: 0 12px 13px;
-  gap: 8px;
-  font-size: 13px;
 }
 
 /* ---------- 返回顶部 ---------- */

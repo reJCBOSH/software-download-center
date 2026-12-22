@@ -25,11 +25,6 @@ export interface TutorialItem {
   src: string
 }
 
-export interface AppFaq {
-  question: string
-  answer: string
-}
-
 export interface SoftwareApp {
   id: string
   name: string
@@ -43,7 +38,6 @@ export interface SoftwareApp {
   download: DownloadItem
   installTutorial?: TutorialItem
   settingsTutorial?: TutorialItem
-  faqs?: AppFaq[]
 }
 
 export interface Category {
