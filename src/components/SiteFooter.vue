@@ -4,9 +4,9 @@ import { RouterLink } from 'vue-router'
 import { useSoftware } from '../composables/useApps'
 
 const { site } = useSoftware()
-const brand = computed(() => site.value?.brand ?? '浙江芮航海运集团')
+const brand = computed(() => site.value?.brand ?? '公司名称')
 const title = computed(() => site.value?.title ?? '软件下载中心')
-const wordmarkWhite = `${import.meta.env.BASE_URL || '/'}brand/ruihang-wordmark-white.png`
+const wordmarkWhite = `${import.meta.env.BASE_URL || '/'}brand/brand-wordmark-white.svg`
 const year = new Date().getFullYear()
 </script>
 
@@ -15,7 +15,7 @@ const year = new Date().getFullYear()
     <div class="container footer-inner">
       <div class="footer-col footer-brand">
         <div class="footer-logo-row">
-          <img class="footer-wordmark" :src="wordmarkWhite" alt="芮航海运 RUIHANGHAIYUN" draggable="false" />
+          <img class="footer-wordmark" :src="wordmarkWhite" :alt="brand" draggable="false" />
           <span class="footer-logo-sep">|</span>
           <strong>{{ title }}</strong>
         </div>
@@ -30,7 +30,7 @@ const year = new Date().getFullYear()
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© {{ year }} {{ brand }} 信息部维护</span>
+      <span>© {{ year }} {{ brand }} IT 支持维护</span>
       <span>仅限公司内网使用</span>
     </div>
   </footer>

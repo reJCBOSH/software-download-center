@@ -3,6 +3,8 @@ dist/
 release/
 site-data/software/*
 !site-data/software/.gitkeep
+site-data/data/software.json
+site-data/data/faq.json
 .env
 *.local
 .DS_Store

@@ -13,7 +13,7 @@ defineProps<{ inline?: boolean }>()
         </svg>
         使用提醒
       </span>
-      <p>建议使用 Chrome / Edge 浏览器访问；压缩包下载后请先解压，再按教程操作；安装遇到问题请联系信息部。</p>
+      <p>建议使用 Chrome / Edge 浏览器访问；压缩包下载后请先解压，再按教程操作；安装遇到问题请联系 IT 支持。</p>
     </div>
   </aside>
 </template>

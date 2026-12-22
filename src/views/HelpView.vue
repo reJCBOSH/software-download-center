@@ -25,12 +25,12 @@ onMounted(() => {
     <div class="container">
       <div class="page-head">
         <h1>帮助中心</h1>
-        <p>下载、安装、设置过程中遇到问题，先看下面的常见问题；仍未解决可直接联系信息部。</p>
+        <p>下载、安装、设置过程中遇到问题，先看下面的常见问题；仍未解决可直接联系 IT 支持。</p>
       </div>
 
       <!-- 联系方式 -->
       <section class="help-section">
-        <h2 class="section-title"><span class="bar"></span>联系信息部</h2>
+        <h2 class="section-title"><span class="bar"></span>联系 IT 支持</h2>
 
         <div v-if="state.loading" class="state-box">
           <strong>正在加载联系方式…</strong>

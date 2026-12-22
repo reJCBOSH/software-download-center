@@ -1,10 +1,10 @@
-# 软件下载中心 · 浙江芮航海运集团
+# 软件下载中心
 
-面向公司内网员工的常用办公软件自助下载站：**快速下载、自助安装、按步骤完成设置**。
+面向企业内部员工的常用办公软件自助下载站：**快速下载、自助安装、按步骤完成设置**。仓库内容已做通用化处理，可直接作为企业内部软件下载门户的模板使用。
 
-- 技术栈：Vue 3 + Vite + TypeScript + Vue Router，手写「帆与浪」品牌样式（取色自公司 logo），无第三方 UI 库
-- 品牌素材：页头与页脚使用公司真实 logo（图形标 `public/brand/ruihang-mark.png` + 白色文字标 `ruihang-wordmark-white.png`），浏览器 tab 图标为 `public/brand/favicon.png`
-- 运行形态：纯静态站点，无后端、无数据库；Nginx（Docker）托管，数据与安装包通过宿主机目录挂载
+- 技术栈：Vue 3 + Vite + TypeScript + Vue Router，手写「帆与浪」视觉样式，无第三方 UI 库
+- 品牌素材：`public/brand/` 下提供通用 SVG 占位标志（图形标、字标、favicon），可替换为公司自己的 logo
+- 运行形态：纯静态站点，无后端、无数据库；Nginx（Docker 或原生）托管，数据与安装包通过目录挂载
 - 访问方式：内网免登录，默认端口 **18088**（`http://服务器IP:18088`）
 - 兼容内容：Windows 安装包（`.exe` / `.msi`）与压缩包（`.zip` / `.7z` / `.rar`，含绿色免安装版 / 需解压安装版）
 - 教程形式：PDF（页面内嵌预览 + 新窗口 + 下载）与长图（直接展示、点击放大）
@@ -29,16 +29,17 @@
 ```
 SoftwareDownloadCenter/
 ├─ src/                       前端源码（views / components / composables / router / styles / utils）
-├─ public/brand/              真实 logo 处理后的品牌素材（图形标、藏青文字标、白色文字标、favicon）
+├─ public/brand/              通用 SVG 品牌占位素材（图形标、字标白色版、字标原色版、favicon）
 ├─ scripts/
 │  ├─ validate-software.mjs   数据校验脚本（pnpm run check）
 │  ├─ assemble-release.mjs    静态打包脚本（pnpm run pack），组装 release/ 发布目录
-│  ├─ prepare_brand_assets.py 由原始 logo 重新生成 public/brand/ 素材（需 Python + Pillow + numpy）
 │  ├─ generate-sample-data.mjs 重新生成示例数据（仅初始化/重置演示数据时使用，会清空目录，需加 --force）
 │  └─ generate-sample-pngs.ps1 渲染示例长图教程（仅初始化示例时使用）
 ├─ site-data/                 唯一的数据目录：开发、打包、部署共用这一份（无需拷来拷去）
-│  ├─ data/software.json      软件清单、分类、站点信息
-│  ├─ data/faq.json           联系方式与全局 FAQ
+│  ├─ data/software.example.json 软件清单通用示例（提交到仓库）
+│  ├─ data/faq.example.json   联系方式与全局 FAQ 通用示例（提交到仓库）
+│  ├─ data/software.json      实际软件清单（已忽略，需由示例复制后修改）
+│  ├─ data/faq.json           实际联系方式与 FAQ（已忽略，需由示例复制后修改）
 │  └─ software/               软件安装包与教程目录（Git 中只保留 .gitkeep 占位）
 │     └─ <软件id>/            每款软件一个文件夹，放它的安装包/压缩包 + 教程（PDF / 长图）
 │                             （不需要图标文件，页面自动显示软件名首字）
@@ -68,9 +69,9 @@ site-data/software/dingtalk/
 
 远端仓库：<https://github.com/reJCBOSH/software-download-center.git>（默认分支 `master`）。
 
-- **纳入版本管理**：`src/`、`public/`、`scripts/`、`deploy/`、根目录配置、`README.md`、`site-data/data/*.json`，以及 `site-data/software/.gitkeep`。
-- **已忽略，不提交推送**：`node_modules/`、`dist/`、`release/`、`.env`，以及 `site-data/software/` 下的所有安装包与教程子文件夹。
-- 安装包和教程文件只保存在本地与部署服务器；换电脑拉取仓库后，需要另行拷贝或同步 `site-data/software/<软件id>/` 下的实际文件，才能本地运行或重新打包出完整站点。
+- **纳入版本管理**：`src/`、`public/`、`scripts/`、`deploy/`、根目录配置、`README.md`、`site-data/data/software.example.json`、`site-data/data/faq.example.json`，以及 `site-data/software/.gitkeep`。
+- **已忽略，不提交推送**：`node_modules/`、`dist/`、`release/`、`.env`、实际运行的 `site-data/data/software.json` 与 `site-data/data/faq.json`，以及 `site-data/software/` 下的所有安装包与教程子文件夹。
+- 拉取仓库后首次使用，请先由示例复制出实际数据文件（见下文「本地开发」）；安装包和教程文件只保存在本地与部署服务器，需要另行拷贝或同步到 `site-data/software/<软件id>/`。
 
 ```bash
 git add -A
@@ -83,6 +84,18 @@ git push
 ## 三、本地开发
 
 环境要求：Node.js 22+、pnpm 12+（本项目使用 `pnpm`）。
+
+首次拉取仓库后，先把通用示例复制为本地实际数据文件（仓库不提交实际 JSON）：
+
+```bash
+cp site-data/data/software.example.json site-data/data/software.json
+cp site-data/data/faq.example.json site-data/data/faq.json
+# Windows PowerShell 可用：
+# Copy-Item site-data/data/software.example.json site-data/data/software.json
+# Copy-Item site-data/data/faq.example.json site-data/data/faq.json
+```
+
+再按需把安装包与教程放入 `site-data/software/<软件id>/`，并修改实际 JSON 中的站点名称、软件清单与联系方式。
 
 ```bash
 pnpm install          # 安装依赖
@@ -294,7 +307,7 @@ pnpm run check        # 校验字段、路径、文件是否存在以及 sizeByt
 
 ## 六、常见问题
 
-- **首页提示「软件列表加载失败」**：确认 `${DATA_DIR}/data/software.json` 存在且为合法 JSON，`docker compose logs` 查看 Nginx 是否有权限报错。
+- **首页提示「软件列表加载失败」**：确认 `site-data/data/software.json` 已由示例复制生成且为合法 JSON（`${DATA_DIR}/data/software.json`），`docker compose logs` 查看 Nginx 是否有权限报错。
 - **改了 JSON 刷新没变化**：确认改的是项目里的 `site-data/data/software.json`（Docker 方式还要确认 `.env` 的 `DATA_DIR` 指向该目录），并确认挂载路径正确：`docker compose exec software-download-center ls /usr/share/nginx/html/data`。
 - **下载按钮点击后页面直接打开文件而不是下载**：多为 Nginx 未加载本项目的 `nginx.conf`；确认 Dockerfile 构建时已把 `nginx.conf` 拷到 `/etc/nginx/conf.d/default.conf`。
 - **PDF 预览区域空白**：部分精简系统缺少内置 PDF 插件，使用教程右上角「新窗口打开」或「下载 PDF」即可。
@@ -303,28 +316,29 @@ pnpm run check        # 校验字段、路径、文件是否存在以及 sizeByt
 
 ## 六点五、品牌素材与配色
 
-- 视觉规范：《帆与浪 SAIL & WAVE》V2.2，颜色全部取自公司 logo 三色，logo 本身保持原色呈现
+- 视觉规范：《帆与浪 SAIL & WAVE》V2.2，以藏青 / 纸白 / 浪红三色构成界面层级
 - 主色：藏青场 `#0E367A` / `#164A94`（页头、页脚、顶部栏、详情 Hero、主按钮、选中态、进度条），纸面 `#EFF4F9`，白卡片 `#FFFFFF`，墨色 `#0B1F3A` / `#304963` / `#5B7086`
-- 点缀色：logo 浪红 `#C81B1D` / 深红字 `#A81416`，只用于使用提醒、复制密码提示等提醒类小元素，全页面积不超过 1%，不铺红底按钮与色块
+- 点缀色：浪红 `#C81B1D` / 深红字 `#A81416`，只用于使用提醒、复制密码提示等提醒类小元素，全页面积不超过 1%，不铺红底按钮与色块
 - 语义色：成功绿 `#1E7A5F` 只用于成功 / 完成类状态提示
 - 形制：圆角 24（壳层 / 面板）/ 14（卡片）/ 8（控件）/ 999（胶囊），三层藏青调投影，首页顶栏 104px，内容最大宽度 1240px
 - 使用提醒统一由 `src/components/SiteNotice.vue` 提供：首页显示在搜索栏下方、分类栏上方，详情页内嵌在下载面板标题下方，均不可关闭；修改提醒文案只需改该组件
-- 详情页右侧栏包含本页导航、联系信息部入口与软件级常见问题；页面滚动超过 360px 后显示「返回顶部」悬浮按钮
+- 详情页右侧栏包含本页导航、联系 IT 支持入口与软件级常见问题；页面滚动超过 360px 后显示「返回顶部」悬浮按钮
 - 主题变量集中在 `src/styles/main.css` 的 `:root`（`--world-*`、`--paper`、`--ink-*`、`--line-*`、`--red-*`、`--radius-*`、`--shadow-*`），换色只改这一处
-- 原始 logo 更新后重新生成素材：`py scripts/prepare_brand_assets.py`（默认读取 `D:\芮航\芮航图形logo.png` 与 `D:\芮航\芮航文字logo.png`，可在脚本顶部 `MARK_SRC` / `WORD_SRC` 修改路径）
-  - `ruihang-mark.png`：图形 logo 去白底、裁切留白，用于页头
-  - `ruihang-wordmark-white.png`：文字 logo 白色版，用于深色页头 / 页脚
-  - `ruihang-wordmark.png`：文字 logo 原色（藏青）版，供浅色背景场景使用
-  - `favicon.png`：由图形 logo 生成 128×128 浏览器图标
+- 通用品牌占位素材位于 `public/brand/`，替换为公司自己的 logo 后刷新即可：
+  - `brand-mark.svg`：图形标志，用于页头
+  - `brand-wordmark-white.svg`：白色字标，用于深色页头 / 页脚
+  - `brand-wordmark.svg`：藏青字标，供浅色背景场景使用
+  - `favicon.svg`：浏览器标签页图标
 - 示例长图教程（`scripts/generate-sample-pngs.ps1`）的生成配色已同步为「帆与浪」V2.2 主题；已有占位截图待替换真实教程时一并替换
 
-## 七、当前示例数据说明
+## 七、示例数据与初始化说明
 
-为便于先跑通流程，`site-data/` 当前自带 10 款示例软件（钉钉、企业微信、WPS Office、腾讯文档、腾讯会议、Google Chrome、7-Zip、搜狗输入法、向日葵远程控制、火绒安全软件）。**注意：这是唯一的正式数据目录，直接把里面的示例替换成真实内容即可，不需要新建或复制目录：**
+仓库只提交 `site-data/data/software.example.json` 与 `site-data/data/faq.example.json` 两份通用样本；实际使用的 `software.json`、`faq.json`、`site-data/software/` 下的安装包与教程文件均不提交。
 
-- 每个 `site-data/software/<软件id>/` 里的 `.exe` 是**文本占位文件**，`.zip` 是内含占位说明的标准 zip，均不是真实安装包，上线前请替换
-- 每个 `site-data/software/<软件id>/` 里 `install-guide.*`、`settings-guide.*` 是示例教程：PDF 为英文步骤的示例文档，PNG 为脚本渲染的中文长图示例，上线前请替换为真实教程（删除原文件并同步改 JSON 中的 `src`）
-- 不再需要图标文件：JSON 中已不含 `icon` 字段，页面自动用软件名首字显示图标（如“钉钉”→ 钉、“WPS Office”→ W）
-- `site-data/data/faq.json` 中的内线电话与邮箱为示例占位，请改为公司实际联系方式
-- 替换完真实文件后，把 `software.json` 中对应 `sizeBytes` 改成实际大小（如 `"128 MB"`），再执行 `pnpm run check` 复查
-- 如确实想用脚本重新灌一份示例数据（会清空并重写 `site-data/`，真实文件会被删除），执行 `node scripts/generate-sample-data.mjs --force`，再执行 `pwsh -File scripts/generate-sample-pngs.ps1` 生成长图
+- 示例软件包含 10 款常见办公软件（钉钉、企业微信、WPS Office、腾讯文档、腾讯会议、Google Chrome、7-Zip、搜狗输入法、向日葵远程控制、火绒安全软件），站点名称与联系方式均为通用占位内容
+- 示例 `faq.example.json` 中的电话、邮箱为占位信息，请复制为 `faq.json` 后改为公司实际联系方式
+- 示例 `software.example.json` 引用的安装包、教程文件需要自行放入 `site-data/software/<软件id>/`；文件缺失时 `pnpm run check` 会逐条列出
+- 占位安装包（`.exe` / `.zip`）和示例教程（`install-guide.*`、`settings-guide.*`）都不是真实文件，上线前请替换为真实安装包与教程，并把 `download.sizeBytes` 改成实际大小（如 `"128 MB"`）
+- 不再需要图标文件：示例 JSON 不含 `icon` 字段，页面自动用软件名首字显示图标（如“钉钉”→ 钉、“WPS Office”→ W）
+- 替换完真实文件后执行 `pnpm run check` 复查
+- 如需用脚本重新灌一份示例数据（会重新生成 `site-data/data/software.json`、`faq.json` 并覆盖示例目录，真实文件会被删除），执行 `node scripts/generate-sample-data.mjs --force`，再执行 `pwsh -File scripts/generate-sample-pngs.ps1` 生成长图

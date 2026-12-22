@@ -3,10 +3,10 @@ import { computed } from 'vue'
 
 withDefaults(defineProps<{ size?: number; alt?: string }>(), {
   size: 40,
-  alt: '芮航海运',
+  alt: '品牌标志',
 })
 
-const src = computed(() => `${import.meta.env.BASE_URL || '/'}brand/ruihang-mark.png`)
+const src = computed(() => `${import.meta.env.BASE_URL || '/'}brand/brand-mark.svg`)
 </script>
 
 <template>

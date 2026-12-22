@@ -7,9 +7,9 @@ import { useSoftware } from '../composables/useApps'
 const route = useRoute()
 const { site } = useSoftware()
 
-const brand = computed(() => site.value?.brand ?? '浙江芮航海运集团')
+const brand = computed(() => site.value?.brand ?? '公司名称')
 const title = computed(() => site.value?.title ?? '软件下载中心')
-const wordmarkWhite = `${import.meta.env.BASE_URL || '/'}brand/ruihang-wordmark-white.png`
+const wordmarkWhite = `${import.meta.env.BASE_URL || '/'}brand/brand-wordmark-white.svg`
 
 const navs = [
   { to: '/', label: '软件首页', match: (p: string) => p === '/' || p.startsWith('/app/') },
@@ -24,7 +24,7 @@ const navs = [
         <BrandMark :size="38" :alt="`${brand}标志`" />
         <span class="brand-divider" aria-hidden="true"></span>
         <span class="brand-text">
-          <img class="brand-wordmark" :src="wordmarkWhite" alt="芮航海运 RUIHANGHAIYUN" draggable="false" />
+          <img class="brand-wordmark" :src="wordmarkWhite" :alt="brand" draggable="false" />
           <span class="brand-title">{{ title }}</span>
         </span>
       </RouterLink>

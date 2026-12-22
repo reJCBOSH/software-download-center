@@ -137,7 +137,7 @@ onBeforeUnmount(() => {
 
               <div class="aside-help">
                 <p>安装或设置过程中遇到问题？</p>
-                <RouterLink to="/help" class="btn btn-outline btn-sm">联系信息部</RouterLink>
+                <RouterLink to="/help" class="btn btn-outline btn-sm">联系 IT 支持</RouterLink>
               </div>
             </div>
 

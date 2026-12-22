@@ -186,7 +186,7 @@ foreach ($spec in $manifest) {
     # ---------- 页脚 ----------
     $fy = $H - $footerH + 28
     $g.FillRectangle((New-Object System.Drawing.SolidBrush (C '#0E367A')), $PAD, $fy, 54, 4)
-    $g.DrawString('浙江芮航海运集团 · 软件下载中心', $fontFoot, (New-Object System.Drawing.SolidBrush (C '#07213D')), $PAD, $fy + 18)
+    $g.DrawString('示例公司 · 软件下载中心', $fontFoot, (New-Object System.Drawing.SolidBrush (C '#07213D')), $PAD, $fy + 18)
     $g.DrawString('示例长图教程 · 正式使用时请替换为由实际操作截图拼接的长图', $fontFootSm, (New-Object System.Drawing.SolidBrush (C '#7B8898')), $PAD, $fy + 58)
 
     $abs = Join-Path $outRoot ([string]$spec.file)

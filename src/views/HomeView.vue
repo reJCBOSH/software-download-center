@@ -9,7 +9,7 @@ const route = useRoute()
 const router = useRouter()
 const { state, apps, site, categories, reload } = useSoftware()
 
-const brand = computed(() => site.value?.brand ?? '浙江芮航海运集团')
+const brand = computed(() => site.value?.brand ?? '公司名称')
 const title = computed(() => site.value?.title ?? '软件下载中心')
 
 const keyword = computed(() => String(route.query.q ?? ''))

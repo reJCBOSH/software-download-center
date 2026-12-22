@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "浙江芮航海运集团 · 软件下载中心（内网纯静态站点）",
+  "description": "企业内部软件下载中心（内网纯静态站点）",
   "packageManager": "pnpm@12.15.0",
   "scripts": {
     "dev": "vite",
