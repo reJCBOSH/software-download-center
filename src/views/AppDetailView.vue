@@ -78,31 +78,29 @@ onBeforeUnmount(() => {
 
         <!-- 软件头部 -->
         <header class="app-hero">
-          <div class="hero-icon">
-            <img v-if="app.icon" :src="assetUrl(app.icon)" :alt="`${app.name} 图标`" width="76" height="76" />
-            <span v-else class="fallback">{{ app.name.slice(0, 1) }}</span>
-          </div>
-          <div class="hero-main">
-            <div class="hero-title-row">
-              <h1>{{ app.name }}</h1>
+          <div class="hero-top">
+            <div class="hero-icon">
+              <img v-if="app.icon" :src="assetUrl(app.icon)" :alt="`${app.name} 图标`" width="76" height="76" />
+              <span v-else class="fallback">{{ app.name.slice(0, 1) }}</span>
             </div>
-            <p class="hero-summary">{{ app.summary }}</p>
+            <div class="hero-main">
+              <div class="hero-title-row">
+                <h1>{{ app.name }}</h1>
+              </div>
+              <p class="hero-summary">{{ app.summary }}</p>
+            </div>
+          </div>
+
+          <!-- 下载（与顶部应用卡片合并） -->
+          <div v-if="app.download" id="download" class="hero-download">
+            <SiteNotice inline />
+            <DownloadAction :item="app.download" variant="full" />
           </div>
         </header>
 
         <div class="detail-grid">
           <!-- 左侧主内容 -->
           <div class="detail-main">
-            <!-- 下载 -->
-            <section v-if="app.download" id="download" class="panel download-panel">
-              <div class="panel-title">
-                <span class="bar"></span>
-                <h2>下载</h2>
-              </div>
-              <SiteNotice inline />
-              <DownloadAction :item="app.download" variant="full" />
-            </section>
-
             <!-- 使用教程 -->
             <section v-if="tutorial" id="tutorial" class="panel">
               <TutorialViewer :tutorial="tutorial" heading="使用教程" />
@@ -173,7 +171,7 @@ onBeforeUnmount(() => {
 /* ---------- 头部卡片 ---------- */
 .app-hero {
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
   gap: 22px;
   padding: 26px;
   background:
@@ -185,6 +183,27 @@ onBeforeUnmount(() => {
   box-shadow: var(--shadow-sm);
   position: relative;
   overflow: hidden;
+}
+
+.hero-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-download {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 860px;
+}
+
+.hero-download :deep(.dl-btn) {
+  width: auto;
+  min-width: 220px;
+  align-self: flex-start;
 }
 
 .app-hero::after {
@@ -303,11 +322,6 @@ onBeforeUnmount(() => {
   font-family: var(--font-mono);
 }
 
-.download-panel {
-  border-top: 3px solid var(--world);
-}
-
-
 /* ---------- 侧栏 ---------- */
 .detail-aside {
   display: flex;
@@ -383,9 +397,15 @@ onBeforeUnmount(() => {
 
 @media (max-width: 640px) {
   .app-hero {
-    flex-direction: column;
     padding: 20px;
+    gap: 16px;
+  }
+  .hero-top {
+    flex-direction: column;
     gap: 14px;
+  }
+  .hero-download :deep(.dl-btn) {
+    width: 100%;
   }
   .hero-icon {
     width: 72px;
