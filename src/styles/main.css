@@ -1,0 +1,339 @@
+/* ============================================================
+   浙江芮航海运集团 · 软件下载中心
+   视觉规范《帆与浪》V2.2
+   颜色全部取自公司 logo：方块蓝 / 帆白 / 浪红
+   藏青承担界面与主操作，浪红只做提醒点缀（面积 ≤ 1%）
+   ============================================================ */
+:root {
+  /* 藏青场：logo 方块蓝延伸 */
+  --abyss: #07162E;
+  --world: #0E367A;
+  --world-2: #164A94;
+  --world-hover: #0B2B60;
+  --world-press: #08214B;
+
+  /* 兼容旧别名，统一指向新三色 */
+  --navy-950: #07162E;
+  --navy-900: #0B1F3A;
+  --navy-800: #0E367A;
+  --navy-700: #164A94;
+  --navy-600: #1B56A8;
+  --navy-200: #C9D8EC;
+  --navy-100: #D6E2F2;
+  --navy-50: #E8EFF8;
+
+  --accent-100: #E8EFF8;
+  --accent-200: #D6E2F2;
+  --accent-300: #C9D8EC;
+  --accent-400: #3F73BC;
+  --accent-500: #0E367A;
+  --accent-600: #0B2B60;
+  --accent-700: #08214B;
+
+  /* 纸面与墨色 */
+  --paper: #EFF4F9;
+  --paper-deep: #E2EAF3;
+  --card: #FFFFFF;
+  --ink: #0B1F3A;
+  --ink-soft: #304963;
+  --ink-mute: #5B7086;
+  --line: #CFDCEA;
+  --line-soft: #E2EAF3;
+  --line-strong: #BFCFE0;
+
+  /* 浪红：仅提醒点缀 */
+  --red: #C81B1D;
+  --red-deep: #A81416;
+  --red-bright: #FF8A80;
+
+  /* 语义色：成功绿只用于“已完成” */
+  --ok: #1E7A5F;
+  --ok-soft: #EEF7F3;
+  --ok-line: #BFE0D2;
+  --warn: #A81416;
+  --danger: #8E1A1A;
+
+  /* 形制 */
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 24px;
+  --radius-chip: 999px;
+
+  /* 三层藏青调投影 */
+  --shadow-xs: 0 1px 2px rgba(11, 31, 58, 0.06), 0 4px 12px rgba(11, 31, 58, 0.05);
+  --shadow-sm: 0 2px 4px rgba(11, 31, 58, 0.07), 0 12px 28px rgba(11, 31, 58, 0.1);
+  --shadow-md: 0 8px 16px rgba(11, 31, 58, 0.1), 0 24px 46px rgba(11, 31, 58, 0.16);
+  --shadow-accent: 0 8px 20px rgba(14, 54, 122, 0.22);
+
+  /* 节奏 */
+  --header-h: 64px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --t-fast: 120ms;
+  --t-mid: 180ms;
+  --t-slow: 240ms;
+
+  --font-sans: 'Source Han Sans SC', 'Noto Sans SC', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei',
+    'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Mono', 'IBM Plex Mono', Consolas, 'Courier New', monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+code,
+kbd {
+  font-family: var(--font-mono);
+}
+
+::selection {
+  background: var(--world);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--world);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---------- 通用按钮：主操作统一藏青实底 ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease),
+    color var(--t-fast) var(--ease), box-shadow var(--t-mid) var(--ease), transform var(--t-fast) var(--ease);
+  user-select: none;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn svg {
+  flex: none;
+}
+
+.btn-primary {
+  background: var(--world);
+  border-color: var(--world);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--world-hover);
+  border-color: var(--world-hover);
+}
+
+.btn-primary:active {
+  background: var(--world-press);
+  border-color: var(--world-press);
+}
+
+.btn-navy {
+  background: var(--world);
+  border-color: var(--world);
+  color: #fff;
+}
+
+.btn-navy:hover {
+  background: var(--world-hover);
+  border-color: var(--world-hover);
+}
+
+.btn-outline {
+  background: #fff;
+  border-color: var(--line-strong);
+  color: var(--ink);
+}
+
+.btn-outline:hover {
+  border-color: var(--world);
+  color: var(--world);
+  background: #F7FAFD;
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--world);
+}
+
+.btn-ghost:hover {
+  background: var(--navy-50);
+}
+
+.btn-sm {
+  height: 34px;
+  padding: 0 12px;
+  font-size: 13px;
+  border-radius: var(--radius-sm);
+}
+
+.btn-lg {
+  height: 48px;
+  padding: 0 24px;
+  font-size: 15px;
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- 徽标 ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 22px;
+  padding: 0 8px;
+  border-radius: var(--radius-chip);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.badge-soft {
+  background: var(--navy-50);
+  color: var(--world-2);
+  font-weight: 500;
+}
+
+
+/* ---------- 页面标题区 ---------- */
+.page-head {
+  padding: 36px 0 8px;
+}
+
+.page-head h1 {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.page-head p {
+  margin-top: 8px;
+  color: var(--ink-soft);
+  max-width: 720px;
+}
+
+/* ---------- 状态块 ---------- */
+.state-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 56px 24px;
+  text-align: center;
+  background: var(--card);
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  color: var(--ink-soft);
+}
+
+.state-box strong {
+  color: var(--ink);
+  font-size: 17px;
+}
+
+.state-box .state-code {
+  font-size: 13px;
+  color: var(--ink-mute);
+  word-break: break-all;
+}
+
+/* ---------- 动效 ---------- */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity var(--t-mid) var(--ease);
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+@media (max-width: 720px) {
+  .container {
+    padding: 0 16px;
+  }
+  .page-head {
+    padding: 24px 0 4px;
+  }
+  .page-head h1 {
+    font-size: 23px;
+  }
+}

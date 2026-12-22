@@ -1,0 +1,34 @@
+{
+  "query": "帮我出重新出一版软件下载中心页面的配色方案、样式规范，不是改代码，而是出方案和规范",
+  "signature": {
+    "ground": null,
+    "typeVoice": null,
+    "imageWorld": null,
+    "layoutLogic": null,
+    "colorStrategy": null,
+    "motionVoice": null
+  },
+  "why": {
+    "ground": "query 没给这一维的信号 —— 由你按内容定",
+    "typeVoice": "query 没给这一维的信号 —— 由你按内容定",
+    "imageWorld": "query 没给这一维的信号 —— 由你按内容定",
+    "layoutLogic": "query 没给这一维的信号 —— 由你按内容定",
+    "colorStrategy": "query 没给这一维的信号 —— 由你按内容定",
+    "motionVoice": "query 没给这一维的信号 —— 由你按内容定"
+  },
+  "open": [
+    "ground",
+    "typeVoice",
+    "imageWorld",
+    "layoutLogic",
+    "colorStrategy",
+    "motionVoice"
+  ],
+  "divergence": {
+    "vsRecent": [
+      0
+    ],
+    "min": 0,
+    "require": 3
+  }
+}

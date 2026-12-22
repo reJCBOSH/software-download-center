@@ -1,0 +1,312 @@
+# 软件下载中心 · 浙江芮航海运集团
+
+面向公司内网员工的常用办公软件自助下载站：**快速下载、自助安装、按步骤完成设置**。
+
+- 技术栈：Vue 3 + Vite + TypeScript + Vue Router，手写「帆与浪」品牌样式（取色自公司 logo），无第三方 UI 库
+- 品牌素材：页头与页脚使用公司真实 logo（图形标 `public/brand/ruihang-mark.png` + 白色文字标 `ruihang-wordmark-white.png`），浏览器 tab 图标为 `public/brand/favicon.png`
+- 运行形态：纯静态站点，无后端、无数据库；Nginx（Docker）托管，数据与安装包通过宿主机目录挂载
+- 访问方式：内网免登录，默认端口 **18088**（`http://服务器IP:18088`）
+- 兼容内容：Windows 安装包（`.exe` / `.msi`）与压缩包（`.zip` / `.7z` / `.rar`，含绿色免安装版 / 需解压安装版）
+- 教程形式：PDF（页面内嵌预览 + 新窗口 + 下载）与长图（直接展示、点击放大）
+
+---
+
+## 一、功能一览
+
+| 页面 | 路径 | 说明 |
+|---|---|---|
+| 软件首页 | `/` | 紧凑顶部栏（标题 + 搜索框）、分类标签（点击筛选、再点取消）、软件卡片网格 |
+| 软件详情 | `/app/:id` | 下载面板（安装包/压缩包自动区分文案与提示）、系统要求、安装教程、设置教程、软件级 FAQ |
+| 帮助中心 | `/help` | IT 联系方式卡片、全局常见问题 |
+| 404 | 任意未知路径 | 返回首页引导 |
+
+搜索关键词与分类（`q` / `cat`）同步在地址栏查询参数里，从详情页返回首页不会丢失。
+
+---
+
+## 二、目录结构
+
+```
+SoftwareDownloadCenter/
+├─ src/                       前端源码（views / components / composables / router / styles / utils）
+├─ public/brand/              真实 logo 处理后的品牌素材（图形标、藏青文字标、白色文字标、favicon）
+├─ scripts/
+│  ├─ validate-software.mjs   数据校验脚本（pnpm run check）
+│  ├─ assemble-release.mjs    静态打包脚本（pnpm run pack），组装 release/ 发布目录
+│  ├─ prepare_brand_assets.py 由原始 logo 重新生成 public/brand/ 素材（需 Python + Pillow + numpy）
+│  ├─ generate-sample-data.mjs 重新生成示例数据（仅初始化/重置演示数据时使用，会清空目录，需加 --force）
+│  └─ generate-sample-pngs.ps1 渲染示例长图教程（仅初始化示例时使用）
+├─ site-data/                 唯一的数据目录：开发、打包、部署共用这一份（无需拷来拷去）
+│  ├─ data/software.json      软件清单、分类、站点信息
+│  ├─ data/faq.json           联系方式与全局 FAQ
+│  └─ software/<软件id>/      每款软件一个文件夹，放它的安装包/压缩包 + 教程（PDF / 长图）
+│                             （不需要图标文件，页面自动显示软件名首字）
+├─ deploy/nginx-standalone.conf 原生 Nginx 独立部署配置（不依赖 Docker，监听 18088）
+├─ nginx.conf                 容器内 Nginx 配置
+├─ Dockerfile                 多阶段构建（node 构建 → nginx 运行）
+├─ docker-compose.yml         端口与挂载目录读取 .env（仅 Docker 方式使用）
+├─ .env.example               环境变量模板（PORT=18088，DATA_DIR=./site-data）
+└─ pnpm-workspace.yaml        pnpm 配置（hoisted 链接模式 + 允许 esbuild 构建脚本）
+```
+
+运行时的数据访问路径固定为：`/data/*`、`/software/*`（站内所有安装包、压缩包、教程都在 `/software/<软件id>/` 下）。**所有内容都只维护在项目根目录的 `site-data/` 这一份目录里**：本地 `pnpm dev` / `pnpm preview` 直接读取它，`pnpm pack` 打包时把它复制进 `release/`，Docker 部署时通过 `DATA_DIR`（默认 `./site-data`）挂载它——开发阶段新增的软件、安装包、教程无需再往第二个目录搬。站点的运行只需要 Nginx，**不需要 Node.js、数据库或任何后端进程**。
+
+`site-data/software/` 下的组织方式（以钉钉为例）：
+
+```
+site-data/software/dingtalk/
+├─ DingTalk_7.6.20_x64.exe     ← 安装包（或 .zip/.7z/.rar 压缩包），文件名建议保留官方原名
+├─ install-guide.pdf            ← 安装教程（PDF 或长图 PNG/JPG，文件名自定，建议加前缀区分）
+└─ settings-guide.png           ← 设置教程
+```
+
+图标：**一般不需要准备图标文件**，不配置 `icon` 时页面会自动取软件名称的第一个字显示（如“钉钉”→ 钉）；如某款软件确实想用专属图标，把图片放进该软件文件夹并写 `"icon": "software/dingtalk/icon.png"` 即可（可选，支持 png/svg/jpg/webp）。
+
+---
+
+## 三、本地开发
+
+环境要求：Node.js 22+、pnpm 12+（本项目使用 `pnpm`）。
+
+```bash
+pnpm install          # 安装依赖
+pnpm dev              # 开发服务器 http://localhost:5173 （直接读取 site-data/，改完即刷新可见）
+pnpm check            # 校验 site-data 数据与文件是否一致（检查不通过会列出缺失/多余文件）
+pnpm build            # 类型检查 + 生产构建，产物在 dist/
+pnpm preview          # 本地预览 dist（同样读取 site-data/）
+pnpm run pack         # 构建并组装 release/ 发布目录（dist + site-data），用于原生 Nginx 部署
+```
+
+> 说明：`pnpm-workspace.yaml` 中设置了 `nodeLinker: hoisted`，因为部分 Windows 磁盘/环境无法创建 pnpm 默认的符号链接；`allowBuilds.esbuild: true` 用于放行 esbuild 安装脚本。
+
+---
+
+## 四、部署（原生 Nginx 或 Docker，二选一）
+
+站点是纯静态文件，服务器上只需要 Nginx。推荐直接使用「原生 Nginx + 打包文件」，不想在服务器装 Node 也行（在开发机打包后上传即可）；已有 Docker 环境的服务器 / NAS 可按方式 B 启动。
+
+### 方式 A：原生 Nginx + 打包文件（推荐）
+
+#### 1. 打包
+
+在开发机（已安装 Node.js 22+、pnpm）执行：
+
+```bash
+pnpm run pack
+```
+
+该命令会先 `pnpm run build`，再把 `dist/` 与 `site-data/` 里的 `data/`、`software/` 合并输出到 `release/`：
+
+```
+release/
+├─ index.html, assets/, brand/ …   ← 前端构建产物
+├─ data/                           ← software.json、faq.json
+└─ software/<软件id>/              ← 每款一个文件夹：安装包/压缩包 + 教程 PDF/长图
+```
+
+`release/` 就是完整的站点根目录，**整个目录上传到服务器即可**，服务器不需要安装 Node.js。
+
+#### 2. 上传到服务器
+
+以 Linux 为例，把 `release/` 上传到 `/opt/software-download-center/release`（也可以放在 Nginx 默认的 `html` 目录，或 Windows 上的 `D:\sdc\release`），并确保 Nginx 进程有读取权限（如 `chown -R nginx:nginx /opt/software-download-center/release` 或 `chmod -R a+rX`）。
+
+#### 3. 配置 Nginx
+
+配置文件在 `deploy/nginx-standalone.conf`，已按站点需求写好：SPA 路由回退、`/assets/` 长缓存、JSON 与 `/software/` 下素材不缓存、安装包强制按二进制下载、gzip 压缩，监听 **18088** 端口。
+
+- **Linux**：复制为 `/etc/nginx/conf.d/software-download-center.conf`，把其中的 `root` 改成实际的 `release` 目录路径；
+- **Windows 版 Nginx**：打开 `nginx安装目录/conf/nginx.conf`，把 `deploy/nginx-standalone.conf` 里的整个 `server { ... }` 块粘贴进 `http { ... }` 内（替换自带的默认 server 块），同样改好 `root`（如 `root D:/sdc/release;`，用正斜杠）；
+- 服务器上已有其他站点：保留为独立 `server` 块按端口 18088 并存即可，或在主配置 `http { }` 中 `include` 该文件（需用 `nginx -T` 能看到的路径）。
+
+检查并生效：
+
+```bash
+nginx -t && systemctl reload nginx      # Windows：nginx.exe -t 后执行 nginx.exe -s reload
+```
+
+访问：`http://服务器IP:18088`
+
+#### 4. 更新站点代码（前端改版后）
+
+在开发机重新 `pnpm run pack`，上传新的 `release/` 覆盖旧目录（或只覆盖 `index.html`、`assets/`、`brand/`），无需重启 Nginx，刷新页面即生效。
+
+#### 5. 更新软件、安装包、教程、JSON
+
+直接改服务器 `release/` 下的 `data/` 与 `software/<软件id>/`，配置里这些路径均为 `no-cache`，刷新页面立即生效，无需重新打包或重启 Nginx。改完可在开发机对同一份数据执行 `pnpm run check` 校验字段与文件是否齐全，再同步过去。
+
+#### 6. 改端口
+
+编辑配置里的 `listen 18088;`（IPv6 那行 `listen [::]:18088;` 一并改），`nginx -t` 后重载。
+
+---
+
+### 方式 B：Docker Compose 部署（内网服务器 / NAS）
+
+#### 1. 准备环境变量
+
+数据目录直接沿用项目里的 `site-data/`（与开发阶段是同一份，不需要复制）：
+
+```bash
+cp .env.example .env                 # 按需修改 PORT / DATA_DIR
+```
+
+#### 2. 构建并启动
+
+```bash
+docker compose up -d --build
+docker compose ps
+docker compose logs -f --tail 50
+```
+
+启动后访问：`http://服务器IP:18088`
+
+#### 3. .env 配置
+
+| 变量 | 默认值 | 说明 |
+|---|---|---|
+| `PORT` | `18088` | 宿主机访问端口；改端口只需改这里再 `docker compose up -d` |
+| `DATA_DIR` | `./site-data` | 宿主机数据目录（含 `data/` 与 `software/` 两个子目录）。NAS 上可填绝对路径或共享文件夹路径 |
+
+> NAS 提示：在绿联 / 群晖等 NAS 的 Docker Compose 界面中粘贴 `docker-compose.yml` 内容，把 `DATA_DIR` 改成 NAS 上实际文件夹路径（例如 `/volume1/docker/software-download-center`），该文件夹下建好 `data`、`software` 两个子目录并放入内容（`software/<软件id>/` 下放安装包和教程）；如果容器启动后访问 403/404，检查文件夹及文件的读取权限（需允许容器内 nginx 用户读取）。
+
+#### 4. 更新站点代码
+
+```bash
+git pull                  # 或覆盖源码
+docker compose up -d --build
+```
+
+**只更新软件、安装包、教程、JSON 时不需要重建镜像**，直接改 `${DATA_DIR}` 下的文件即可（JSON 与素材均为 `no-cache`，刷新页面立即生效）。
+
+#### 5. 改端口
+
+编辑 `.env` 的 `PORT=其他端口`，执行 `docker compose up -d`。
+
+---
+
+## 五、日常维护手册
+
+### 5.1 更新或新增一款软件
+
+1. 在 `site-data/software/` 下建一个以软件 `id` 命名的文件夹（如 `site-data/software/dingtalk/`），后面所有文件都放进去。
+2. 把安装包/压缩包放进该文件夹，文件名建议带版本号，例如 `DingTalk_7.7.0_x64.exe`。
+3. 把安装教程、设置教程（PDF 或长图 PNG/JPG/WebP）也放进同一个文件夹，例如 `install-guide.pdf`、`settings-guide.png`（教程文件不会出现在下载按钮里，文件名只需自己能分清即可，避免与安装包重名）。
+4. 图标一般不需要：不填 `icon` 时页面自动用软件名首字显示；确实想要专属图标就放一张 `icon.png` 到同一文件夹，并写 `"icon": "software/dingtalk/icon.png"`。
+5. 编辑 `site-data/data/software.json` 对应条目：`download.file` 和教程 `src` 都写成 `software/<软件id>/<文件名>`；`download.sizeBytes` 写成带单位的字符串，如 `"128 MB"`、`"356 KB"`（页面上原样显示，想显示成什么就写什么）；新增软件可直接复制一份现有条目再改。
+6. 校验字段与文件是否齐全（在项目目录执行）：
+
+```bash
+pnpm run check        # 校验字段、路径、文件是否存在以及 sizeBytes 是否为合法字符串
+```
+
+7. 刷新浏览器页面查看效果，无需重启容器或 Nginx。
+
+> 把旧的安装包文件从目录中删掉，避免占用空间；`pnpm run check` 会把 `software/` 下未被 JSON 引用的文件列出来提醒。JSON 里引用不到的旧文件不影响运行。
+
+### 5.2 software.json 字段说明
+
+顶层：
+
+| 字段 | 说明 |
+|---|---|
+| `site.brand` / `site.title` / `site.subtitle` | 页头与首页显示的公司名、站点名、副标题 |
+| `site.notice` | 预留字段（首页顶部栏只保留标题与搜索框，当前不展示） |
+| `categories[]` | `{ id, name, icon, description }`，`icon` 用 emoji 即可 |
+| `apps[]` | 软件条目数组 |
+
+软件条目 `apps[]`：
+
+| 字段 | 必填 | 说明 |
+|---|---|---|
+| `id` | 是 | 唯一标识，只能小写字母、数字、连字符；详情页地址为 `/app/<id>` |
+| `name` | 是 | 软件名称 |
+| `category` | 是 | 必须是 `categories` 中已有的 `id` |
+| `summary` | 是 | 一句话简介，显示在卡片和详情页 |
+| `version` / `updatedAt` | 否 | 版本号、更新日期（`YYYY-MM-DD`） |
+| `icon` | 否 | 一般不用填，页面自动用软件名首字显示图标；如需专属图标填同一软件文件夹内的路径，如 `software/dingtalk/icon.png` |
+| `order` | 否 | 排序权重，越小越靠前 |
+| `download` | 是 | 单个下载项对象 |
+| `installTutorial` / `settingsTutorial` | 否 | 单个教程对象 `{ title, type, src }` |
+| `faqs[]` | 否 | 软件级常见问题 `{ question, answer }`，显示在详情页右侧栏 |
+
+下载项 `download`：
+
+| 字段 | 必填 | 说明 |
+|---|---|---|
+| `label` | 是 | 下载项名称，如「钉钉 Windows 版（64 位）」 |
+| `file` | 是 | 与软件同文件夹的相对路径，如 `software/dingtalk/DingTalk_7.6.20_x64.exe` |
+| `kind` | 否 | `installer` 安装程序（默认） / `portable` 绿色免安装版 / `archive` 需解压安装的压缩包；不填时 `.zip/.7z/.rar` 自动按 `archive` 处理 |
+| `version` / `updatedAt` | 否 | 该安装包版本与更新日期 |
+| `sizeBytes` | 是 | 文件大小的显示文本，**字符串**，自行标注单位，如 `"128 MB"`、`"356 KB"`、`"1.2 GB"`；页面原样展示（写成纯数字会报错） |
+| `note` | 否 | 下载按钮下方的提示文字；不填时按 `kind` 给默认提示 |
+| `unzipPassword` | 否 | 压缩包解压密码，填写后会在页面上显示 |
+
+三种 `kind` 的页面表现：
+
+| kind | 按钮文案 | 默认提示 |
+|---|---|---|
+| `installer` | 下载安装包 | 下载完成后双击运行，按安装向导提示完成安装 |
+| `portable` | 下载压缩包（绿色版） | 绿色免安装，下载后解压即可使用 |
+| `archive` | 下载压缩包 | 下载后请先解压，再按安装教程操作 |
+
+教程项 `installTutorial` / `settingsTutorial`：
+
+| 字段 | 说明 |
+|---|---|
+| `title` | 教程标题 |
+| `type` | `pdf` 或 `image` |
+| `src` | 与软件安装包同文件夹的相对路径，如 `software/dingtalk/install-guide.pdf` 或 `software/dingtalk/install-guide.png`；`image` 支持 `.png/.jpg/.jpeg/.webp` |
+
+`data/faq.json`：
+
+- `contacts[]`：`{ name, role, phone, email, remark }`，帮助页联系方式卡片
+- `faqs[]`：`{ question, answer, appId? }`，全局常见问题；填了 `appId` 会在问题后标注对应软件名
+
+### 5.3 校验脚本会检查什么
+
+- `software.json` / `faq.json` 是否为合法 JSON，必填字段是否齐全
+- 软件 `id`、分类 `id` 是否重复，`category` 是否已定义
+- 下载项扩展名是否在白名单内（`exe / msi / zip / 7z / rar`），`kind` 与扩展名是否矛盾（提醒）
+- 下载项 `file`、教程 `src` 是否都放在该软件自己的 `software/<软件id>/` 文件夹下（放错位置会报错）
+- 引用的安装包、教程文件（以及可选的 `icon`）是否真实存在
+- `sizeBytes` 是否为字符串且带有单位（缺失或写成数字会报错；不是「数字 + 单位」写法会提醒，但页面仍原样显示）
+- 教程 `type` 与文件扩展名是否匹配，长图是否过大（超过 15 MB 提醒）
+- `software/` 下是否有未被 `software.json` 引用的多余文件（提醒）
+- 有错误时退出码为 1；只有提醒时仍视为通过
+
+---
+
+## 六、常见问题
+
+- **首页提示「软件列表加载失败」**：确认 `${DATA_DIR}/data/software.json` 存在且为合法 JSON，`docker compose logs` 查看 Nginx 是否有权限报错。
+- **改了 JSON 刷新没变化**：确认改的是项目里的 `site-data/data/software.json`（Docker 方式还要确认 `.env` 的 `DATA_DIR` 指向该目录），并确认挂载路径正确：`docker compose exec software-download-center ls /usr/share/nginx/html/data`。
+- **下载按钮点击后页面直接打开文件而不是下载**：多为 Nginx 未加载本项目的 `nginx.conf`；确认 Dockerfile 构建时已把 `nginx.conf` 拷到 `/etc/nginx/conf.d/default.conf`。
+- **PDF 预览区域空白**：部分精简系统缺少内置 PDF 插件，使用教程右上角「新窗口打开」或「下载 PDF」即可。
+
+---
+
+## 六点五、品牌素材与配色
+
+- 视觉规范：《帆与浪 SAIL & WAVE》V2.2，颜色全部取自公司 logo 三色，logo 本身保持原色呈现
+- 主色：藏青场 `#0E367A` / `#164A94`（页头、页脚、顶部栏、详情 Hero、主按钮、选中态、进度条），纸面 `#EFF4F9`，白卡片 `#FFFFFF`，墨色 `#0B1F3A` / `#304963` / `#5B7086`
+- 点缀色：logo 浪红 `#C81B1D` / 深红字 `#A81416`，只用于使用提醒、复制密码提示等提醒类小元素，全页面积不超过 1%，不铺红底按钮与色块
+- 语义色：成功绿 `#1E7A5F` 只用于「已完成 / 已安装」状态
+- 形制：圆角 24（壳层 / 面板）/ 14（卡片）/ 8（控件）/ 999（胶囊），三层藏青调投影，首页顶栏 104px，内容最大宽度 1240px
+- 主题变量集中在 `src/styles/main.css` 的 `:root`（`--world-*`、`--paper`、`--ink-*`、`--line-*`、`--red-*`、`--radius-*`、`--shadow-*`），换色只改这一处
+- 原始 logo 更新后重新生成素材：`py scripts/prepare_brand_assets.py`（默认读取 `D:\芮航\芮航图形logo.png` 与 `D:\芮航\芮航文字logo.png`，可在脚本顶部 `MARK_SRC` / `WORD_SRC` 修改路径）
+  - `ruihang-mark.png`：图形 logo 去白底、裁切留白，用于页头
+  - `ruihang-wordmark-white.png`：文字 logo 白色版，用于深色页头 / 页脚
+  - `ruihang-wordmark.png`：文字 logo 原色（藏青）版，供浅色背景场景使用
+  - `favicon.png`：由图形 logo 生成 128×128 浏览器图标
+- 示例长图教程（`scripts/generate-sample-pngs.ps1`）的生成配色已同步为「帆与浪」V2.2 主题；已有占位截图待替换真实教程时一并替换
+
+## 七、当前示例数据说明
+
+为便于先跑通流程，`site-data/` 当前自带 10 款示例软件（钉钉、企业微信、WPS Office、腾讯文档、腾讯会议、Google Chrome、7-Zip、搜狗输入法、向日葵远程控制、火绒安全软件）。**注意：这是唯一的正式数据目录，直接把里面的示例替换成真实内容即可，不需要新建或复制目录：**
+
+- 每个 `site-data/software/<软件id>/` 里的 `.exe` 是**文本占位文件**，`.zip` 是内含占位说明的标准 zip，均不是真实安装包，上线前请替换
+- 每个 `site-data/software/<软件id>/` 里 `install-guide.*`、`settings-guide.*` 是示例教程：PDF 为英文步骤的示例文档，PNG 为脚本渲染的中文长图示例，上线前请替换为真实教程（删除原文件并同步改 JSON 中的 `src`）
+- 不再需要图标文件：JSON 中已不含 `icon` 字段，页面自动用软件名首字显示图标（如“钉钉”→ 钉、“WPS Office”→ W）
+- `site-data/data/faq.json` 中的内线电话与邮箱为示例占位，请改为公司实际联系方式
+- 替换完真实文件后，把 `software.json` 中对应 `sizeBytes` 改成实际大小（如 `"128 MB"`），再执行 `pnpm run check` 复查
+- 如确实想用脚本重新灌一份示例数据（会清空并重写 `site-data/`，真实文件会被删除），执行 `node scripts/generate-sample-data.mjs --force`，再执行 `pwsh -File scripts/generate-sample-pngs.ps1` 生成长图

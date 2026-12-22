@@ -1,0 +1,383 @@
+{
+  "site": {
+    "brand": "浙江芮航海运集团",
+    "title": "软件下载中心",
+    "subtitle": "常用办公软件统一入口：快速下载、自助安装、按步骤完成设置",
+    "notice": "当前为示例数据：安装包、图标与教程均为占位文件，请按 README 替换为真实素材"
+  },
+  "categories": [
+    {
+      "id": "office",
+      "name": "办公协作",
+      "icon": "💼",
+      "description": "即时通讯、文档协同与日常办公套件"
+    },
+    {
+      "id": "meeting",
+      "name": "通讯会议",
+      "icon": "🎥",
+      "description": "视频会议与远程沟通工具"
+    },
+    {
+      "id": "browser",
+      "name": "浏览器",
+      "icon": "🌐",
+      "description": "网页浏览与在线业务系统访问"
+    },
+    {
+      "id": "utility",
+      "name": "系统工具",
+      "icon": "🧰",
+      "description": "解压、输入法等装机必备小工具"
+    },
+    {
+      "id": "remote",
+      "name": "远程协助",
+      "icon": "🖥️",
+      "description": "远程控制与远程技术支持"
+    },
+    {
+      "id": "security",
+      "name": "安全防护",
+      "icon": "🛡️",
+      "description": "终端安全与病毒防护"
+    }
+  ],
+  "apps": [
+    {
+      "id": "dingtalk",
+      "name": "钉钉",
+      "category": "office",
+      "summary": "企业即时通讯与协同办公平台，支持消息、审批、考勤、视频会议与云文档。",
+      "version": "7.6.20",
+      "updatedAt": "2026-12-01",
+      "order": 1,
+      "download": {
+        "label": "钉钉 Windows 版（64 位）",
+        "kind": "installer",
+        "file": "software/dingtalk/DingTalk_7.6.20_x64.exe",
+        "version": "7.6.20",
+        "sizeBytes": "223 B",
+        "updatedAt": "2026-12-01",
+        "note": "下载完成后双击运行，按安装向导提示选择安装目录并完成安装"
+      },
+      "installTutorial": {
+        "title": "钉钉安装教程（PDF）",
+        "type": "pdf",
+        "src": "software/dingtalk/install-guide.pdf"
+      },
+      "settingsTutorial": {
+        "title": "钉钉首次设置长图教程",
+        "type": "image",
+        "src": "software/dingtalk/settings-guide.png"
+      },
+      "faqs": [
+        {
+          "question": "登录后提示版本过低？",
+          "answer": "在钉钉内打开「设置 → 关于钉钉 → 检查更新」升级，或回到本页下载最新安装包覆盖安装（不会影响聊天记录）。"
+        },
+        {
+          "question": "如何切换回公司组织？",
+          "answer": "点击左上角头像 →「切换组织」，选择「浙江芮航海运集团」即可。"
+        }
+      ]
+    },
+    {
+      "id": "wecom",
+      "name": "企业微信",
+      "category": "office",
+      "summary": "公司对外客户联系与内部沟通工具，可与企业微信客户群、审批和会议互通。",
+      "version": "4.1.30",
+      "updatedAt": "2026-12-02",
+      "order": 2,
+      "download": {
+        "label": "企业微信 Windows 版（64 位）",
+        "kind": "installer",
+        "file": "software/wecom/WeCom_4.1.30_x64.exe",
+        "version": "4.1.30",
+        "sizeBytes": "229 B",
+        "updatedAt": "2026-12-02",
+        "note": "下载完成后双击运行，点击「立即安装」即可，默认安装到 C 盘"
+      },
+      "installTutorial": {
+        "title": "企业微信安装教程（PDF）",
+        "type": "pdf",
+        "src": "software/wecom/install-guide.pdf"
+      },
+      "settingsTutorial": {
+        "title": "企业微信首次设置长图教程",
+        "type": "image",
+        "src": "software/wecom/settings-guide.png"
+      },
+      "faqs": [
+        {
+          "question": "登录后看不到内部通讯录？",
+          "answer": "请确认已通过管理员发送的邀请加入企业，并联系信息部核实账号是否已开通对应部门权限。"
+        }
+      ]
+    },
+    {
+      "id": "wps",
+      "name": "WPS Office",
+      "category": "office",
+      "summary": "国产办公套件，兼容 Word / Excel / PPT，支持 PDF 查看与编辑。",
+      "version": "12.1.0.18276",
+      "updatedAt": "2026-12-03",
+      "order": 3,
+      "download": {
+        "label": "WPS Office 个人版（64 位）",
+        "kind": "installer",
+        "file": "software/wps/WPS_Office_12.1.0.18276_x64.exe",
+        "version": "12.1.0.18276",
+        "sizeBytes": "227 B",
+        "updatedAt": "2026-12-03",
+        "note": "下载完成后双击运行，建议点击「自定义安装」把安装位置改到 D 盘"
+      },
+      "installTutorial": {
+        "title": "WPS Office 安装教程（PDF）",
+        "type": "pdf",
+        "src": "software/wps/install-guide.pdf"
+      },
+      "settingsTutorial": {
+        "title": "WPS Office 首次设置长图教程",
+        "type": "image",
+        "src": "software/wps/settings-guide.png"
+      },
+      "faqs": [
+        {
+          "question": "打开文档后提示需要登录才能编辑？",
+          "answer": "基础编辑无需登录；若进入在线协作或漫游功能需登录，可使用手机号快速登录，或把文档另存到本地后继续编辑。"
+        }
+      ]
+    },
+    {
+      "id": "tencent-docs",
+      "name": "腾讯文档",
+      "category": "office",
+      "summary": "在线协作文档桌面版，支持多人同时编辑表格、文档与收集表。",
+      "version": "3.6.2",
+      "updatedAt": "2026-12-04",
+      "order": 4,
+      "download": {
+        "label": "腾讯文档 Windows 版（64 位）",
+        "kind": "installer",
+        "file": "software/tencent-docs/TencentDocs_3.6.2_x64.exe",
+        "version": "3.6.2",
+        "sizeBytes": "229 B",
+        "updatedAt": "2026-12-04",
+        "note": "下载完成后双击运行，按提示完成安装并用微信扫码登录"
+      },
+      "installTutorial": {
+        "title": "腾讯文档安装长图教程",
+        "type": "image",
+        "src": "software/tencent-docs/install-guide.png"
+      },
+      "settingsTutorial": {
+        "title": "腾讯文档同步设置长图教程",
+        "type": "image",
+        "src": "software/tencent-docs/settings-guide.png"
+      },
+      "faqs": []
+    },
+    {
+      "id": "tencent-meeting",
+      "name": "腾讯会议",
+      "category": "meeting",
+      "summary": "视频会议工具，支持快速入会、屏幕共享与会议录制，适合远程沟通和线上培训。",
+      "version": "3.29.11",
+      "updatedAt": "2026-12-05",
+      "order": 5,
+      "download": {
+        "label": "腾讯会议 Windows 版（64 位）",
+        "kind": "installer",
+        "file": "software/tencent-meeting/TencentMeeting_3.29.11_x64.exe",
+        "version": "3.29.11",
+        "sizeBytes": "229 B",
+        "updatedAt": "2026-12-05",
+        "note": "下载完成后双击运行，按提示完成安装；首次入会前建议先测试麦克风与摄像头"
+      },
+      "installTutorial": {
+        "title": "腾讯会议安装教程（PDF）",
+        "type": "pdf",
+        "src": "software/tencent-meeting/install-guide.pdf"
+      },
+      "settingsTutorial": {
+        "title": "腾讯会议音视频设置长图教程",
+        "type": "image",
+        "src": "software/tencent-meeting/settings-guide.png"
+      },
+      "faqs": [
+        {
+          "question": "入会后对方听不到我的声音？",
+          "answer": "先检查左上角麦克风图标是否被静音，再到「设置 → 音频」确认选中了正确的麦克风设备，必要时拔插耳机后重新选择。"
+        }
+      ]
+    },
+    {
+      "id": "chrome",
+      "name": "Google Chrome",
+      "category": "browser",
+      "summary": "Google 官方浏览器，兼容公司各类在线业务系统，运行稳定、加载速度快。",
+      "version": "131.0.6778.205",
+      "updatedAt": "2026-12-06",
+      "order": 6,
+      "download": {
+        "label": "Google Chrome 离线安装包（64 位）",
+        "kind": "installer",
+        "file": "software/chrome/ChromeStandaloneSetup64_131.0.6778.205.exe",
+        "version": "131.0.6778.205",
+        "sizeBytes": "230 B",
+        "updatedAt": "2026-12-06",
+        "note": "离线完整安装包，下载完成后双击自动完成安装，无需联网下载组件"
+      },
+      "installTutorial": {
+        "title": "Chrome 安装教程（PDF）",
+        "type": "pdf",
+        "src": "software/chrome/install-guide.pdf"
+      },
+      "settingsTutorial": {
+        "title": "Chrome 首次设置长图教程",
+        "type": "image",
+        "src": "software/chrome/settings-guide.png"
+      },
+      "faqs": [
+        {
+          "question": "业务系统提示\"不支持当前浏览器\"？",
+          "answer": "请确认是通过 Chrome 打开，并检查地址栏左侧是否有兼容模式插件生效；如仍报错请截图联系信息部。"
+        }
+      ]
+    },
+    {
+      "id": "7zip",
+      "name": "7-Zip",
+      "category": "utility",
+      "summary": "免费开源的高压缩率解压工具，支持 zip、7z、rar 等常见压缩格式。",
+      "version": "25.01",
+      "updatedAt": "2026-12-07",
+      "order": 7,
+      "download": {
+        "label": "7-Zip 绿色压缩版（64 位）",
+        "kind": "portable",
+        "file": "software/7zip/7z2501-x64.zip",
+        "version": "25.01",
+        "sizeBytes": "332 B",
+        "updatedAt": "2026-12-07",
+        "note": "绿色免安装版：下载后解压到任意目录（建议 D:\\Tools\\7-Zip），双击 7zFM.exe 即可使用"
+      },
+      "installTutorial": {
+        "title": "7-Zip 解压使用长图教程",
+        "type": "image",
+        "src": "software/7zip/install-guide.png"
+      },
+      "settingsTutorial": {
+        "title": "7-Zip 常用设置长图教程",
+        "type": "image",
+        "src": "software/7zip/settings-guide.png"
+      },
+      "faqs": [
+        {
+          "question": "绿色版和安装版有什么区别？",
+          "answer": "绿色压缩版免安装、解压即用，适合没有管理员权限的电脑；安装版会集成右键菜单，解压更方便，可联系信息部安装。"
+        }
+      ]
+    },
+    {
+      "id": "sogou-pinyin",
+      "name": "搜狗输入法",
+      "category": "utility",
+      "summary": "常用中文拼音输入法，词库丰富，支持人名、专业术语和快捷短语。",
+      "version": "15.1.0",
+      "updatedAt": "2026-12-08",
+      "order": 8,
+      "download": {
+        "label": "搜狗输入法 Windows 版（64 位）",
+        "kind": "installer",
+        "file": "software/sogou-pinyin/SogouInput_15.1.0_x64.exe",
+        "version": "15.1.0",
+        "sizeBytes": "232 B",
+        "updatedAt": "2026-12-08",
+        "note": "下载完成后双击运行，安装时请取消勾选「设为默认浏览器主页」等捆绑选项"
+      },
+      "installTutorial": {
+        "title": "搜狗输入法安装长图教程",
+        "type": "image",
+        "src": "software/sogou-pinyin/install-guide.png"
+      },
+      "settingsTutorial": {
+        "title": "搜狗输入法设置教程（PDF）",
+        "type": "pdf",
+        "src": "software/sogou-pinyin/settings-guide.pdf"
+      },
+      "faqs": []
+    },
+    {
+      "id": "sunlogin",
+      "name": "向日葵远程控制",
+      "category": "remote",
+      "summary": "远程控制与远程协助工具，信息部可通过它远程帮你排查电脑问题。",
+      "version": "15.2.0",
+      "updatedAt": "2026-12-09",
+      "order": 9,
+      "download": {
+        "label": "向日葵远程控制 Windows 版（压缩包）",
+        "kind": "archive",
+        "file": "software/sunlogin/SunloginClient_15.2.0_x64.zip",
+        "version": "15.2.0",
+        "sizeBytes": "348 B",
+        "updatedAt": "2026-12-09",
+        "note": "下载后请先解压压缩包，双击 SunloginClient.exe 按提示完成安装",
+        "unzipPassword": "sdc@2026"
+      },
+      "installTutorial": {
+        "title": "向日葵解压安装长图教程",
+        "type": "image",
+        "src": "software/sunlogin/install-guide.png"
+      },
+      "settingsTutorial": {
+        "title": "向日葵安全设置长图教程",
+        "type": "image",
+        "src": "software/sunlogin/settings-guide.png"
+      },
+      "faqs": [
+        {
+          "question": "对方远程连接时提示需要验证码？",
+          "answer": "保持向日葵主界面打开，把界面上显示的验证码告知对方即可；验证码每次刷新后会变化，请以当前显示的为准。"
+        }
+      ]
+    },
+    {
+      "id": "huorong",
+      "name": "火绒安全软件",
+      "category": "security",
+      "summary": "轻量安静的终端安全软件，提供病毒查杀、弹窗拦截与 U 盘防护。",
+      "version": "6.0.3.0",
+      "updatedAt": "2026-12-10",
+      "order": 10,
+      "download": {
+        "label": "火绒安全软件（64 位完整安装包）",
+        "kind": "installer",
+        "file": "software/huorong/sysdiag-all-x64-6.0.3.0.exe",
+        "version": "6.0.3.0",
+        "sizeBytes": "235 B",
+        "updatedAt": "2026-12-10",
+        "note": "下载完成后双击运行，按提示完成安装后建议立即进行一次全盘查杀"
+      },
+      "installTutorial": {
+        "title": "火绒安全软件安装教程（PDF）",
+        "type": "pdf",
+        "src": "software/huorong/install-guide.pdf"
+      },
+      "settingsTutorial": {
+        "title": "火绒安全软件设置长图教程",
+        "type": "image",
+        "src": "software/huorong/settings-guide.png"
+      },
+      "faqs": [
+        {
+          "question": "安装火绒后电脑原有的杀毒软件需要卸载吗？",
+          "answer": "需要。建议只保留一款杀毒软件，安装前先在「设置 → 应用」中卸载其他杀毒软件或安全卫士，避免冲突导致卡顿。"
+        }
+      ]
+    }
+  ]
+}

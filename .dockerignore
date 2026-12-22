@@ -1,0 +1,8 @@
+node_modules
+dist
+deploy-data
+sample-data
+.git
+.env
+*.md
+scripts/.png-manifest.json

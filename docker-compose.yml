@@ -1,0 +1,14 @@
+services:
+  software-download-center:
+    build: .
+    image: software-download-center:latest
+    container_name: software-download-center
+    restart: unless-stopped
+    ports:
+      # 宿主机端口由 .env 的 PORT 决定，默认 18088（容器内固定 80）
+      - "${PORT:-18088}:80"
+    volumes:
+      # 数据与素材全部放在宿主机目录，更新软件只需拷贝文件 + 改 JSON，无需重建镜像
+      # software/<id>/ 下同时存放该软件的安装包/压缩包与教程文件
+      - "${DATA_DIR:-./site-data}/data:/usr/share/nginx/html/data:ro"
+      - "${DATA_DIR:-./site-data}/software:/usr/share/nginx/html/software:ro"

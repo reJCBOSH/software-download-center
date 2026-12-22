@@ -1,0 +1,9 @@
+node_modules/
+dist/
+release/
+site-data/software/
+.env
+*.local
+.DS_Store
+Thumbs.db
+scripts/.png-manifest.json

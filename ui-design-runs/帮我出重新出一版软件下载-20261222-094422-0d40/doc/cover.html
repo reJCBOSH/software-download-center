@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>帆与浪 · 软件下载中心新视觉规范 · 封面</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#07162E}
+.cover{
+  --ink:#0B1F3A;
+  --navy:#0E367A;
+  --deep:#07162E;
+  --paper:#EFF4F9;
+  --acc:#C81B1D;
+  --acc-bright:#FF6F66;
+  --muted:#9FB6CE;
+  --mono:"JetBrains Mono","Cascadia Mono",Consolas,monospace;
+  --sans:"Source Han Sans SC","Noto Sans SC","HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  position:relative;width:1600px;height:900px;overflow:hidden;
+  background:
+    radial-gradient(680px 520px at 88% 14%,rgba(22,74,148,.85),transparent 68%),
+    radial-gradient(620px 460px at -4% 106%,rgba(22,74,148,.55),transparent 70%),
+    repeating-linear-gradient(0deg,rgba(239,244,249,.05) 0 1px,transparent 1px 56px),
+    repeating-linear-gradient(90deg,rgba(239,244,249,.05) 0 1px,transparent 1px 56px),
+    linear-gradient(140deg,#07162E 0%,#0B2556 58%,#0E367A 100%);
+  color:var(--paper);font-family:var(--sans);
+}
+.cover::after{
+  content:"";position:absolute;right:-170px;bottom:-280px;width:780px;height:780px;
+  border-radius:50%;border:1px solid rgba(239,244,249,.12);
+  box-shadow:0 0 0 74px rgba(239,244,249,.035),0 0 0 148px rgba(239,244,249,.025);
+}
+.cover .top{
+  position:absolute;left:84px;right:84px;top:54px;display:flex;justify-content:space-between;
+  font:600 13px/1.6 var(--mono);letter-spacing:.22em;color:#B9CBE0;z-index:3;
+}
+.cover .top b{color:#FFFFFF;font-weight:600}
+.cover .body{position:absolute;left:84px;top:150px;width:900px;z-index:3}
+.eyebrow{display:flex;align-items:center;gap:14px;font:600 13px/1.5 var(--mono);
+  letter-spacing:.24em;color:#B9CBE0}
+.eyebrow::before{content:"";width:34px;height:2px;background:var(--acc)}
+.subject{margin-top:22px;font-size:160px;font-weight:800;line-height:1.02;letter-spacing:-.02em;color:#FFFFFF}
+.subject small{display:inline-block;font:600 24px/1 var(--mono);letter-spacing:.18em;
+  color:#A9C7F0;vertical-align:28px;margin-left:22px}
+.subtitle{margin-top:20px;font-size:32px;font-weight:700;letter-spacing:-.005em;line-height:1.35}
+.subtitle em{font-style:normal;color:#A9C7F0}
+.rule{margin:32px 0 22px;width:48px;height:3px;background:var(--acc)}
+.thesis{font-size:20px;line-height:1.85;color:#C9D8EC;max-width:31em}
+.thesis b{color:#FFFFFF;font-weight:650}
+.cover .bottom{
+  position:absolute;left:84px;right:84px;bottom:46px;display:flex;justify-content:space-between;
+  align-items:flex-end;z-index:3;
+}
+.meta{font:500 13px/1.8 var(--mono);letter-spacing:.12em;color:#9FB6CE}
+.meta b{display:block;color:#FFFFFF;font-family:var(--sans);font-size:15px;letter-spacing:.04em;font-weight:600;margin-bottom:3px}
+/* 右侧：logo 拆色 */
+.side{position:absolute;right:84px;top:138px;width:428px;z-index:3}
+.logo-card{background:#FFFFFF;border-radius:20px;padding:20px;display:flex;align-items:center;gap:18px;
+  box-shadow:0 26px 60px rgba(3,12,28,.45)}
+.logo-card img{width:112px;height:112px;border-radius:14px;object-fit:cover;display:block;flex:none;
+  box-shadow:0 0 0 1px rgba(11,31,58,.08)}
+.logo-card .lt{flex:1;min-width:0}
+.logo-card .lt small{display:block;font:600 10px/1.4 var(--mono);letter-spacing:.18em;color:#5B7086}
+.logo-card .lt b{display:block;font-size:20px;font-weight:800;color:#0B1F3A;line-height:1.35;margin-top:6px}
+.logo-card .lt span{display:block;font-size:12px;color:#5B7086;margin-top:4px;line-height:1.6}
+.derive{margin-top:14px;display:flex;flex-direction:column;gap:8px}
+.dr{display:flex;align-items:center;gap:12px;background:rgba(7,22,46,.55);border:1px solid rgba(239,244,249,.14);
+  border-radius:12px;padding:11px 14px}
+.dr i{width:26px;height:26px;border-radius:7px;flex:none;border:1px solid rgba(239,244,249,.35)}
+.dr .from{font:600 10px/1.4 var(--mono);letter-spacing:.08em;color:#9FB6CE;width:88px;flex:none}
+.dr .arrow{color:#9FB6CE;font-family:var(--mono);font-size:13px;flex:none}
+.dr b{font-size:14px;font-weight:650;color:#FFFFFF}
+.dr code{margin-left:auto;font:500 11px/1 var(--mono);color:#C9D8EC}
+.palette{margin-top:14px;padding:16px 16px 14px;border-radius:14px;background:rgba(7,22,46,.55);
+  border:1px solid rgba(239,244,249,.12)}
+.palette .pt{font:600 10px/1 var(--mono);letter-spacing:.18em;color:#9FB6CE;margin-bottom:11px}
+.bar{display:flex;height:15px;border-radius:99px;overflow:hidden;border:1px solid rgba(239,244,249,.2)}
+.bar i{display:block;height:100%}
+.bar-l{display:flex;justify-content:space-between;margin-top:9px;font:500 10px/1.4 var(--mono);
+  letter-spacing:.02em;color:#B9CBE0}
+</style>
+</head>
+<body>
+<div class="cover" data-doc-cover-root>
+  <div class="top"><span>RUIHANG · SOFTWARE DOWNLOAD CENTER</span><span>VISUAL SPEC <b>V2.2</b> / 2026.12</span></div>
+  <div class="body">
+    <div class="eyebrow">新视觉规范提案 · LOGO 同源配色</div>
+    <div class="subject">帆与浪<small>SAIL &amp; WAVE</small></div>
+    <div class="subtitle">软件下载中心 · <em>配色方案与样式规范</em></div>
+    <div class="rule"></div>
+    <p class="thesis"><b>藏青压场，帆白呼吸，浪红只点一下。</b><br>颜色仍然全部来自芮航海运 logo：方块蓝做场，白帆做纸面，红浪退回提醒的位置——只做必装红点与短标签，不铺大色块。</p>
+  </div>
+  <div class="side">
+    <div class="logo-card">
+      <img src="../board/assets/logo.png" alt="芮航海运 logo">
+      <div class="lt">
+        <small>LOGO → UI PALETTE</small>
+        <b>蓝白托底，红做点缀</b>
+        <span>只取 logo 里已有的蓝、白、红，<br>浪红面积不超过 1%。</span>
+      </div>
+    </div>
+    <div class="derive">
+      <div class="dr"><i style="background:#0E367A"></i><span class="from">LOGO 方块蓝</span><span class="arrow">→</span><b>藏青场 · 页头 / 主按钮</b><code>#0E367A</code></div>
+      <div class="dr"><i style="background:#FFFFFF"></i><span class="from">LOGO 帆白</span><span class="arrow">→</span><b>纸面 / 白卡片</b><code>#EFF4F9</code></div>
+      <div class="dr"><i style="background:#C81B1D"></i><span class="from">LOGO 浪红</span><span class="arrow">→</span><b>仅做提醒圆点与短标签</b><code>#C81B1D</code></div>
+    </div>
+    <div class="palette">
+      <div class="pt">COLOR RATIO · 帆白 62 / 藏青 27 / 白面 10 / 浪红 1</div>
+      <div class="bar">
+        <i style="width:62%;background:#EFF4F9"></i>
+        <i style="width:27%;background:#0E367A"></i>
+        <i style="width:10%;background:#FFFFFF"></i>
+        <i style="width:1%;background:#C81B1D"></i>
+      </div>
+      <div class="bar-l"><span>62% 帆白纸底</span><span>27% 藏青场</span><span>10% 白面</span><span>1% 浪红点缀</span></div>
+    </div>
+  </div>
+  <div class="bottom">
+    <div class="meta"><b>浙江芮航海运集团 · 内部工具视觉规范</b>方案与规范 · 不改动现有页面代码</div>
+    <div class="meta" style="text-align:right"><b>2026 年 12 月 22 日</b>配色 / 字体 / 形制 / 组件 / 页面</div>
+  </div>
+</div>
+</body>
+</html>

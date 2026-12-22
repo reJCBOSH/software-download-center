@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>软件下载中心 · 新视觉规范提案「帆与浪」</title>
+<style>
+:root{
+  --abyss:#07162E;
+  --abyss-2:#0C2148;
+  --paper:#EFF4F9;
+  --surface:#FFFFFF;
+  --world:#0E367A;
+  --world-2:#164A94;
+  --ink:#0B1F3A;
+  --ink-2:#304963;
+  --ink-3:#5B7086;
+  --accent:#C81B1D;
+  --accent-deep:#A81416;
+  --accent-press:#9E1214;
+  --accent-hover:#B31618;
+  --on-accent:#FFFFFF;
+  --line:#CFDCEA;
+  --line-soft:#E2EAF3;
+  --ok:#1E7A5F;
+  --bad:#8E1A1A;
+  --board-ink:#F2F6FA;
+  --board-muted:#9AB0C6;
+  --board-line:rgba(239,244,249,.14);
+  --gap:62px;
+  --fw:444px;
+  --mono:"JetBrains Mono","IBM Plex Mono","Cascadia Mono",Consolas,monospace;
+  --sans:"Source Han Sans SC","Noto Sans SC","HarmonyOS Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--abyss)}
+body{
+  background:
+    radial-gradient(760px 460px at 88% -8%,rgba(27,78,150,.46),transparent 66%),
+    radial-gradient(620px 500px at -4% 110%,rgba(22,74,148,.22),transparent 70%),
+    repeating-linear-gradient(0deg,rgba(239,244,249,.04) 0 1px,transparent 1px 48px),
+    repeating-linear-gradient(90deg,rgba(239,244,249,.04) 0 1px,transparent 1px 48px),
+    var(--abyss);
+  color:var(--board-ink);
+  font-family:var(--sans);
+  font-size:14px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums}
+svg.ic{display:block;flex:none}
+
+.poster{padding:24px 50px 20px;min-width:max-content;width:max-content}
+
+.masthead{
+  display:flex;align-items:flex-end;justify-content:space-between;gap:48px;
+  padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid var(--board-line);
+}
+.masthead .eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:#9AB0C6;
+  text-transform:uppercase;display:flex;align-items:center;gap:10px;
+}
+.masthead .eyebrow::before{content:"";width:26px;height:2px;background:#C81B1D}
+.masthead h1{
+  font-size:36px;line-height:1.16;font-weight:800;letter-spacing:-.015em;
+  margin:6px 0 6px;
+}
+.masthead h1 em{font-style:normal;color:#A9C7F0}
+.masthead .lede{color:var(--board-muted);font-size:13.5px;max-width:900px;line-height:1.7}
+.masthead .lede b{color:var(--board-ink);font-weight:600}
+.mast-meta{display:flex;gap:10px;flex:none;padding-bottom:4px}
+.mast-meta .tag{
+  border:1px solid var(--board-line);border-radius:9px;padding:8px 12px;
+  background:rgba(239,244,249,.035);min-width:92px;
+}
+.mast-meta .tag small{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--board-muted)}
+.mast-meta .tag b{display:block;font-size:13px;font-weight:600;margin-top:2px;white-space:nowrap}
+.mast-meta .tag.hot{border-color:rgba(239,244,249,.24);background:rgba(239,244,249,.06)}
+.mast-meta .tag.hot b{color:#FFFFFF}
+
+/* 横向帧带：箭头落在两帧画面区（sheet）的垂直中线上 */
+.rail{display:flex;align-items:flex-start;gap:var(--gap)}
+.frame{width:var(--fw);flex:none;position:relative}
+.frame:not(:last-child)::after{
+  content:"";position:absolute;top:350px;left:calc(100% + 8px);
+  width:calc(var(--gap) - 26px);height:2px;background:#7E98B6;
+  background-image:linear-gradient(90deg,#7E98B6 0 6px,transparent 6px 12px);
+  background-size:12px 2px;opacity:.95;
+}
+.frame:not(:last-child)::before{
+  content:"";position:absolute;top:342px;left:calc(100% + var(--gap) - 24px);
+  border:9px solid transparent;border-left-color:#7E98B6;border-right:0;z-index:2;
+}
+.frame-label{
+  height:44px;margin-bottom:12px;display:flex;align-items:center;gap:11px;
+  padding:0 14px;border-radius:10px;border:1px solid var(--board-line);
+  background:rgba(239,244,249,.05);
+}
+.frame-label .no{
+  font-family:var(--mono);font-weight:700;font-size:12.5px;letter-spacing:.03em;
+  color:var(--on-accent);background:#164A94;border-radius:6px;padding:2px 8px;
+}
+.frame-label b{font-size:14.5px;font-weight:650;letter-spacing:.01em}
+.frame-label em{font-style:normal;margin-left:auto;font-family:var(--mono);font-size:10px;
+  letter-spacing:.14em;color:var(--board-muted);text-transform:uppercase}
+.frame .why{
+  margin-top:11px;color:var(--board-muted);font-size:12px;line-height:1.65;
+}
+.frame .why b{color:var(--board-ink);font-weight:600}
+
+/* 帧内：纸面规范页 */
+.sheet{
+  height:578px;background:var(--paper);color:var(--ink);border-radius:16px;
+  padding:19px 19px 17px;display:flex;flex-direction:column;overflow:hidden;
+  position:relative;box-shadow:0 22px 46px rgba(0,0,0,.34);
+  border:1px solid rgba(255,255,255,.28);
+}
+.sheet-h{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;flex:none}
+.sheet-h .idx{
+  font-family:var(--mono);font-size:10px;font-weight:700;letter-spacing:.08em;
+  color:var(--world);border:1px solid rgba(14,54,122,.28);border-radius:5px;
+  padding:2px 6px;margin-top:3px;background:rgba(14,54,122,.08);flex:none;
+}
+.sheet-h h3{font-size:18.5px;line-height:1.25;font-weight:800;letter-spacing:-.01em}
+.sheet-h p{font-size:11.5px;color:var(--ink-3);line-height:1.55;margin-top:2px}
+.cap-tag{margin-left:auto;font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;
+  color:var(--ink-3);flex:none;padding-top:4px}
+
+/* ── 01 色彩 ─────────────────────────────── */
+.sw-row{display:grid;grid-template-columns:1.12fr .88fr;gap:9px;height:108px;flex:none}
+.sw{border-radius:11px;padding:12px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.sw .nm{font-size:12.5px;font-weight:650;letter-spacing:.01em}
+.sw .hex{font-family:var(--mono);font-size:10.5px;letter-spacing:.04em;margin-top:1px}
+.sw .role{font-size:10px;line-height:1.45;margin-top:auto;opacity:.85}
+.sw.world{background:
+  radial-gradient(120px 90px at 86% 14%,rgba(255,255,255,.18),transparent 70%),
+  repeating-radial-gradient(circle at 92% 8%,transparent 0 13px,rgba(239,244,249,.10) 13px 14px),
+  linear-gradient(140deg,#0E367A,#164A94);color:#EFF4F9}
+.sw.world .role{color:#C9D8EC}
+.sw.signal{background:#fff;color:var(--ink);border:1px solid var(--line);border-left:6px solid var(--accent)}
+.sw.signal .role{color:var(--ink-2)}
+.sw.signal .qty{position:absolute;right:11px;top:10px;font-family:var(--mono);font-size:10px;
+  color:var(--accent-deep);border:1px solid rgba(168,20,22,.32);border-radius:99px;padding:1px 7px;background:rgba(200,27,29,.05)}
+.sw-row2{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;height:44px;margin-top:8px;flex:none}
+.mini-sw{border-radius:9px;padding:7px 10px;display:flex;flex-direction:column;justify-content:center;
+  border:1px solid rgba(11,31,58,.12)}
+.mini-sw b{font-size:11px;font-weight:650}
+.mini-sw span{font-family:var(--mono);font-size:9.5px;color:var(--ink-3)}
+.mini-sw.paper{background:var(--paper);border:1px dashed #AEBAB5}
+.mini-sw.surf{background:#fff}
+.mini-sw.border{background:#CFDCEA;color:var(--ink)}
+.mini-sw.border span{color:var(--ink-2)}
+.ramp{display:flex;gap:9px;margin-top:9px;flex:none}
+.ramp .r{flex:1;min-width:0}
+.ramp .r i{display:block;height:22px;border-radius:7px;margin-bottom:5px;border:1px solid rgba(11,31,58,.08)}
+.ramp .r b{display:block;font-size:10.5px;font-weight:600}
+.ramp .r span{display:block;font-family:var(--mono);font-size:9px;color:var(--ink-3)}
+.ratio{display:flex;height:11px;border-radius:99px;overflow:hidden;margin-top:12px;
+  border:1px solid rgba(11,31,58,.12);flex:none}
+.ratio i{display:block;height:100%}
+.ratio-l{display:flex;justify-content:space-between;font-size:9.5px;color:var(--ink-3);
+  margin-top:5px;flex:none;font-variant-numeric:tabular-nums}
+.contrast{display:grid;grid-template-columns:1fr 1fr;gap:5px 9px;margin-top:9px;flex:none}
+.cr{display:flex;align-items:center;gap:7px;background:#fff;border:1px solid var(--line);
+  border-radius:8px;padding:4px 8px;font-size:9.5px;color:var(--ink-2)}
+.cr i{width:14px;height:14px;border-radius:4px;flex:none;display:grid;place-items:center;
+  font-style:normal;font-family:var(--mono);font-size:8px;font-weight:700}
+.cr b{margin-left:auto;font-family:var(--mono);font-size:10px;color:var(--ink);font-weight:700}
+.rule-strip{margin-top:auto;display:flex;align-items:center;gap:8px;font-size:10px;color:var(--ink-2);
+  background:rgba(11,31,58,.055);border-radius:8px;padding:7px 10px;flex:none}
+.rule-strip b{color:var(--ink);font-weight:650}
+.rule-strip .dot{width:3px;height:3px;border-radius:50%;background:var(--ink-3);flex:none}
+
+/* logo 溯源条 */
+.logo-src{display:flex;align-items:stretch;gap:7px;margin-top:8px;flex:none}
+.logo-src .mark{width:46px;height:46px;border-radius:10px;overflow:hidden;flex:none;
+  background:#0E367A;box-shadow:0 2px 8px rgba(11,31,58,.18)}
+.logo-src .mark img{width:100%;height:100%;object-fit:cover;display:block}
+.lsrc{flex:1;min-width:0;background:#fff;border:1px solid var(--line);border-radius:9px;
+  padding:5px 8px;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.lsrc b{font-size:9.5px;font-weight:650;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.lsrc b i{width:10px;height:10px;border-radius:3px;flex:none;border:1px solid rgba(11,31,58,.12)}
+.lsrc span{font-family:var(--mono);font-size:8px;color:var(--ink-3);white-space:nowrap}
+
+/* ── 02 字体 ─────────────────────────────── */
+.type-display{
+  padding:4px 0 12px;border-bottom:1px solid var(--line);flex:none;
+}
+.type-display .big{font-size:53px;line-height:1.08;font-weight:800;letter-spacing:-.025em;white-space:nowrap}
+.type-display .spec{display:flex;gap:10px;align-items:center;margin-top:7px;
+  font-family:var(--mono);font-size:9.5px;color:var(--ink-3);letter-spacing:.02em}
+.type-display .spec b{color:var(--world);font-weight:700}
+.type-rows{display:flex;flex-direction:column;gap:9px;margin-top:11px;flex:none}
+.trow{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:baseline}
+.trow .tk{font-family:var(--mono);font-size:9px;letter-spacing:.05em;color:var(--ink-3);line-height:1.45}
+.trow .tk b{display:block;font-family:var(--sans);font-size:10.5px;color:var(--ink);font-weight:650;letter-spacing:0}
+.trow .tv{min-width:0}
+.tv.h1{font-size:25px;font-weight:700;line-height:1.25;letter-spacing:-.01em}
+.tv.h2{font-size:17px;font-weight:700;line-height:1.35}
+.tv.body{font-size:14px;line-height:1.6;color:var(--ink-2)}
+.tv.meta{font-size:11.5px;color:var(--ink-3)}
+.tv.mono{font-family:var(--mono);font-size:11px;color:var(--ink);background:#fff;
+  border:1px solid var(--line);border-radius:6px;padding:4px 8px;display:inline-block}
+.scale-strip{display:flex;align-items:flex-end;gap:9px;margin-top:11px;padding:9px 10px;
+  background:#fff;border:1px solid var(--line);border-radius:9px;flex:none}
+.scale-strip span{font-weight:700;line-height:1;color:var(--ink)}
+.scale-strip span small{display:block;font-family:var(--mono);font-size:8px;font-weight:400;
+  color:var(--ink-3);margin-top:4px}
+.fonts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-top:10px;flex:none}
+.fcard{border:1px solid var(--line);border-radius:9px;padding:8px 9px;background:#fff}
+.fcard small{display:block;font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;color:var(--ink-3)}
+.fcard b{display:block;font-size:11px;font-weight:650;margin-top:2px;line-height:1.35}
+.fcard span{display:block;font-size:9.5px;color:var(--ink-3);margin-top:1px}
+.type-rules{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;flex:none}
+.type-rules li{list-style:none;font-size:10px;color:var(--ink-2);display:flex;gap:6px;align-items:flex-start;line-height:1.45}
+.type-rules li svg{width:11px;height:11px;color:var(--world);margin-top:2px}
+
+/* ── 03 形制 ─────────────────────────────── */
+.block{margin-top:8px;flex:none}
+.block:first-of-type{margin-top:0}
+.tight .spacers{padding:6px 11px 5px}
+.tight .spacers .sp i{height:12px}
+.tight .spacers .sp span{line-height:1.2}
+.tight .radii{gap:7px}
+.tight .rad{padding:5px 8px 6px}
+.tight .rad i{width:46px;height:26px;margin-bottom:3px}
+.tight .el{height:50px;padding:7px 9px}
+.tight .layout-stats{gap:6px}
+.tight .ls{padding:5px 8px}
+.tight .ls b{font-size:13px}
+.tight .ls span{margin-top:1px;line-height:1.25}
+.tight .icons-row .it{width:28px;height:28px}
+.tight .icons-row .it svg{width:15px;height:15px}
+.tight .motion{margin-top:6px;gap:6px}
+.tight .mo{padding:4px 7px;gap:5px}
+.tight .mo i{width:15px;height:15px}
+.block .bt{display:flex;align-items:center;gap:7px;font-family:var(--mono);font-size:9px;
+  letter-spacing:.08em;color:var(--ink-3);margin-bottom:7px}
+.block .bt b{font-family:var(--sans);font-size:10.5px;font-weight:650;color:var(--ink);letter-spacing:0}
+.spacers{display:flex;align-items:flex-end;gap:9px;background:#fff;border:1px solid var(--line);
+  border-radius:9px;padding:9px 11px 7px}
+.spacers .sp{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.spacers .sp i{display:block;height:16px;background:var(--world);border-radius:3px}
+.spacers .sp:nth-child(n+6) i{background:var(--world-2)}
+.spacers .sp span{font-family:var(--mono);font-size:8.5px;color:var(--ink-3)}
+.radii{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.rad{background:#fff;border:1px solid var(--line);border-radius:9px;padding:7px 8px 8px;text-align:center}
+.rad i{display:block;width:52px;height:36px;margin:0 auto 5px;background:linear-gradient(135deg,#E5EBE7,#F7F9FC);
+  border:1.5px solid var(--world-2)}
+.rad b{display:block;font-size:10.5px;font-weight:650}
+.rad span{display:block;font-family:var(--mono);font-size:8.5px;color:var(--ink-3)}
+.elev{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;padding:2px 2px 0}
+.el{background:#fff;border:1px solid rgba(11,31,58,.07);border-radius:11px;padding:9px 10px;height:66px;
+  display:flex;flex-direction:column;justify-content:space-between}
+.el b{font-size:10.5px;font-weight:650}
+.el span{font-family:var(--mono);font-size:7.5px;line-height:1.45;color:var(--ink-3);word-break:break-all}
+.el.rest{box-shadow:0 1px 2px rgba(11,31,58,.06),0 4px 12px rgba(11,31,58,.06)}
+.el.hover{box-shadow:0 2px 4px rgba(11,31,58,.07),0 12px 28px rgba(11,31,58,.12);transform:translateY(-2px)}
+.el.float{box-shadow:0 8px 16px rgba(11,31,58,.10),0 24px 46px rgba(11,31,58,.18)}
+.layout-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ls{background:rgba(11,31,58,.05);border-radius:9px;padding:7px 9px}
+.ls b{display:block;font-family:var(--mono);font-size:14px;font-weight:700;line-height:1.2;color:var(--ink)}
+.ls span{display:block;font-size:9px;color:var(--ink-3);margin-top:2px;line-height:1.35}
+.icons-row{display:flex;align-items:center;gap:8px}
+.icons-row .it{width:32px;height:32px;border-radius:8px;background:#fff;border:1px solid var(--line);
+  display:grid;place-items:center;color:var(--ink)}
+.icons-row .it svg{width:17px;height:17px}
+.icons-row .it.hot{background:var(--world);border-color:var(--world);color:var(--on-accent)}
+.icons-row .note{font-size:9.5px;color:var(--ink-3);line-height:1.45;margin-left:4px}
+.icons-row .note b{display:block;color:var(--ink);font-weight:650;font-size:10px}
+.motion{display:flex;gap:7px;margin-top:8px}
+.mo{flex:1;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 8px;display:flex;align-items:center;gap:7px}
+.mo i{width:18px;height:18px;border-radius:50%;border:2px solid var(--line);border-top-color:var(--world);flex:none}
+.mo b{font-family:var(--mono);font-size:10px;font-weight:700}
+.mo span{font-size:9px;color:var(--ink-3)}
+
+/* ── 04 组件 ─────────────────────────────── */
+.search{
+  height:42px;border-radius:9px;background:#fff;border:1px solid #BFCFE0;
+  display:flex;align-items:center;gap:8px;padding:0 12px;flex:none;
+  box-shadow:0 0 0 3px rgba(14,54,122,0);
+}
+.search svg{width:16px;height:16px;color:var(--ink-3)}
+.search span{font-size:12px;color:var(--ink-3);flex:1}
+.search kbd{font-family:var(--mono);font-size:9.5px;color:var(--ink-3);border:1px solid var(--line);
+  border-radius:5px;padding:1px 6px;background:#F7F9FC}
+.search.focus{border-color:var(--world);box-shadow:0 0 0 3px rgba(14,54,122,.20)}
+.chips{display:flex;gap:6px;margin-top:9px;flex:none;flex-wrap:nowrap}
+.chip{font-size:10.5px;padding:5px 10px;border-radius:99px;border:1px solid #C5D3E2;
+  background:#fff;color:var(--ink-2);white-space:nowrap}
+.chip.on{background:var(--world);border-color:var(--world);color:var(--on-accent);font-weight:650}
+.chip .ct{font-family:var(--mono);font-size:8.5px;opacity:.65;margin-left:3px}
+.card-demo{
+  background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;
+  box-shadow:0 1px 2px rgba(11,31,58,.05),0 8px 22px rgba(11,31,58,.07);
+  margin-top:11px;flex:none;
+}
+.card-top{display:flex;gap:11px}
+.tile{width:52px;height:52px;border-radius:13px;background:#E8EFF8;border:1px solid var(--line-soft);
+  display:grid;place-items:center;font-size:25px;font-weight:800;color:#0E367A;flex:none}
+.card-id{flex:1;min-width:0}
+.card-id .ttl{display:flex;align-items:center;gap:7px}
+.card-id .ttl b{font-size:18px;font-weight:700;letter-spacing:-.01em}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:9.5px;font-weight:700;color:var(--accent-deep);
+  letter-spacing:.02em}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
+.card-id .mt{font-size:10.5px;color:var(--ink-3);margin-top:2px;font-variant-numeric:tabular-nums}
+.card-demo .desc{font-size:11.5px;line-height:1.55;color:var(--ink-2);margin-top:9px}
+.tags{display:flex;gap:5px;margin-top:8px}
+.tagx{font-size:9.5px;color:var(--ink-2);border:1px solid var(--line);border-radius:5px;
+  padding:2px 6px;background:#FAFBFD}
+.actions{display:flex;gap:8px;margin-top:11px}
+.btn{height:38px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  font-family:var(--sans);font-size:12.5px;font-weight:650;border:1px solid transparent;padding:0 14px;white-space:nowrap}
+.btn svg{width:15px;height:15px}
+.btn.primary{flex:1;background:var(--world);color:var(--on-accent);border-color:#0B2B60}
+.btn.secondary{background:#fff;color:var(--ink);border-color:#BFCFE0}
+.states{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:11px;flex:none}
+.st{text-align:center}
+.st i{display:block;height:26px;border-radius:7px;margin-bottom:4px;border:1px solid transparent;position:relative}
+.st i::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px 0 0 -4px;
+  border-radius:50%;background:rgba(255,255,255,.55)}
+.st span{font-size:8.5px;color:var(--ink-3);line-height:1.3;display:block}
+.st.default i{background:var(--world)}
+.st.hover i{background:#0B2B60}
+.st.press i{background:#08214B}
+.st.disabled i{background:#E4EAF2;border-color:#D5DEEA}
+.st.disabled i::after{background:#B8C6D8}
+.st.secondary i{background:#fff;border-color:#BFCFE0}
+.st.secondary i::after{background:var(--ink)}
+.st.link i{background:transparent}
+.st.link i::after{width:22px;height:2px;border-radius:0;background:var(--world);margin:-1px 0 0 -11px}
+.bottom-row{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:10px;flex:none}
+.filechips{display:flex;gap:6px}
+.fchip{display:inline-flex;align-items:center;gap:5px;font-size:9.5px;color:var(--ink-2);
+  background:#fff;border:1px solid var(--line);border-radius:7px;padding:5px 8px}
+.fchip svg{width:12px;height:12px;color:var(--world)}
+.fchip b{font-weight:650;color:var(--ink)}
+.toast{display:inline-flex;align-items:center;gap:6px;background:var(--world);color:#EFF4F9;
+  border-radius:9px;padding:7px 11px;font-size:10px;box-shadow:0 10px 24px rgba(11,31,58,.25)}
+.toast svg{width:13px;height:13px;color:#FF8A80}
+.toast code{font-family:var(--mono);color:#FF8A80;font-size:9.5px}
+.rule-strip.b{flex:none}
+
+/* ── 05 落地页面 ───────────────────────────── */
+.mock{
+  border-radius:12px;overflow:hidden;border:1px solid #BFCFE0;background:var(--paper);
+  height:470px;display:flex;flex-direction:column;flex:none;position:relative;
+}
+.mock-top{
+  height:86px;flex:none;background:
+    radial-gradient(280px 130px at 78% 0%,rgba(255,255,255,.14),transparent 70%),
+    repeating-radial-gradient(circle at 96% 20%,transparent 0 16px,rgba(239,244,249,.08) 16px 17px),
+    linear-gradient(120deg,#0E367A,#0B2B60);
+  padding:0 16px;display:flex;align-items:center;gap:14px;color:#EFF4F9;
+}
+.mock-top .brand{font-size:19px;font-weight:800;letter-spacing:-.01em;white-space:nowrap}
+.mock-top .brand small{display:block;font-family:var(--mono);font-size:7.5px;font-weight:400;
+  letter-spacing:.16em;color:#B9CBE0;margin-top:1px}
+.mock-search{margin-left:auto;width:54%;height:36px;background:#fff;border-radius:9px;
+  display:flex;align-items:center;gap:7px;padding:0 10px;color:var(--ink-3);font-size:10.5px}
+.mock-search svg{width:14px;height:14px}
+.mock-search kbd{margin-left:auto;font-family:var(--mono);font-size:8px;border:1px solid var(--line);
+  border-radius:4px;padding:0 5px;background:#F7F9FC}
+.mock-bar{height:40px;flex:none;display:flex;align-items:center;gap:5px;padding:0 14px;
+  border-bottom:1px solid var(--line);background:rgba(239,244,249,.94)}
+.mchip{font-size:9.5px;padding:3px 9px;border-radius:99px;border:1px solid #C5D3E2;background:#fff;color:var(--ink-2);white-space:nowrap}
+.mchip.on{background:var(--world);border-color:var(--world);color:var(--on-accent);font-weight:650}
+.mock-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:11px 13px;min-height:0}
+.mcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;
+  display:flex;flex-direction:column;min-height:0}
+.mcard .mtop{display:flex;gap:8px;align-items:flex-start}
+.mtile{width:36px;height:36px;border-radius:10px;background:#E8EFF8;border:1px solid var(--line-soft);
+  display:grid;place-items:center;font-size:17px;font-weight:800;color:#0E367A;flex:none}
+.mname{font-size:12.5px;font-weight:700;line-height:1.25;display:flex;align-items:center;gap:5px}
+.mname .badge{font-size:7.5px;padding:1px 4px;border-radius:4px}
+.mmeta{font-size:8.5px;color:var(--ink-3);margin-top:2px;line-height:1.35}
+.mdesc{font-size:9px;color:var(--ink-2);line-height:1.45;margin-top:6px;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mfoot{display:flex;gap:5px;margin-top:auto;padding-top:7px}
+.mbtn{height:25px;border-radius:6px;font-size:8.5px;font-weight:650;display:inline-flex;
+  align-items:center;justify-content:center;gap:3px;padding:0 8px}
+.mbtn.p{flex:1;background:var(--world);color:var(--on-accent);border:1px solid #0B2B60}
+.mbtn.s{background:#fff;color:var(--ink);border:1px solid #BFCFE0}
+.mbtn svg{width:10px;height:10px}
+.mock-foot{height:30px;flex:none;background:var(--world);color:#B9CBE0;font-size:8.5px;
+  display:flex;align-items:center;justify-content:space-between;padding:0 14px}
+.pin{
+  position:absolute;width:21px;height:21px;border-radius:50%;background:#164A94;
+  color:var(--on-accent);font-family:var(--mono);font-size:10.5px;font-weight:700;
+  display:grid;place-items:center;box-shadow:0 0 0 3px rgba(7,22,46,.35),0 4px 10px rgba(0,0,0,.3);
+  z-index:3;
+}
+.pin-note{
+  position:absolute;font-size:8.5px;line-height:1;font-weight:700;color:var(--on-accent);
+  background:#164A94;border-radius:4px;padding:3px 6px;z-index:2;white-space:nowrap;
+  box-shadow:0 3px 8px rgba(0,0,0,.2);
+}
+.legend{margin-top:10px;display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;flex:none}
+.legend span{font-size:9.5px;color:var(--ink-2);display:flex;gap:6px;align-items:flex-start;line-height:1.45}
+.legend span i{flex:none;width:14px;height:14px;border-radius:50%;background:#164A94;
+  color:var(--on-accent);font-family:var(--mono);font-size:8.5px;font-weight:700;
+  display:grid;place-items:center;font-style:normal;margin-top:1px}
+
+.foot{
+  display:flex;align-items:center;justify-content:space-between;gap:30px;
+  margin-top:20px;padding-top:14px;border-top:1px solid var(--board-line);
+  color:var(--board-muted);font-size:11.5px;
+}
+.foot .fl{display:flex;gap:22px;align-items:center;flex-wrap:nowrap}
+.foot span{white-space:nowrap}
+.foot b{color:var(--board-ink);font-weight:600}
+.foot .amber{color:#9AB0C6;font-family:var(--mono);font-size:10.5px;letter-spacing:.05em}
+</style>
+</head>
+<body>
+<div class="poster">
+  <header class="masthead">
+    <div>
+      <div class="eyebrow">RUIHANG · SOFTWARE DOWNLOAD CENTER / VISUAL SPEC V2.2</div>
+      <h1>帆与浪：把 logo 拆成一套<em>更安静</em>的界面语言</h1>
+      <p class="lede">不再另起一套与品牌无关的颜色，而是从公司 logo 里取三件东西：<b>方块蓝做压场的藏青，白帆做呼吸的纸面，红浪退回提醒的位置</b>。藏青 <b>#0E367A</b>、帆白 <b>#FFFFFF</b> 承担几乎全部界面，浪红 <b>#C81B1D</b> 只以圆点和短标签出现、面积不超过 1%，不再铺成大片按钮或色块。下面 5 帧按 <b>色 → 字 → 形 → 件 → 页</b> 的顺序读取。</p>
+    </div>
+    <div class="mast-meta">
+      <div class="tag"><small>SPEC</small><b>5 帧 · 蓝白主调</b></div>
+      <div class="tag"><small>CONTRAST</small><b>正文 ≥ 4.5 : 1</b></div>
+      <div class="tag hot"><small>SCOPE</small><b>只出规范 · 不改代码</b></div>
+    </div>
+  </header>
+
+  <main class="rail">
+    <!-- ══════════════ 01 色彩系统 ══════════════ -->
+    <figure class="frame">
+      <div class="frame-label"><span class="no">01</span><b>色彩系统</b><em>Color</em></div>
+      <div class="sheet">
+        <div class="sheet-h">
+          <span class="idx">C</span>
+          <div><h3>藏青托底，浪红只点一下</h3><p>蓝与白承担界面，红退回提醒位置：只做必装圆点与短标签，不铺大色块。</p></div>
+          <span class="cap-tag">PALETTE</span>
+        </div>
+        <div class="sw-row">
+          <div class="sw world">
+            <div class="nm">藏青场 · NAVY</div>
+            <div class="hex">#0E367A → #164A94</div>
+            <div class="role">取自 logo 方块蓝 · 页头 / Hero / 主按钮 / 选中态 · 反白 11.5 : 1</div>
+          </div>
+          <div class="sw signal">
+            <span class="qty">面积 ≤ 1%</span>
+            <div class="nm">浪红 · ACCENT</div>
+            <div class="hex">#C81B1D · 只做点缀，不铺底</div>
+            <div class="role">取自 logo 浪红 · 必装圆点 / 提醒短标签 / 复制提示</div>
+          </div>
+        </div>
+        <div class="sw-row2">
+          <div class="mini-sw paper"><b>帆白纸底 · Paper</b><span>#EFF4F9</span></div>
+          <div class="mini-sw surf"><b>白面 · Surface</b><span>#FFFFFF</span></div>
+          <div class="mini-sw border"><b>划线 · Line</b><span>#CFDCEA</span></div>
+        </div>
+        <div class="logo-src">
+          <div class="mark"><img src="assets/logo.png" alt="芮航海运 logo"></div>
+          <div class="lsrc"><b><i style="background:#0E367A"></i>logo 方块蓝</b><span>#0E367A → 藏青场</span></div>
+          <div class="lsrc"><b><i style="background:#FFFFFF"></i>logo 帆白</b><span>#FFFFFF → 纸面 / 白面</span></div>
+          <div class="lsrc"><b><i style="background:#C81B1D"></i>logo 浪红</b><span>#C81B1D → 提醒点缀</span></div>
+        </div>
+        <div class="ramp">
+          <div class="r"><i style="background:#0B1F3A"></i><b>主墨</b><span>#0B1F3A</span></div>
+          <div class="r"><i style="background:#304963"></i><b>次墨</b><span>#304963</span></div>
+          <div class="r"><i style="background:#5B7086"></i><b>弱墨</b><span>#5B7086</span></div>
+          <div class="r"><i style="background:#A81416"></i><b>深红字</b><span>#A81416</span></div>
+        </div>
+        <div class="ratio">
+          <i style="width:62%;background:#EFF4F9"></i>
+          <i style="width:27%;background:#0E367A"></i>
+          <i style="width:10%;background:#fff"></i>
+          <i style="width:1%;background:#C81B1D"></i>
+        </div>
+        <div class="ratio-l"><span>62% 帆白纸底</span><span>27% 藏青场</span><span>10% 白面</span><span>1% 浪红点缀</span></div>
+        <div class="contrast">
+          <div class="cr"><i style="background:#0E367A;color:#FFFFFF">A</i>藏青底 / 白字<b>11.5</b></div>
+          <div class="cr"><i style="background:#fff;color:#A81416;box-shadow:inset 0 0 0 1px #CFDCEA">A</i>深红字 / 白面<b>7.6</b></div>
+          <div class="cr"><i style="background:#EFF4F9;color:#0E367A">A</i>藏青字 / 纸底<b>10.4</b></div>
+          <div class="cr"><i style="background:#EFF4F9;color:#5B7086">A</i>弱墨 / 纸底<b>4.6</b></div>
+        </div>
+        <div class="rule-strip"><b>蓝白主调</b><span>成功绿只给“已完成”</span><i class="dot"></i><span>浪红只做提醒圆点与短标签，不铺大色块</span></div>
+      </div>
+      <figcaption class="why"><b>替换点：</b>不再另起“深海蓝＋青绿＋金”的通用配色，而是只从 logo 取蓝、白、红三色：藏青承担页头页脚与主按钮，帆白做纸面，浪红退回提醒位置，只以圆点与短标签出现，面积不超过 1%。</figcaption>
+    </figure>
+
+    <!-- ══════════════ 02 字体与层级 ══════════════ -->
+    <figure class="frame">
+      <div class="frame-label"><span class="no">02</span><b>字体与层级</b><em>Type</em></div>
+      <div class="sheet">
+        <div class="sheet-h">
+          <span class="idx">T</span>
+          <div><h3>黑体压场，等宽报数</h3><p>标题用思源黑体 Heavy，版本号与体积交给等宽字——一眼分得清“名字”和“参数”。</p></div>
+          <span class="cap-tag">TYPOGRAPHY</span>
+        </div>
+        <div class="type-display">
+          <div class="big">软件下载中心</div>
+          <div class="spec"><b>DISPLAY</b> 思源黑体 Heavy · 56 / 64 px · 行高 1.1 · 字距 −0.02em</div>
+        </div>
+        <div class="type-rows">
+          <div class="trow">
+            <div class="tk"><b>页面标题</b>H1 · 28–32 px</div>
+            <div class="tv h1">常用软件，一次找齐</div>
+          </div>
+          <div class="trow">
+            <div class="tk"><b>区块标题</b>H2 · 20–22 px</div>
+            <div class="tv h2">安装与设置教程</div>
+          </div>
+          <div class="trow">
+            <div class="tk"><b>正文</b>Body · 15 px / 1.65</div>
+            <div class="tv body">把安装包、解压密码和设置教程放在同一处，新同事拿到链接就能自己装好。</div>
+          </div>
+          <div class="trow">
+            <div class="tk"><b>辅助信息</b>Meta · 12.5 px</div>
+            <div class="tv meta">办公协作 · 版本 7.6.20 · 大小 223 B · 更新于 2026-12-18</div>
+          </div>
+          <div class="trow">
+            <div class="tk"><b>版本与体积</b>Mono · 12 px</div>
+            <div class="tv"><span class="tv mono">v7.6.20&nbsp;&nbsp;/&nbsp;&nbsp;223 B&nbsp;&nbsp;/&nbsp;&nbsp;2026-12</span></div>
+          </div>
+        </div>
+        <div class="scale-strip">
+          <span style="font-size:22px">56<small>Display</small></span>
+          <span style="font-size:17px">32<small>H1</small></span>
+          <span style="font-size:14px">22<small>H2</small></span>
+          <span style="font-size:11.5px">17<small>卡片名</small></span>
+          <span style="font-size:10.5px">15<small>正文</small></span>
+          <span style="font-size:9.5px">12.5<small>Meta</small></span>
+          <span style="font-size:8.5px;font-family:var(--mono)">11<small>微标</small></span>
+          <span style="margin-left:auto;font-size:9.5px;color:var(--ink-3);line-height:1.4">一屏最多<br>5 个字号</span>
+        </div>
+        <div class="fonts">
+          <div class="fcard"><small>DISPLAY · SH</small><b>思源黑体</b><span>Heavy / Bold · 标题</span></div>
+          <div class="fcard"><small>BODY · UI</small><b>HarmonyOS Sans SC</b><span>Regular / Medium · 正文与控件</span></div>
+          <div class="fcard"><small>DATA · MONO</small><b>JetBrains Mono</b><span>Medium · 版本 / 大小 / 编号</span></div>
+        </div>
+        <ul class="type-rules">
+          <li><svg viewBox="0 0 256 256" fill="currentColor"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Z"/></svg>全站只用 400 / 500 / 700 三档字重</li>
+          <li><svg viewBox="0 0 256 256" fill="currentColor"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Z"/></svg>标题 700、正文 400，不用细体撑“高级感”</li>
+          <li><svg viewBox="0 0 256 256" fill="currentColor"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Z"/></svg>数字右对齐，版本和体积永远同一行</li>
+          <li><svg viewBox="0 0 256 256" fill="currentColor"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Z"/></svg>中文标题字距 −0.01em，正文不加字距</li>
+        </ul>
+      </div>
+      <figcaption class="why"><b>替换点：</b>原站字阶偏散、数字与中文同宽；新版固定 6 级字阶，把版本 / 大小 / 日期切成等宽“数据带”，卡片信息一眼可扫。</figcaption>
+    </figure>
+
+    <!-- ══════════════ 03 形制与节奏 ══════════════ -->
+    <figure class="frame">
+      <div class="frame-label"><span class="no">03</span><b>形制与节奏</b><em>Form</em></div>
+      <div class="sheet tight">
+        <div class="sheet-h">
+          <span class="idx">F</span>
+          <div><h3>骨架收紧，呼吸放大</h3><p>统一 4 的倍数间距、四级圆角与三层投影；界面安静，卡片才有层次。</p></div>
+          <span class="cap-tag">GRID · SHAPE</span>
+        </div>
+        <div class="block">
+          <div class="bt"><b>间距阶</b>SPACING · 4 的倍数</div>
+          <div class="spacers">
+            <div class="sp"><i style="width:4px"></i><span>4</span></div>
+            <div class="sp"><i style="width:8px"></i><span>8</span></div>
+            <div class="sp"><i style="width:12px"></i><span>12</span></div>
+            <div class="sp"><i style="width:16px"></i><span>16</span></div>
+            <div class="sp"><i style="width:24px"></i><span>24</span></div>
+            <div class="sp"><i style="width:32px"></i><span>32</span></div>
+            <div class="sp"><i style="width:44px"></i><span>48</span></div>
+            <div class="sp"><i style="width:60px"></i><span>64</span></div>
+            <div class="sp" style="margin-left:auto;text-align:right"><span style="font-family:var(--sans);font-size:9.5px;color:var(--ink-3);line-height:1.45">卡片内 16<br>区块间 32<br>页边距 48</span></div>
+          </div>
+        </div>
+        <div class="block">
+          <div class="bt"><b>圆角四档</b>RADIUS · 不再随手给 10 / 16</div>
+          <div class="radii">
+            <div class="rad"><i style="border-radius:22px"></i><b>壳层</b><span>24 ｜ 面板</span></div>
+            <div class="rad"><i style="border-radius:13px"></i><b>卡片</b><span>14 ｜ 软件卡</span></div>
+            <div class="rad"><i style="border-radius:8px"></i><b>控件</b><span>8 ｜ 按钮 / 输入</span></div>
+            <div class="rad"><i style="border-radius:99px"></i><b>胶囊</b><span>999 ｜ 分类 / 标签</span></div>
+          </div>
+        </div>
+        <div class="block">
+          <div class="bt"><b>三层投影</b>ELEVATION · 统一藏青调，不用纯黑</div>
+          <div class="elev">
+            <div class="el rest"><b>静置</b><span>0 1 2 .06 / 0 4 12 .06</span></div>
+            <div class="el hover"><b>悬停 −2px</b><span>0 2 4 .07 / 0 12 28 .12</span></div>
+            <div class="el float"><b>浮层</b><span>0 8 16 .10 / 0 24 46 .18</span></div>
+          </div>
+        </div>
+        <div class="block">
+          <div class="bt"><b>版面骨架</b>GRID · 桌面端</div>
+          <div class="layout-stats">
+            <div class="ls"><b>1240</b><span>内容最大宽度</span></div>
+            <div class="ls"><b>12 / 24</b><span>12 栏 · 槽宽 24</span></div>
+            <div class="ls"><b>320</b><span>卡片最小宽度</span></div>
+            <div class="ls"><b>64 / 104</b><span>内页页头 / 首页顶栏</span></div>
+          </div>
+        </div>
+        <div class="block">
+          <div class="bt"><b>图标与动效</b>PHOSPHOR REGULAR · 单一字重</div>
+          <div class="icons-row">
+            <span class="it"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg></span>
+            <span class="it hot"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg></span>
+            <span class="it"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Z"/></svg></span>
+            <span class="it"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM48,48H208v77.38l-24.69-24.7a16,16,0,0,0-22.62,0L53.37,208H48ZM208,208H76l96-96,36,36v60ZM96,120A24,24,0,1,0,72,96,24,24,0,0,0,96,120Zm0-32a8,8,0,1,1-8,8A8,8,0,0,1,96,88Z"/></svg></span>
+            <span class="it"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Z"/></svg></span>
+            <span class="it"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z"/></svg></span>
+            <span class="note"><b>Phosphor Regular · 一套字重</b>16 内联 / 20 按钮 / 24 页头；同屏不混线面</span>
+          </div>
+          <div class="motion">
+            <div class="mo"><i></i><div><b>120ms</b><span>按压反馈</span></div></div>
+            <div class="mo"><i></i><div><b>180ms</b><span>悬停 / 浮起</span></div></div>
+            <div class="mo"><i></i><div><b>240ms</b><span>展开 / 折叠</span></div></div>
+            <div class="mo" style="border-style:dashed"><div><b style="font-size:9px">cubic-bezier</b><span>(.2,.7,.2,1)</span></div></div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="why"><b>替换点：</b>旧版圆角、阴影和间距靠手感拼；新版把圆角归成“壳 / 卡 / 控件 / 胶囊”四档，投影统一藏青调三层，并规定首页顶栏压到 104px 内。</figcaption>
+    </figure>
+
+    <!-- ══════════════ 04 组件规范 ══════════════ -->
+    <figure class="frame">
+      <div class="frame-label"><span class="no">04</span><b>组件规范</b><em>Components</em></div>
+      <div class="sheet">
+        <div class="sheet-h">
+          <span class="idx">K</span>
+          <div><h3>一屏之内，只留主次两级</h3><p>主操作统一为藏青实底，浪红退成提醒圆点；界面只靠蓝白两级建立秩序。</p></div>
+          <span class="cap-tag">COMPONENTS</span>
+        </div>
+        <div class="search focus">
+          <svg viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>
+          <span>搜索软件名、用途或标签…</span><kbd>/</kbd>
+        </div>
+        <div class="chips">
+          <span class="chip on">办公协作<span class="ct">4</span></span>
+          <span class="chip">通讯会议<span class="ct">2</span></span>
+          <span class="chip">浏览器<span class="ct">1</span></span>
+          <span class="chip">系统工具<span class="ct">2</span></span>
+          <span class="chip">安全防护<span class="ct">1</span></span>
+        </div>
+        <div class="card-demo">
+          <div class="card-top">
+            <div class="tile">钉</div>
+            <div class="card-id">
+              <div class="ttl"><b>钉钉</b><span class="badge">必装</span></div>
+              <div class="mt">办公协作 · 版本 7.6.20 · 大小 223 B</div>
+            </div>
+          </div>
+          <div class="desc">企业通讯与协同办公，含考勤、审批与视频会议；新同事入职第一天就装。</div>
+          <div class="tags"><span class="tagx">即时通讯</span><span class="tagx">考勤审批</span><span class="tagx">视频会议</span></div>
+          <div class="actions">
+            <span class="btn primary"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>下载安装包</span>
+            <span class="btn secondary">查看详情</span>
+          </div>
+        </div>
+        <div class="states">
+          <div class="st default"><i></i><span>主按钮 · 默认</span></div>
+          <div class="st hover"><i></i><span>悬停 #0B2B60</span></div>
+          <div class="st press"><i></i><span>按下 #08214B</span></div>
+          <div class="st disabled"><i></i><span>禁用 · 灰面</span></div>
+          <div class="st secondary"><i></i><span>次按钮 · 白描边</span></div>
+          <div class="st link"><i></i><span>文字链 藏青字</span></div>
+        </div>
+        <div class="bottom-row">
+          <div class="filechips">
+            <span class="fchip"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M213.66,82.34l-56-56A8,8,0,0,0,152,24H56A16,16,0,0,0,40,40V216a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V88A8,8,0,0,0,213.66,82.34ZM160,51.31,188.69,80H160ZM200,216H56V40h88V88a8,8,0,0,0,8,8h48V216Z"/></svg><b>PDF</b> 安装教程</span>
+            <span class="fchip"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M208,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM48,48H208v77.38l-24.69-24.7a16,16,0,0,0-22.62,0L53.37,208H48ZM208,208H76l96-96,36,36v60ZM96,120A24,24,0,1,0,72,96,24,24,0,0,0,96,120Zm0-32a8,8,0,1,1-8,8A8,8,0,0,1,96,88Z"/></svg><b>长图</b> 设置教程</span>
+          </div>
+          <span class="toast"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Z"/></svg>已复制解压密码 <code>sdc@2026</code></span>
+        </div>
+        <div class="rule-strip b"><b>分类芯片</b><span>点选藏青实底，再点取消；浪红不参与选中态</span></div>
+      </div>
+      <figcaption class="why"><b>替换点：</b>主按钮改回 logo 蓝实底白字（对比 11.5:1），选中态、聚焦环与进度统一用藏青；浪红只留两处提醒——必装圆点与复制密码提示，其他位置不出现红底。</figcaption>
+    </figure>
+
+    <!-- ══════════════ 05 首页应用 ══════════════ -->
+    <figure class="frame">
+      <div class="frame-label"><span class="no">05</span><b>首页应用</b><em>Applied</em></div>
+      <div class="sheet" style="padding:17px 17px 15px">
+        <div class="sheet-h" style="margin-bottom:9px">
+          <span class="idx">P</span>
+          <div><h3>规范落到软件下载中心首页</h3><p>极简顶栏 + 单行分类 + 两列卡片；全页只有必装一处红点提醒。</p></div>
+          <span class="cap-tag">HOME</span>
+        </div>
+        <div class="mock">
+          <div class="mock-top">
+            <div class="brand">软件下载中心<small>RUIHANG · INTERNAL TOOLS</small></div>
+            <div class="mock-search">
+              <svg viewBox="0 0 256 256" fill="currentColor"><path d="M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z"/></svg>
+              <span>搜索软件名、用途或标签…</span><kbd>/</kbd>
+            </div>
+            <span class="pin" style="left:150px;top:6px">1</span>
+          </div>
+          <div class="mock-bar">
+            <span class="mchip on">办公协作</span>
+            <span class="mchip">通讯会议</span>
+            <span class="mchip">浏览器</span>
+            <span class="mchip">系统工具</span>
+            <span class="mchip">远程协助</span>
+            <span class="mchip">安全防护</span>
+            <span class="pin" style="left:10px;top:78px">2</span>
+          </div>
+          <div class="mock-grid">
+            <div class="mcard">
+              <div class="mtop">
+                <div class="mtile">钉</div>
+                <div>
+                  <div class="mname">钉钉 <span class="badge">必装</span></div>
+                  <div class="mmeta">7.6.20 · 223 B</div>
+                </div>
+                <span class="pin" style="left:8px;top:144px">3</span>
+              </div>
+              <div class="mdesc">企业通讯与协同办公，含考勤、审批与视频会议。</div>
+              <div class="mfoot">
+                <span class="mbtn p"><svg viewBox="0 0 256 256" fill="currentColor"><path d="M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z"/></svg>下载</span>
+                <span class="mbtn s">详情</span>
+                <span class="pin" style="left:200px;top:246px">4</span>
+              </div>
+            </div>
+            <div class="mcard">
+              <div class="mtop"><div class="mtile">企</div><div><div class="mname">企业微信</div><div class="mmeta">4.1.36 · 180 B</div></div></div>
+              <div class="mdesc">与微信互通的企业通讯与客户联系工具。</div>
+              <div class="mfoot"><span class="mbtn p">下载</span><span class="mbtn s">详情</span></div>
+            </div>
+            <div class="mcard">
+              <div class="mtop"><div class="mtile">W</div><div><div class="mname">WPS Office</div><div class="mmeta">12.1.0 · 245 B</div></div></div>
+              <div class="mdesc">文档、表格、演示三合一，兼容 Office 格式。</div>
+              <div class="mfoot"><span class="mbtn p">下载</span><span class="mbtn s">详情</span></div>
+            </div>
+            <div class="mcard">
+              <div class="mtop"><div class="mtile">腾</div><div><div class="mname">腾讯会议</div><div class="mmeta">3.28.2 · 156 B</div></div></div>
+              <div class="mdesc">跨端视频会议，支持共享屏幕与录制。</div>
+              <div class="mfoot"><span class="mbtn p">下载</span><span class="mbtn s">详情</span></div>
+            </div>
+          </div>
+          <div class="mock-foot"><span>浙江芮航海运集团 · 内部工具</span><span>共 10 款软件 · 6 个分类</span></div>
+        </div>
+        <div class="legend">
+          <span><i>1</i>顶栏 104px：只留站名 + 搜索框</span>
+          <span><i>2</i>分类芯片选中即藏青实底</span>
+          <span><i>3</i>首字图标 56px，logo 蓝字压雾蓝底</span>
+          <span><i>4</i>卡片主操作固定为“下载”藏青键</span>
+        </div>
+      </div>
+      <figcaption class="why"><b>落到页面：</b>顶栏保留最简结构、分类条只做单选切换；详情页与必装清单沿用同一藏青 Hero、同款藏青主按钮与白卡片，浪红只以必装红点、提醒短标签和复制提示出现。</figcaption>
+    </figure>
+  </main>
+
+  <footer class="foot">
+    <div class="fl">
+      <span><b>配色比例</b> 帆白 62 · 藏青 27 · 白面 10 · 浪红 1</span>
+      <span><b>字体</b> 思源黑体 + HarmonyOS Sans SC + JetBrains Mono</span>
+      <span><b>图标</b> Phosphor Regular 单一字重</span>
+    </div>
+    <span class="amber">SAIL &amp; WAVE SPEC · 2026.12 · RUIHANG</span>
+  </footer>
+</div>
+</body>
+</html>
