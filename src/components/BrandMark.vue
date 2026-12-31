@@ -1,12 +1,13 @@
 <script setup lang="ts">
-import { computed } from 'vue'
+import { siteConfig } from '../../site.config'
+import { assetUrl } from '../utils/format'
 
 withDefaults(defineProps<{ size?: number; alt?: string }>(), {
   size: 40,
   alt: '品牌标志',
 })
 
-const src = computed(() => `${import.meta.env.BASE_URL || '/'}brand/brand-mark.svg`)
+const src = assetUrl(siteConfig.logo.mark)
 </script>
 
 <template>

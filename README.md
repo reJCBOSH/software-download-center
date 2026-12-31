@@ -3,6 +3,7 @@
 面向企业内部员工的常用办公软件自助下载站：**快速下载、自助安装、按步骤完成设置**。仓库内容已做通用化处理，可直接作为企业内部软件下载门户的模板使用。
 
 - 技术栈：Vue 3 + Vite + TypeScript + Vue Router，手写「帆与浪」视觉样式，无第三方 UI 库
+- 品牌配置：公司名称、站点标题、提醒文案、页脚文案与 logo 路径统一在根目录 `site.config.ts` 中配置
 - 品牌素材：`public/brand/` 下提供通用 SVG 占位标志（图形标、字标、favicon），可替换为公司自己的 logo
 - 运行形态：纯静态站点，无后端、无数据库；Nginx（Docker 或原生）托管，数据与安装包通过目录挂载
 - 访问方式：内网免登录，默认端口 **18088**（`http://服务器IP:18088`）
@@ -28,6 +29,7 @@
 
 ```
 SoftwareDownloadCenter/
+├─ site.config.ts             品牌与站点统一配置（公司名、站点标题、提醒/页脚文案、logo 路径）
 ├─ src/                       前端源码（views / components / composables / router / styles / utils）
 ├─ public/brand/              通用 SVG 品牌占位素材（图形标、字标白色版、字标原色版、favicon）
 ├─ scripts/
@@ -82,9 +84,10 @@ git push
 
 首次拉取仓库后，需要自行创建数据文件（仓库不提交任何实际 JSON 数据）：
 
-1. 创建 `site-data/data/software.json`（软件清单、分类、站点信息），最小示例见「七、数据文件初始化（自行创建）」。
+1. 创建 `site-data/data/software.json`（软件清单与分类），最小示例见「七、数据文件初始化（自行创建）」。
 2. 创建 `site-data/data/faq.json`（联系方式与全局 FAQ），最小示例同样见第七节。
 3. 按需把安装包与教程放入 `site-data/software/<软件id>/`，并在 `software.json` 中填写对应的软件名称与路径。
+4. 按需修改根目录 `site.config.ts`，换成自己的公司名称、站点标题、提醒文案、页脚文案与 logo 路径（详见第 6.5 节）。
 
 ```bash
 pnpm install          # 安装依赖
@@ -229,10 +232,10 @@ pnpm run check        # 校验字段、路径、文件是否存在以及 sizeByt
 
 | 字段 | 说明 |
 |---|---|
-| `site.brand` / `site.title` / `site.subtitle` | 页头与首页显示的公司名、站点名、副标题 |
-| `site.notice` | 预留字段（当前页面使用固定提醒文案，内容在 `src/components/SiteNotice.vue` 中维护） |
 | `categories[]` | `{ id, name, icon, description }`，`icon` 用 emoji 即可，显示在首页分类标签前 |
 | `apps[]` | 软件条目数组 |
+
+> 站点品牌、标题、提醒文案、页脚文案与 logo 等不放在 `software.json` 中，统一在根目录 `site.config.ts` 配置。
 
 软件条目 `apps[]`：
 
@@ -300,20 +303,48 @@ pnpm run check        # 校验字段、路径、文件是否存在以及 sizeByt
 
 ---
 
-## 六点五、品牌素材与配色
+## 六点五、品牌与站点配置（site.config.ts）
+
+公司名称、站点标题、提醒文案、页脚文案与 logo 路径全部集中在根目录 `site.config.ts`，改这一处即可把项目变成自己的下载中心：
+
+```ts
+export const siteConfig = {
+  brand: '示例公司',                 // 公司 / 组织名称：页头、页脚、浏览器标题、logo alt
+  title: '软件下载中心',             // 站点名称：页头、页脚、浏览器标题
+  description: '公司内部软件下载中心：常用办公软件快速下载、安装与设置教程', // meta description
+  notice: '建议使用 Chrome / Edge 浏览器访问……', // 使用提醒文案；留空则不显示提醒条
+  footerDescription: '常用办公软件统一入口：快速下载、自助安装、按步骤完成设置',
+  footerCopyright: 'IT 支持维护',    // 页脚版权后缀
+  footerNote: '仅限公司内网使用',    // 页脚右侧说明
+  logo: {
+    mark: 'brand/brand-mark.svg',                 // 页头图形标
+    wordmark: 'brand/brand-wordmark-white.svg',  // 页头 / 页脚白色字标
+    favicon: 'brand/favicon.svg',                // 浏览器标签页图标
+  },
+}
+```
+
+修改方法：
+
+1. 改 `brand`、`title`、`description`、`notice` 与页脚文案；`notice` 写成空字符串 `''` 时首页与详情页都不显示提醒条。
+2. 替换 logo：把同名文件放进 `public/brand/` 覆盖即可（推荐 SVG）；如果换文件名或格式（如 `.png`），同步修改 `logo.mark` / `logo.wordmark` / `logo.favicon` 的相对路径，路径相对于 `public/`，开头不要加 `/`。
+3. `pnpm dev` 会自动热更新；部署前重新执行 `pnpm run build`（原生 Nginx 部署用 `pnpm run pack`），把新的 `index.html`、`assets/`、`brand/` 覆盖到服务器。
+4. 若想调整主题配色，改 `src/styles/main.css` 的 `:root` 变量即可（与品牌文案配置分开维护）。
+
+视觉规范补充：
 
 - 视觉规范：《帆与浪 SAIL & WAVE》V2.2，以藏青 / 纸白 / 浪红三色构成界面层级
 - 主色：藏青场 `#0E367A` / `#164A94`（页头、页脚、顶部栏、详情 Hero、主按钮、选中态、进度条），纸面 `#EFF4F9`，白卡片 `#FFFFFF`，墨色 `#0B1F3A` / `#304963` / `#5B7086`
-- 点缀色：浪红 `#C81B1D` / 深红字 `#A81416`，只用于使用提醒、复制密码提示等提醒类小元素，全页面积不超过 1%，不铺红底按钮与色块
+- 点缀色：浪红 `#C81B1D` / 深红字 `#A81416`，只用于使用提醒等提醒类小元素，全页面积不超过 1%，不铺红底按钮与色块
 - 语义色：成功绿 `#1E7A5F` 只用于成功 / 完成类状态提示
-- 形制：圆角 24（壳层 / 面板）/ 14（卡片）/ 8（控件）/ 999（胶囊），三层藏青调投影，首页顶栏 104px，内容最大宽度 1240px
-- 使用提醒统一由 `src/components/SiteNotice.vue` 提供：首页显示在搜索栏下方、分类栏上方，详情页内嵌在下载面板标题下方，均不可关闭；修改提醒文案只需改该组件
-- 详情页右侧栏仅保留联系 IT 支持入口（不再提供页内快速定位）；页面滚动超过 360px 后显示「返回顶部」悬浮按钮
+- 形制：圆角 24（壳层 / 面板）/ 14（卡片）/ 8（控件）/ 999（胶囊），三层藏青调投影，内容最大宽度 1240px
+- 使用提醒统一由 `src/components/SiteNotice.vue` 渲染，文案来自 `site.config.ts` 的 `notice`：首页显示在搜索栏下方、分类栏上方，详情页内嵌在下载操作区下方，均不可关闭
+- 详情页不再设置右侧栏，页面滚动超过 360px 后显示「返回顶部」悬浮按钮
 - 主题变量集中在 `src/styles/main.css` 的 `:root`（`--world-*`、`--paper`、`--ink-*`、`--line-*`、`--red-*`、`--radius-*`、`--shadow-*`），换色只改这一处
-- 通用品牌占位素材位于 `public/brand/`，替换为公司自己的 logo 后刷新即可：
+- 通用品牌占位素材位于 `public/brand/`：
   - `brand-mark.svg`：图形标志，用于页头
   - `brand-wordmark-white.svg`：白色字标，用于深色页头 / 页脚
-  - `brand-wordmark.svg`：藏青字标，供浅色背景场景使用
+  - `brand-wordmark.svg`：藏青字标，供浅色背景场景使用（当前页面未引用，可按需保留或删除）
   - `favicon.svg`：浏览器标签页图标
 
 ## 七、数据文件初始化（自行创建）
@@ -326,12 +357,6 @@ pnpm run check        # 校验字段、路径、文件是否存在以及 sizeByt
 
 ```json
 {
-  "site": {
-    "brand": "示例公司",
-    "title": "软件下载中心",
-    "subtitle": "常用办公软件统一入口：快速下载、自助安装、按步骤完成设置",
-    "notice": ""
-  },
   "categories": [
     { "id": "office", "name": "办公协作", "icon": "💬", "description": "即时通讯与协同办公" },
     { "id": "browser", "name": "浏览器", "icon": "🌐", "description": "网页浏览" }

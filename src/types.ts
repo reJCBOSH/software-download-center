@@ -41,15 +41,7 @@ export interface Category {
   description?: string
 }
 
-export interface SiteInfo {
-  brand: string
-  title: string
-  subtitle?: string
-  notice?: string
-}
-
 export interface SoftwareData {
-  site: SiteInfo
   categories: Category[]
   apps: SoftwareApp[]
 }

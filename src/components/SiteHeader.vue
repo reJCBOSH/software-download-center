@@ -1,15 +1,11 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import { RouterLink, useRoute } from 'vue-router'
 import BrandMark from './BrandMark.vue'
-import { useSoftware } from '../composables/useApps'
+import { siteConfig } from '../../site.config'
+import { assetUrl } from '../utils/format'
 
 const route = useRoute()
-const { site } = useSoftware()
-
-const brand = computed(() => site.value?.brand ?? '公司名称')
-const title = computed(() => site.value?.title ?? '软件下载中心')
-const wordmarkWhite = `${import.meta.env.BASE_URL || '/'}brand/brand-wordmark-white.svg`
+const wordmarkWhite = assetUrl(siteConfig.logo.wordmark)
 
 const navs = [
   { to: '/', label: '软件首页', match: (p: string) => p === '/' || p.startsWith('/app/') },
@@ -20,12 +16,12 @@ const navs = [
 <template>
   <header class="site-header">
     <div class="container header-inner">
-      <RouterLink to="/" class="brand" :aria-label="`${brand} ${title}，返回首页`">
-        <BrandMark :size="38" :alt="`${brand}标志`" />
+      <RouterLink to="/" class="brand" :aria-label="`${siteConfig.brand} ${siteConfig.title}，返回首页`">
+        <BrandMark :size="38" :alt="`${siteConfig.brand}标志`" />
         <span class="brand-divider" aria-hidden="true"></span>
         <span class="brand-text">
-          <img class="brand-wordmark" :src="wordmarkWhite" :alt="brand" draggable="false" />
-          <span class="brand-title">{{ title }}</span>
+          <img class="brand-wordmark" :src="wordmarkWhite" :alt="siteConfig.brand" draggable="false" />
+          <span class="brand-title">{{ siteConfig.title }}</span>
         </span>
       </RouterLink>
 

@@ -395,12 +395,6 @@ for (const d of appDefs) {
 }
 
 const software = {
-  site: {
-    brand: '示例公司',
-    title: '软件下载中心',
-    subtitle: '常用办公软件统一入口：快速下载、自助安装、按步骤完成设置',
-    notice: '当前为示例数据：安装包、图标与教程均为占位文件，请按 README 替换为真实素材',
-  },
   categories,
   apps,
 }

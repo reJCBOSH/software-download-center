@@ -1,12 +1,9 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
-import { useSoftware } from '../composables/useApps'
+import { siteConfig } from '../../site.config'
+import { assetUrl } from '../utils/format'
 
-const { site } = useSoftware()
-const brand = computed(() => site.value?.brand ?? '公司名称')
-const title = computed(() => site.value?.title ?? '软件下载中心')
-const wordmarkWhite = `${import.meta.env.BASE_URL || '/'}brand/brand-wordmark-white.svg`
+const wordmarkWhite = assetUrl(siteConfig.logo.wordmark)
 const year = new Date().getFullYear()
 </script>
 
@@ -15,11 +12,11 @@ const year = new Date().getFullYear()
     <div class="container footer-inner">
       <div class="footer-col footer-brand">
         <div class="footer-logo-row">
-          <img class="footer-wordmark" :src="wordmarkWhite" :alt="brand" draggable="false" />
+          <img class="footer-wordmark" :src="wordmarkWhite" :alt="siteConfig.brand" draggable="false" />
           <span class="footer-logo-sep">|</span>
-          <strong>{{ title }}</strong>
+          <strong>{{ siteConfig.title }}</strong>
         </div>
-        <p>常用办公软件统一入口：快速下载、自助安装、按步骤完成设置。</p>
+        <p>{{ siteConfig.footerDescription }}</p>
       </div>
       <div class="footer-col">
         <span class="footer-label">快速入口</span>
@@ -30,8 +27,8 @@ const year = new Date().getFullYear()
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© {{ year }} {{ brand }} IT 支持维护</span>
-      <span>仅限公司内网使用</span>
+      <span>© {{ year }} {{ siteConfig.brand }} {{ siteConfig.footerCopyright }}</span>
+      <span>{{ siteConfig.footerNote }}</span>
     </div>
   </footer>
 </template>

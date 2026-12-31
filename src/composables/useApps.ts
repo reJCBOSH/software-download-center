@@ -61,7 +61,6 @@ export function useSoftware() {
   return {
     state: softwareState,
     apps: sortedApps,
-    site: computed(() => softwareState.data?.site ?? null),
     categories: computed(() => softwareState.data?.categories ?? []),
     reload: loadSoftware,
   }

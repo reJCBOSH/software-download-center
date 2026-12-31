@@ -1,9 +1,11 @@
 <script setup lang="ts">
+import { siteConfig } from '../../site.config'
+
 defineProps<{ inline?: boolean; dark?: boolean }>()
 </script>
 
 <template>
-  <aside class="site-notice" :class="{ inline, dark }" role="alert" aria-label="使用提醒">
+  <aside v-if="siteConfig.notice" class="site-notice" :class="{ inline, dark }" role="alert" aria-label="使用提醒">
     <div class="notice-inner" :class="{ container: !inline }">
       <span class="notice-tag">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -13,7 +15,7 @@ defineProps<{ inline?: boolean; dark?: boolean }>()
         </svg>
         使用提醒
       </span>
-      <p>建议使用 Chrome / Edge 浏览器访问；可自定义安装位置的建议安装在 C 盘以外的磁盘并统一管理（如 D 盘software文件夹下）；安装遇到问题请联系 IT 支持。</p>
+      <p>{{ siteConfig.notice }}</p>
     </div>
   </aside>
 </template>

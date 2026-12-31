@@ -4,13 +4,11 @@ import { useRoute, useRouter, type LocationQueryRaw } from 'vue-router'
 import AppCard from '../components/AppCard.vue'
 import SiteNotice from '../components/SiteNotice.vue'
 import { useSoftware } from '../composables/useApps'
+import { siteConfig } from '../../site.config'
 
 const route = useRoute()
 const router = useRouter()
-const { state, apps, site, categories, reload } = useSoftware()
-
-const brand = computed(() => site.value?.brand ?? '公司名称')
-const title = computed(() => site.value?.title ?? '软件下载中心')
+const { state, apps, categories, reload } = useSoftware()
 
 const keyword = computed(() => String(route.query.q ?? ''))
 const activeCat = computed(() => {
@@ -63,7 +61,7 @@ function toggleCat(id: string) {
 }
 
 onMounted(() => {
-  document.title = `${title.value} · ${brand.value}`
+  document.title = `${siteConfig.title} · ${siteConfig.brand}`
 })
 </script>
 
@@ -72,7 +70,7 @@ onMounted(() => {
     <!-- 顶部栏：标题 + 搜索 -->
     <section class="topbar">
       <div class="container topbar-inner">
-        <h1 class="topbar-title">{{ title }}</h1>
+        <h1 class="topbar-title">{{ siteConfig.title }}</h1>
         <div class="topbar-search" role="search">
           <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="2" />

@@ -79,14 +79,7 @@ const fileExists = (relPath, where) => {
   return true
 }
 
-/* ---------------- site / categories ---------------- */
-if (!software.site || typeof software.site !== 'object') {
-  err('缺少 site 对象（brand / title）')
-} else {
-  if (!isStr(software.site.brand)) err('site.brand 不能为空')
-  if (!isStr(software.site.title)) err('site.title 不能为空')
-}
-
+/* ---------------- categories ---------------- */
 const categoryIds = new Set()
 if (!Array.isArray(software.categories) || software.categories.length === 0) {
   err('categories 必须是非空数组')

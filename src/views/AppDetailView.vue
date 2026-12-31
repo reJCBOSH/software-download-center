@@ -6,6 +6,7 @@ import SiteNotice from '../components/SiteNotice.vue'
 import TutorialViewer from '../components/TutorialViewer.vue'
 import { useSoftware } from '../composables/useApps'
 import { assetUrl } from '../utils/format'
+import { siteConfig } from '../../site.config'
 
 const route = useRoute()
 const { state, apps, categories } = useSoftware()
@@ -21,7 +22,7 @@ const tutorial = computed(() => {
 watch(
   app,
   () => {
-    if (app.value) document.title = `${app.value.name} · 软件下载中心`
+    if (app.value) document.title = `${app.value.name} · ${siteConfig.title}`
   },
   { immediate: true },
 )

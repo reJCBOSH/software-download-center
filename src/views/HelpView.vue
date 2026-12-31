@@ -2,6 +2,7 @@
 import { computed, onMounted } from 'vue'
 import FaqAccordion from '../components/FaqAccordion.vue'
 import { useFaq, useSoftware } from '../composables/useApps'
+import { siteConfig } from '../../site.config'
 
 const { state, contacts, faqs, reload } = useFaq()
 const { apps } = useSoftware()
@@ -16,7 +17,7 @@ const faqItems = computed(() =>
 )
 
 onMounted(() => {
-  document.title = '帮助中心 · 软件下载中心'
+  document.title = `帮助中心 · ${siteConfig.title}`
 })
 </script>
 
