@@ -8,4 +8,3 @@ site-data/data/*.json
 *.local
 .DS_Store
 Thumbs.db
-scripts/.png-manifest.json

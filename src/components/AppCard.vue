@@ -9,7 +9,6 @@ const props = defineProps<{
   categoryName?: string
 }>()
 
-const download = computed(() => props.app.download)
 const iconUrl = computed(() => (props.app.icon ? assetUrl(props.app.icon) : ''))
 </script>
 
@@ -26,7 +25,7 @@ const iconUrl = computed(() => (props.app.icon ? assetUrl(props.app.icon) : ''))
         </div>
         <div class="card-sub">
           <span v-if="categoryName">{{ categoryName }}</span>
-          <span v-if="download?.version">v{{ download.version }}</span>
+          <span v-if="app.download?.version">v{{ app.download.version }}</span>
         </div>
       </div>
     </div>

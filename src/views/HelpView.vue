@@ -1,8 +1,7 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
+import { computed } from 'vue'
 import FaqAccordion from '../components/FaqAccordion.vue'
 import { useFaq, useSoftware } from '../composables/useApps'
-import { siteConfig } from '../../site.config'
 
 const { state, contacts, faqs, reload } = useFaq()
 const { apps } = useSoftware()
@@ -15,10 +14,6 @@ const faqItems = computed(() =>
     answer: f.answer,
   })),
 )
-
-onMounted(() => {
-  document.title = `帮助中心 · ${siteConfig.title}`
-})
 </script>
 
 <template>

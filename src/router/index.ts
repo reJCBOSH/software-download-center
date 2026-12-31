@@ -1,5 +1,6 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
+import { siteConfig } from '../../site.config'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
@@ -29,6 +30,11 @@ const router = createRouter({
     if (to.hash) return { el: to.hash, top: 88, behavior: 'smooth' }
     return { top: 0 }
   },
+})
+
+router.afterEach((to) => {
+  if (to.name === 'home') document.title = `${siteConfig.title} · ${siteConfig.brand}`
+  else if (typeof to.meta.title === 'string') document.title = `${to.meta.title} · ${siteConfig.title}`
 })
 
 export default router

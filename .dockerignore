@@ -1,8 +1,7 @@
 node_modules
 dist
-deploy-data
-sample-data
+release
+site-data
 .git
 .env
 *.md
-scripts/.png-manifest.json

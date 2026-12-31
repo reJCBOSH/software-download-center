@@ -98,7 +98,7 @@ onBeforeUnmount(() => {
         </header>
 
         <section id="tutorial" class="panel">
-          <TutorialViewer :tutorial="tutorial" heading="使用教程" />
+          <TutorialViewer :tutorial="tutorial" />
         </section>
       </template>
     </div>

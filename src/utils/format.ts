@@ -1,6 +1,6 @@
 import type { DownloadItem, DownloadKind } from '../types'
 
-const ARCHIVE_EXT = ['zip', '7z', 'rar', 'tar', 'gz', 'tgz']
+const ARCHIVE_EXT = ['zip', '7z', 'rar']
 
 /** 把 JSON 里的相对路径转成可访问的站点地址 */
 export function assetUrl(p: string): string {
@@ -8,7 +8,7 @@ export function assetUrl(p: string): string {
   return base + p.replace(/^\/+/, '')
 }
 
-export function fileExt(file: string): string {
+function fileExt(file: string): string {
   const clean = file.split('?')[0].split('#')[0]
   const idx = clean.lastIndexOf('.')
   return idx >= 0 ? clean.slice(idx + 1).toLowerCase() : ''
@@ -19,7 +19,7 @@ export function fileName(file: string): string {
 }
 
 /** 判断下载项性质：优先 kind，其次按扩展名推断 */
-export function resolveKind(d: DownloadItem): DownloadKind {
+function resolveKind(d: DownloadItem): DownloadKind {
   if (d.kind) return d.kind
   return ARCHIVE_EXT.includes(fileExt(d.file)) ? 'archive' : 'installer'
 }

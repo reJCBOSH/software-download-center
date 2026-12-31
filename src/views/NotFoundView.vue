@@ -1,11 +1,5 @@
 <script setup lang="ts">
-import { onMounted } from 'vue'
 import { RouterLink } from 'vue-router'
-import { siteConfig } from '../../site.config'
-
-onMounted(() => {
-  document.title = `页面不存在 · ${siteConfig.title}`
-})
 </script>
 
 <template>

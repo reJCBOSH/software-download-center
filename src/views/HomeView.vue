@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue'
+import { computed } from 'vue'
 import { useRoute, useRouter, type LocationQueryRaw } from 'vue-router'
 import AppCard from '../components/AppCard.vue'
 import SiteNotice from '../components/SiteNotice.vue'
@@ -59,10 +59,6 @@ const hasFilter = computed(() => Boolean(keyword.value) || activeCat.value !== '
 function toggleCat(id: string) {
   patchQuery({ cat: activeCat.value === id ? undefined : id })
 }
-
-onMounted(() => {
-  document.title = `${siteConfig.title} · ${siteConfig.brand}`
-})
 </script>
 
 <template>

@@ -3,7 +3,7 @@
  * 组装可直接交给 Nginx 托管的静态站点目录：release/
  *   release/            ← dist 的全部内容（index.html、assets/、brand/…）
  *   release/data/       ← 数据目录下的 data/（software.json、faq.json）
- *   release/software/   ← 每个软件一个文件夹（<id>/），安装包、压缩包、教程 PDF/长图都在里面
+ *   release/software/   ← 每个软件一个文件夹（<id>/），安装包、压缩包、教程 PDF 都在里面
  *
  * 用法：
  *   node scripts/assemble-release.mjs                # 数据取 site-data
@@ -47,7 +47,7 @@ for (const entry of fs.readdirSync(distDir)) {
   fs.cpSync(path.join(distDir, entry), path.join(outDir, entry), { recursive: true })
 }
 
-// 2) 运行数据（只复制约定的四个目录，避免把无关文件带进站点）
+// 2) 运行数据（只复制约定的两个目录，避免把无关文件带进站点）
 const DATA_FOLDERS = ['data', 'software']
 let totalBytes = 0
 let totalFiles = 0

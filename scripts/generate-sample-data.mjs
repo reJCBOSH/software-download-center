@@ -14,7 +14,8 @@ import { fileURLToPath } from 'node:url'
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const argv = process.argv.slice(2)
 const outArg = argv.indexOf('--out')
-const out = outArg >= 0 && argv[outArg + 1] ? path.resolve(process.cwd(), argv[outArg + 1]) : path.join(root, 'site-data')
+const defaultSiteData = path.join(root, 'site-data')
+const out = outArg >= 0 && argv[outArg + 1] ? path.resolve(process.cwd(), argv[outArg + 1]) : defaultSiteData
 if (out === root) throw new Error('输出目录不能是项目根目录')
 if (fs.existsSync(out) && !argv.includes('--force')) {
   console.error(`✗ 目录 ${out} 已存在。该脚本会清空并重写整个数据目录（真实安装包也会被删），`)
@@ -24,6 +25,10 @@ if (fs.existsSync(out) && !argv.includes('--force')) {
 
 fs.rmSync(out, { recursive: true, force: true })
 for (const d of ['data', 'software']) fs.mkdirSync(path.join(out, d), { recursive: true })
+// 重置默认数据目录时保留 Git 占位文件，避免生成后工作区出现 .gitkeep 被删除
+if (out === defaultSiteData) {
+  for (const d of ['data', 'software']) fs.writeFileSync(path.join(out, d, '.gitkeep'), '')
+}
 
 /* ---------------- 占位安装包 / 压缩包 ---------------- */
 function crc32(buf) {
@@ -184,8 +189,8 @@ const appDefs = [
     file: 'software/dingtalk/DingTalk_7.6.20_x64.exe',
     kind: 'installer',
     dlLabel: '钉钉 Windows 版（64 位）',
-    dlNote: '下载完成后双击运行，按安装向导提示选择安装目录并完成安装',    install: { type: 'pdf', title: '钉钉安装教程（PDF）', steps: ['Run the installer as administrator', 'Choose install directory and click Install', 'Wait until finished, then sign in with company phone number', 'Contact IT to join the organization if needed'] },
-    settings: { type: 'pdf', title: '钉钉首次设置使用教程', steps: [
+    dlNote: '下载完成后双击运行，按安装向导提示选择安装目录并完成安装',    install: { steps: ['Run the installer as administrator', 'Choose install directory and click Install', 'Wait until finished, then sign in with company phone number', 'Contact IT to join the organization if needed'] },
+    settings: { steps: [
       { t: '登录账号', d: '打开钉钉，使用公司登记的手机号获取验证码登录；首次登录需按提示完成实名验证。' },
       { t: '切换组织', d: '点击左上角头像，选择「切换组织」，确认当前组织为「示例公司」。' },
       { t: '开启消息提醒', d: '进入「设置 → 消息通知」，打开新消息通知和桌面顶部弹窗，避免漏掉重要通知。' },
@@ -202,8 +207,8 @@ const appDefs = [
     file: 'software/wecom/WeCom_4.1.30_x64.exe',
     kind: 'installer',
     dlLabel: '企业微信 Windows 版（64 位）',
-    dlNote: '下载完成后双击运行，点击「立即安装」即可，默认安装到 C 盘',    install: { type: 'pdf', title: '企业微信安装教程（PDF）', steps: ['Double click WeCom installer', 'Click Install and wait for completion', 'Sign in via phone number or company email', 'Verify that company name is shown at top-left'] },
-    settings: { type: 'pdf', title: '企业微信首次设置使用教程', steps: [
+    dlNote: '下载完成后双击运行，点击「立即安装」即可，默认安装到 C 盘',    install: { steps: ['Double click WeCom installer', 'Click Install and wait for completion', 'Sign in via phone number or company email', 'Verify that company name is shown at top-left'] },
+    settings: { steps: [
       { t: '扫码或手机号登录', d: '打开企业微信，使用管理员登记的手机号登录，并按提示在手机端确认。' },
       { t: '确认所在企业', d: '登录后点击左上角头像，确认企业名称为「示例公司」，如显示个人企业请联系IT 支持。' },
       { t: '开启消息通知', d: '进入「设置 → 消息通知」，勾选「新消息通知」与「声音提醒」，客户消息建议开启强提醒。' },
@@ -219,8 +224,8 @@ const appDefs = [
     file: 'software/wps/WPS_Office_12.1.0.18276_x64.exe',
     kind: 'installer',
     dlLabel: 'WPS Office 个人版（64 位）',
-    dlNote: '下载完成后双击运行，建议点击「自定义安装」把安装位置改到 D 盘',    install: { type: 'pdf', title: 'WPS Office 安装教程（PDF）', steps: ['Run WPS installer', 'Choose Custom install and set target folder to D drive', 'Uncheck bundled components you do not need', 'Click Install and wait for completion'] },
-    settings: { type: 'pdf', title: 'WPS Office 首次设置使用教程', steps: [
+    dlNote: '下载完成后双击运行，建议点击「自定义安装」把安装位置改到 D 盘',    install: { steps: ['Run WPS installer', 'Choose Custom install and set target folder to D drive', 'Uncheck bundled components you do not need', 'Click Install and wait for completion'] },
+    settings: { steps: [
       { t: '关闭推荐弹窗', d: '首次打开若出现会员或登录弹窗，点击右上角关闭按钮即可跳过。' },
       { t: '默认文件关联', d: '打开「设置 → 其他设置」，勾选需要默认用 WPS 打开的文档类型（文字、表格、演示）。' },
       { t: '修改自动保存位置', d: '进入「设置 → 文件与模板 → 文件保存位置」，把自动备份目录改到 D 盘，避免占用系统盘。' },
@@ -236,13 +241,13 @@ const appDefs = [
     file: 'software/tencent-docs/TencentDocs_3.6.2_x64.exe',
     kind: 'installer',
     dlLabel: '腾讯文档 Windows 版（64 位）',
-    dlNote: '下载完成后双击运行，按提示完成安装并用微信扫码登录',    install: { type: 'pdf', title: '腾讯文档安装使用教程', steps: [
+    dlNote: '下载完成后双击运行，按提示完成安装并用微信扫码登录',    install: { steps: [
       { t: '运行安装程序', d: '双击下载好的 TencentDocs_3.6.2_x64.exe，弹出用户账户控制提示时点击「是」。' },
       { t: '选择安装位置', d: '在安装界面点击「自定义安装」，将目录改到 D:\\Program Files\\TencentDocs，再点击「立即安装」。' },
       { t: '等待安装完成', d: '等待进度条走完，勾选「运行腾讯文档」后点击「完成」。' },
       { t: '扫码登录', d: '打开后用微信或企业微信扫描二维码登录，即可看到「与我共享」的团队文档。' },
     ] },
-    settings: { type: 'pdf', title: '腾讯文档同步设置使用教程', steps: [
+    settings: { steps: [
       { t: '开启自动同步', d: '点击右上角头像 →「设置」，开启「桌面端自动同步最近文档」。' },
       { t: '设置下载与缓存目录', d: '在「设置 → 文件」中把本地缓存目录改到 D 盘，定期清理缓存释放空间。' },
       { t: '固定常用文档', d: '在文档列表中右键常用表格，选择「固定到首页」，下次打开即可快速进入。' },
@@ -257,8 +262,8 @@ const appDefs = [
     file: 'software/tencent-meeting/TencentMeeting_3.29.11_x64.exe',
     kind: 'installer',
     dlLabel: '腾讯会议 Windows 版（64 位）',
-    dlNote: '下载完成后双击运行，按提示完成安装；首次入会前建议先测试麦克风与摄像头',    install: { type: 'pdf', title: '腾讯会议安装教程（PDF）', steps: ['Double click the installer', 'Accept license and click Install Now', 'Wait for installation to finish', 'Run audio and camera test on first launch'] },
-    settings: { type: 'pdf', title: '腾讯会议音视频设置使用教程', steps: [
+    dlNote: '下载完成后双击运行，按提示完成安装；首次入会前建议先测试麦克风与摄像头',    install: { steps: ['Double click the installer', 'Accept license and click Install Now', 'Wait for installation to finish', 'Run audio and camera test on first launch'] },
+    settings: { steps: [
       { t: '测试麦克风与扬声器', d: '打开腾讯会议 → 点击右上角「设置 → 音频」，选择正确的输入输出设备并点击「检测」。' },
       { t: '选择摄像头', d: '进入「设置 → 视频」，选择外接摄像头或笔记本自带摄像头，确认画面预览正常。' },
       { t: '开启虚拟背景', d: '进入「设置 → 虚拟背景」，选择一个公司统一的背景图或纯色背景，开会前即可生效。' },
@@ -274,8 +279,8 @@ const appDefs = [
     file: 'software/chrome/ChromeStandaloneSetup64_131.0.6778.205.exe',
     kind: 'installer',
     dlLabel: 'Google Chrome 离线安装包（64 位）',
-    dlNote: '离线完整安装包，下载完成后双击自动完成安装，无需联网下载组件',    install: { type: 'pdf', title: 'Chrome 安装教程（PDF）', steps: ['Run ChromeStandaloneSetup64.exe', 'Wait a few seconds for silent installation', 'Chrome opens automatically and asks to set as default browser', 'Click Set as default if prompted'] },
-    settings: { type: 'pdf', title: 'Chrome 首次设置使用教程', steps: [
+    dlNote: '离线完整安装包，下载完成后双击自动完成安装，无需联网下载组件',    install: { steps: ['Run ChromeStandaloneSetup64.exe', 'Wait a few seconds for silent installation', 'Chrome opens automatically and asks to set as default browser', 'Click Set as default if prompted'] },
+    settings: { steps: [
       { t: '设置为默认浏览器', d: '首次打开 Chrome 会弹出默认浏览器提示，点击「设为默认」；后续也可在「设置 → 默认浏览器」中修改。' },
       { t: '设置主页为业务入口', d: '打开「设置 → 外观 → 显示主页按钮」，选择「输入自定义网址」，填写公司业务系统地址后保存。' },
       { t: '登录账号同步书签', d: '点击右上角头像登录 Google 账号（如无账号可跳过），勾选同步书签和密码，换电脑可自动恢复。' },
@@ -291,13 +296,13 @@ const appDefs = [
     file: 'software/7zip/7z2501-x64.zip',
     kind: 'portable',
     dlLabel: '7-Zip 绿色压缩版（64 位）',
-    dlNote: '绿色免安装版：下载后解压到任意目录（建议 D:\\Tools\\7-Zip），双击 7zFM.exe 即可使用',    install: { type: 'pdf', title: '7-Zip 解压使用使用教程', steps: [
+    dlNote: '绿色免安装版：下载后解压到任意目录（建议 D:\\Tools\\7-Zip），双击 7zFM.exe 即可使用',    install: { steps: [
       { t: '下载压缩包', d: '在软件详情页点击「下载压缩包（绿色版）」，得到 7z2501-x64.zip 文件。' },
       { t: '解压到指定目录', d: '右键压缩包 → 选择「全部解压缩」，目标路径填写 D:\\Tools\\7-Zip，点击「提取」。' },
       { t: '运行主程序', d: '打开解压后的文件夹，双击 7zFM.exe 即可启动 7-Zip 文件管理器。' },
       { t: '发送快捷方式到桌面', d: '右键 7zFM.exe →「发送到 → 桌面快捷方式」，以后从桌面就能直接打开。' },
     ] },
-    settings: { type: 'pdf', title: '7-Zip 常用设置使用教程', steps: [
+    settings: { steps: [
       { t: '设置关联格式', d: '打开 7-Zip →「工具 → 选项 → 系统」，勾选需要默认用 7-Zip 打开的压缩格式（zip、7z、rar 等）。' },
       { t: '把常用目录加入收藏', d: '在 7-Zip 中进入常用文件夹，点击「收藏 → 添加到收藏」，下次可一键定位。' },
     ] },  },
@@ -311,13 +316,13 @@ const appDefs = [
     file: 'software/sogou-pinyin/SogouInput_15.1.0_x64.exe',
     kind: 'installer',
     dlLabel: '搜狗输入法 Windows 版（64 位）',
-    dlNote: '下载完成后双击运行，安装时请取消勾选「设为默认浏览器主页」等捆绑选项',    install: { type: 'pdf', title: '搜狗输入法安装使用教程', steps: [
+    dlNote: '下载完成后双击运行，安装时请取消勾选「设为默认浏览器主页」等捆绑选项',    install: { steps: [
       { t: '运行安装程序', d: '双击 SogouInput_15.1.0_x64.exe，弹出提示时点击「是」。' },
       { t: '取消捆绑选项', d: '在安装界面仔细查看勾选项，取消「设置浏览器主页」「安装推荐软件」等非必要选项。' },
       { t: '自定义安装目录', d: '点击「自定义安装」，把安装目录改到 D:\\Program Files\\SogouInput，再点击「立即安装」。' },
       { t: '等待完成', d: '安装完成后点击「完成」，按 Ctrl + 空格 即可切换到搜狗输入法。' },
     ] },
-    settings: { type: 'pdf', title: '搜狗输入法设置教程（PDF）', steps: ['Right click input method status bar and open Settings', 'Set Ctrl+Space as switch shortcut if needed', 'Disable news popups in Advanced settings', 'Add company terms to user dictionary'] },  },
+    settings: { steps: ['Right click input method status bar and open Settings', 'Set Ctrl+Space as switch shortcut if needed', 'Disable news popups in Advanced settings', 'Add company terms to user dictionary'] },  },
   {
     id: 'sunlogin',
     name: '向日葵远程控制',
@@ -329,13 +334,13 @@ const appDefs = [
     kind: 'archive',
     dlLabel: '向日葵远程控制 Windows 版（压缩包）',
     dlNote: '下载后请先解压压缩包，双击 SunloginClient.exe 按提示完成安装',
-    install: { type: 'pdf', title: '向日葵解压安装使用教程', steps: [
+    install: { steps: [
       { t: '下载并解压', d: '点击「下载压缩包」，下载完成后右键压缩包 →「全部解压缩」。' },
       { t: '运行安装程序', d: '打开解压后的文件夹，双击 SunloginClient.exe，点击「立即安装」。' },
       { t: '等待安装完成', d: '安装完成后勾选「运行向日葵」，点击「完成」打开主界面。' },
       { t: '把识别码告诉 IT', d: '需要远程协助时，把主界面上的「本机识别码」和「验证码」发给IT 支持即可。' },
     ] },
-    settings: { type: 'pdf', title: '向日葵安全设置使用教程', steps: [
+    settings: { steps: [
       { t: '设置访问密码', d: '打开向日葵 → 右上角「设置 → 安全」，设置一个固定的访问密码并妥善保管。' },
       { t: '开启无人值守访问', d: '在「设置 → 安全」中开启「无人值守访问」，外出时也能远程连接办公室电脑。' },
       { t: '关闭开机自启（按需）', d: '如果只是偶尔接受 IT 协助，可在「设置 → 常规」中关闭开机自动启动，减少后台占用。' },
@@ -350,8 +355,8 @@ const appDefs = [
     file: 'software/huorong/sysdiag-all-x64-6.0.3.0.exe',
     kind: 'installer',
     dlLabel: '火绒安全软件（64 位完整安装包）',
-    dlNote: '下载完成后双击运行，按提示完成安装后建议立即进行一次全盘查杀',    install: { type: 'pdf', title: '火绒安全软件安装教程（PDF）', steps: ['Uninstall other antivirus software first', 'Run sysdiag installer as administrator', 'Choose custom folder and click Install', 'Run a full scan after installation'] },
-    settings: { type: 'pdf', title: '火绒安全软件设置使用教程', steps: [
+    dlNote: '下载完成后双击运行，按提示完成安装后建议立即进行一次全盘查杀',    install: { steps: ['Uninstall other antivirus software first', 'Run sysdiag installer as administrator', 'Choose custom folder and click Install', 'Run a full scan after installation'] },
+    settings: { steps: [
       { t: '开启实时防护', d: '打开火绒 →「防护中心」，确认「病毒防护」「系统防护」「网络防护」均为开启状态。' },
       { t: '开启 U 盘防护', d: '进入「防护中心 → 病毒防护 → U 盘保护」，勾选接入 U 盘时自动扫描。' },
       { t: '设置定时查杀', d: '进入「病毒查杀 → 查杀设置」，开启每周定时快速查杀，建议安排在午休时间。' },
@@ -364,10 +369,9 @@ const apps = []
 
 for (const d of appDefs) {
   const sizeBytes = writePackage(d.file, d.name)
-  const slug = d.id
 
   // 使用教程：统一为单个 PDF
-  const tutorialFile = `software/${slug}/tutorial.pdf`
+  const tutorialFile = `software/${d.id}/tutorial.pdf`
   const steps = [...(d.install?.steps || []), ...(d.settings?.steps || [])].map((s) =>
     typeof s === 'string' ? s : `${s.t}：${s.d}`,
   )

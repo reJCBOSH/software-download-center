@@ -59,6 +59,10 @@ try {
   console.error(`✗ data/software.json 不是合法的 JSON：${e.message}`)
   process.exit(1)
 }
+if (!software || typeof software !== 'object' || Array.isArray(software)) {
+  console.error('✗ data/software.json 顶层必须是对象（包含 categories 与 apps）')
+  process.exit(1)
+}
 
 const referencedFiles = new Set()
 const fileExists = (relPath, where) => {
@@ -105,7 +109,7 @@ let tutorialCount = 0
 
 ;(software.apps || []).forEach((app, i) => {
   const at0 = `apps[${i}]`
-  if (!isStr(app || {}) && typeof app !== 'object') return err(`${at0}：必须是对象`)
+  if (!app || typeof app !== 'object' || Array.isArray(app)) return err(`${at0}：必须是对象`)
   const name = `${at0}${app?.id ? `(${app.id})` : ''}`
 
   if (!isStr(app.id)) err(`${name}：缺少 id`)
@@ -141,34 +145,34 @@ let tutorialCount = 0
     const at = `${name} download`
     downloadCount++
     if (!isStr(d.label)) err(`${at}：缺少 label（下载项名称）`)
-      if (!isStr(d.file)) {
-        err(`${at}：缺少 file（安装包或压缩包的相对路径）`)
-        return
-      }
-      const ext = extOf(d.file)
-      if (!PACKAGE_EXT.includes(ext)) {
-        err(`${at}：不支持的文件类型 .${ext || '(无扩展名)'}，只允许 ${PACKAGE_EXT.map((e) => '.' + e).join(' / ')}`)
-      }
-      if (d.kind !== undefined) {
-        if (!KINDS.includes(d.kind)) err(`${at}：kind 只能是 ${KINDS.join(' / ')}`)
-        else {
-          if (d.kind === 'installer' && ARCHIVE_EXT.includes(ext)) {
-            warn(`${at}：kind 为 installer，但文件是压缩包 .${ext}；若是需解压的安装包请改为 archive，绿色版请改为 portable`)
-          }
-          if (d.kind !== 'installer' && ['exe', 'msi'].includes(ext)) {
-            warn(`${at}：kind 为 ${d.kind}，但文件是 .${ext}；若实际是安装程序请改为 installer 或删除 kind`)
-          }
+    if (!isStr(d.file)) {
+      err(`${at}：缺少 file（安装包或压缩包的相对路径）`)
+      return
+    }
+    const ext = extOf(d.file)
+    if (!PACKAGE_EXT.includes(ext)) {
+      err(`${at}：不支持的文件类型 .${ext || '(无扩展名)'}，只允许 ${PACKAGE_EXT.map((e) => '.' + e).join(' / ')}`)
+    }
+    if (d.kind !== undefined) {
+      if (!KINDS.includes(d.kind)) err(`${at}：kind 只能是 ${KINDS.join(' / ')}`)
+      else {
+        if (d.kind === 'installer' && ARCHIVE_EXT.includes(ext)) {
+          warn(`${at}：kind 为 installer，但文件是压缩包 .${ext}；若是需解压的安装包请改为 archive，绿色版请改为 portable`)
+        }
+        if (d.kind !== 'installer' && ['exe', 'msi'].includes(ext)) {
+          warn(`${at}：kind 为 ${d.kind}，但文件是 .${ext}；若实际是安装程序请改为 installer 或删除 kind`)
         }
       }
-      if (d.sizeBytes === undefined || d.sizeBytes === null || d.sizeBytes === '') {
-        err(`${at}：缺少 sizeBytes（请填写带单位的字符串，如 "128 MB" 或 "356 KB"）`)
-      } else if (typeof d.sizeBytes !== 'string') {
-        err(`${at}：sizeBytes 应为字符串（当前为 ${typeof d.sizeBytes}；请改为如 "128 MB" 或 "356 KB"）`)
-      } else if (!SIZE_RE.test(d.sizeBytes.trim())) {
-        warn(`${at}：sizeBytes「${d.sizeBytes}」不是「数字 + 单位」的写法，建议改成如 "128 MB"、"356 KB"，否则页面上会原样显示`)
-      }
+    }
+    if (d.sizeBytes === undefined || d.sizeBytes === null || (typeof d.sizeBytes === 'string' && d.sizeBytes.trim() === '')) {
+      err(`${at}：缺少 sizeBytes（请填写带单位的字符串，如 "128 MB" 或 "356 KB"）`)
+    } else if (typeof d.sizeBytes !== 'string') {
+      err(`${at}：sizeBytes 应为字符串（当前为 ${typeof d.sizeBytes}；请改为如 "128 MB" 或 "356 KB"）`)
+    } else if (!SIZE_RE.test(d.sizeBytes.trim())) {
+      warn(`${at}：sizeBytes「${d.sizeBytes}」不是「数字 + 单位」的写法，建议改成如 "128 MB"、"356 KB"，否则页面上会原样显示`)
+    }
 
-      inAppFolder(d.file, at)
+    inAppFolder(d.file, at)
     fileExists(d.file, at)
   }
 
@@ -216,15 +220,20 @@ if (!fs.existsSync(faqPath)) {
 } else {
   try {
     const faq = JSON.parse(fs.readFileSync(faqPath, 'utf8').replace(/^\uFEFF/, ''))
-    if (faq.contacts !== undefined && !Array.isArray(faq.contacts)) err('faq.json：contacts 应为数组')
-    ;(faq.contacts || []).forEach((c, i) => {
-      if (!isStr(c.name)) err(`faq.json contacts[${i}]：缺少 name`)
-    })
-    if (faq.faqs !== undefined && !Array.isArray(faq.faqs)) err('faq.json：faqs 应为数组')
-    ;(faq.faqs || []).forEach((f, i) => {
-      if (!isStr(f.question) || !isStr(f.answer)) err(`faq.json faqs[${i}]：question 和 answer 都不能为空`)
-      if (f.appId && !appIds.has(f.appId)) warn(`faq.json faqs[${i}]：appId「${f.appId}」在 software.json 中不存在`)
-    })
+    if (!faq || typeof faq !== 'object' || Array.isArray(faq)) err('faq.json 顶层应为对象（包含 contacts 与 faqs）')
+    else {
+      if (faq.contacts !== undefined && !Array.isArray(faq.contacts)) err('faq.json：contacts 应为数组')
+      ;(faq.contacts || []).forEach((c, i) => {
+        if (!c || typeof c !== 'object' || Array.isArray(c)) err(`faq.json contacts[${i}]：必须是对象`)
+        else if (!isStr(c.name)) err(`faq.json contacts[${i}]：缺少 name`)
+      })
+      if (faq.faqs !== undefined && !Array.isArray(faq.faqs)) err('faq.json：faqs 应为数组')
+      ;(faq.faqs || []).forEach((f, i) => {
+        if (!f || typeof f !== 'object' || Array.isArray(f)) err(`faq.json faqs[${i}]：必须是对象`)
+        else if (!isStr(f.question) || !isStr(f.answer)) err(`faq.json faqs[${i}]：question 和 answer 都不能为空`)
+        else if (f.appId && !appIds.has(f.appId)) warn(`faq.json faqs[${i}]：appId「${f.appId}」在 software.json 中不存在`)
+      })
+    }
   } catch (e) {
     err(`data/faq.json 不是合法的 JSON：${e.message}`)
   }

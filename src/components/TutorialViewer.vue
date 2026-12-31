@@ -3,11 +3,10 @@ import { computed } from 'vue'
 import type { TutorialItem } from '../types'
 import { assetUrl, fileName } from '../utils/format'
 
-const props = defineProps<{ tutorial?: TutorialItem | null; heading?: string }>()
+const props = defineProps<{ tutorial?: TutorialItem | null }>()
 
 const src = computed(() => (props.tutorial ? assetUrl(props.tutorial.src) : ''))
 const fname = computed(() => (props.tutorial ? fileName(props.tutorial.src) : ''))
-const label = computed(() => props.heading || '使用教程')
 // 浏览器内置 PDF 阅读器：隐藏自带的缩略图/下载工具栏干扰，保留翻页与缩放
 const pdfSrc = computed(() => `${src.value}#toolbar=1&navpanes=0&view=FitH`)
 </script>
@@ -16,7 +15,7 @@ const pdfSrc = computed(() => `${src.value}#toolbar=1&navpanes=0&view=FitH`)
   <div class="tutorial">
     <div class="tutorial-head">
       <span class="bar" aria-hidden="true"></span>
-      <h2 v-if="heading">{{ heading }}</h2>
+      <h2>使用教程</h2>
       <div v-if="tutorial" class="tutorial-actions">
         <a class="btn btn-outline btn-sm" :href="src" target="_blank" rel="noopener">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -35,7 +34,7 @@ const pdfSrc = computed(() => `${src.value}#toolbar=1&navpanes=0&view=FitH`)
 
     <!-- PDF 内嵌预览 -->
     <div v-if="tutorial" class="pdf-wrap">
-      <iframe :src="pdfSrc" :title="label" class="pdf-frame" loading="lazy"></iframe>
+      <iframe :src="pdfSrc" title="使用教程" class="pdf-frame" loading="lazy"></iframe>
     </div>
     <div v-else class="tutorial-empty" role="status">暂无使用教程</div>
   </div>
