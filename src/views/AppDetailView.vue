@@ -13,7 +13,12 @@ const { state, apps, categories } = useSoftware()
 const app = computed(() => apps.value.find((a) => a.id === String(route.params.id)))
 const category = computed(() => categories.value.find((c) => c.id === app.value?.category))
 
-const tutorial = computed(() => app.value?.tutorial ?? null)
+const tutorial = computed(() => {
+  const t = app.value?.tutorial as unknown
+  if (!t || typeof t !== 'object' || Array.isArray(t)) return null
+  const src = typeof (t as { src?: unknown }).src === 'string' ? (t as { src: string }).src.trim() : ''
+  return src ? { src } : null
+})
 
 watch(
   [app, category],
@@ -99,7 +104,7 @@ onBeforeUnmount(() => {
           <!-- 主内容 -->
           <div class="detail-main">
             <!-- 使用教程 -->
-            <section v-if="tutorial" id="tutorial" class="panel">
+            <section id="tutorial" class="panel">
               <TutorialViewer :tutorial="tutorial" heading="使用教程" />
             </section>
           </div>

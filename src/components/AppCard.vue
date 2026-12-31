@@ -3,7 +3,6 @@ import { computed } from 'vue'
 import { RouterLink } from 'vue-router'
 import type { SoftwareApp } from '../types'
 import { assetUrl } from '../utils/format'
-import DownloadAction from './DownloadAction.vue'
 
 const props = defineProps<{
   app: SoftwareApp
@@ -35,9 +34,8 @@ const iconUrl = computed(() => (props.app.icon ? assetUrl(props.app.icon) : ''))
     <p class="card-summary">{{ app.summary }}</p>
 
     <div class="card-actions">
-      <DownloadAction v-if="download" :item="download" variant="compact" />
-      <RouterLink :to="`/app/${app.id}`" class="btn btn-outline btn-sm card-more">
-        详情与教程
+      <RouterLink :to="`/app/${app.id}`" class="btn btn-primary btn-sm card-more">
+        查看详情与教程
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
           <path d="M9 6l6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
         </svg>
@@ -150,6 +148,6 @@ const iconUrl = computed(() => (props.app.icon ? assetUrl(props.app.icon) : ''))
 }
 
 .card-more {
-  flex: none;
+  flex: 1;
 }
 </style>

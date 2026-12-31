@@ -3,10 +3,10 @@ import { computed } from 'vue'
 import type { TutorialItem } from '../types'
 import { assetUrl, fileName } from '../utils/format'
 
-const props = defineProps<{ tutorial: TutorialItem; heading?: string }>()
+const props = defineProps<{ tutorial?: TutorialItem | null; heading?: string }>()
 
-const src = computed(() => assetUrl(props.tutorial.src))
-const fname = computed(() => fileName(props.tutorial.src))
+const src = computed(() => (props.tutorial ? assetUrl(props.tutorial.src) : ''))
+const fname = computed(() => (props.tutorial ? fileName(props.tutorial.src) : ''))
 const label = computed(() => props.heading || '使用教程')
 // 浏览器内置 PDF 阅读器：隐藏自带的缩略图/下载工具栏干扰，保留翻页与缩放
 const pdfSrc = computed(() => `${src.value}#toolbar=1&navpanes=0&view=FitH`)
@@ -17,7 +17,7 @@ const pdfSrc = computed(() => `${src.value}#toolbar=1&navpanes=0&view=FitH`)
     <div class="tutorial-head">
       <span class="bar" aria-hidden="true"></span>
       <h2 v-if="heading">{{ heading }}</h2>
-      <div class="tutorial-actions">
+      <div v-if="tutorial" class="tutorial-actions">
         <a class="btn btn-outline btn-sm" :href="src" target="_blank" rel="noopener">
           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M14 4h6v6M20 4l-8.5 8.5M10 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
@@ -34,9 +34,10 @@ const pdfSrc = computed(() => `${src.value}#toolbar=1&navpanes=0&view=FitH`)
     </div>
 
     <!-- PDF 内嵌预览 -->
-    <div class="pdf-wrap">
+    <div v-if="tutorial" class="pdf-wrap">
       <iframe :src="pdfSrc" :title="label" class="pdf-frame" loading="lazy"></iframe>
     </div>
+    <div v-else class="tutorial-empty" role="status">暂无使用教程</div>
   </div>
 </template>
 
@@ -78,6 +79,18 @@ const pdfSrc = computed(() => `${src.value}#toolbar=1&navpanes=0&view=FitH`)
   overflow: hidden;
   border: 1px solid var(--line);
   background: var(--paper);
+}
+
+.tutorial-empty {
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink-mute);
+  font-size: 14px;
 }
 
 .pdf-frame {
