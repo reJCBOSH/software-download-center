@@ -9,7 +9,6 @@
  */
 import fs from 'node:fs'
 import path from 'node:path'
-import zlib from 'node:zlib'
 import { fileURLToPath } from 'node:url'
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -25,36 +24,6 @@ if (fs.existsSync(out) && !argv.includes('--force')) {
 
 fs.rmSync(out, { recursive: true, force: true })
 for (const d of ['data', 'software']) fs.mkdirSync(path.join(out, d), { recursive: true })
-
-/* ---------------- 图标 ---------------- */
-function letterIcon(letter, from, to, fontSize = 44) {
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="${from}"/>
-      <stop offset="1" stop-color="${to}"/>
-    </linearGradient>
-  </defs>
-  <rect width="96" height="96" rx="22" fill="url(#g)"/>
-  <circle cx="80" cy="16" r="30" fill="#ffffff" opacity="0.12"/>
-  <circle cx="12" cy="88" r="26" fill="#ffffff" opacity="0.08"/>
-  <text x="48" y="50" text-anchor="middle" dominant-baseline="central" font-family="'Microsoft YaHei','PingFang SC','Segoe UI',sans-serif" font-size="${fontSize}" font-weight="700" fill="#ffffff">${letter}</text>
-</svg>
-`
-}
-
-const chromeIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
-  <rect width="96" height="96" rx="22" fill="#ffffff"/>
-  <circle cx="48" cy="48" r="34" fill="#4285F4"/>
-  <path d="M48 14a34 34 0 0 1 29.4 17H48a17 17 0 0 0-15.6 10.2L18.8 28.6A34 34 0 0 1 48 14Z" fill="#EA4335"/>
-  <path d="M77.4 31A34 34 0 0 1 59.2 76.6L70 57.8A17 17 0 0 0 70.9 43l6.5-12Z" fill="#FBBC05"/>
-  <path d="M18.8 28.6l13.6 12.6A17 17 0 0 0 48 65a17 17 0 0 0 10.9-4l-13.7 23.8A34 34 0 0 1 18.8 28.6Z" fill="#34A853"/>
-  <circle cx="48" cy="48" r="15" fill="#fff"/>
-  <circle cx="48" cy="48" r="11.5" fill="#4285F4"/>
-</svg>
-`
-
-/* 图标不再生成：未配置 icon 时页面会自动用软件名首字显示图标 */
 
 /* ---------------- 占位安装包 / 压缩包 ---------------- */
 function crc32(buf) {
@@ -399,7 +368,9 @@ for (const d of appDefs) {
 
   // 使用教程：统一为单个 PDF
   const tutorialFile = `software/${slug}/tutorial.pdf`
-  const steps = [...(d.install?.steps || []), ...(d.settings?.steps || [])]
+  const steps = [...(d.install?.steps || []), ...(d.settings?.steps || [])].map((s) =>
+    typeof s === 'string' ? s : `${s.t}：${s.d}`,
+  )
   writePdf(tutorialFile, `${d.name} ${d.version} - User Guide`, steps, `${d.id} / tutorial / sample pdf`)
   const tutorial = { src: tutorialFile }
 
@@ -409,7 +380,8 @@ for (const d of appDefs) {
     file: d.file,
     version: d.version,
     sizeBytes: `${sizeBytes} B`,
-    note: d.dlNote,}
+    note: d.dlNote,
+  }
 
   apps.push({
     id: d.id,
@@ -418,7 +390,8 @@ for (const d of appDefs) {
     summary: d.summary,
     order: d.order,
     download,
-    tutorial,  })
+    tutorial,
+  })
 }
 
 const software = {

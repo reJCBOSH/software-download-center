@@ -38,7 +38,7 @@ onMounted(() => {
         <div v-else-if="state.error" class="state-box">
           <strong>联系方式加载失败</strong>
           <span>{{ state.error }}</span>
-          <button type="button" class="btn btn-navy btn-sm" @click="reload">重新加载</button>
+          <button type="button" class="btn btn-primary btn-sm" @click="reload">重新加载</button>
         </div>
         <div v-else-if="contacts.length === 0" class="state-box">
           <strong>暂未配置联系方式</strong>

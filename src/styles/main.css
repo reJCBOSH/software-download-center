@@ -12,24 +12,6 @@
   --world-hover: #0B2B60;
   --world-press: #08214B;
 
-  /* 兼容旧别名，统一指向新三色 */
-  --navy-950: #07162E;
-  --navy-900: #0B1F3A;
-  --navy-800: #0E367A;
-  --navy-700: #164A94;
-  --navy-600: #1B56A8;
-  --navy-200: #C9D8EC;
-  --navy-100: #D6E2F2;
-  --navy-50: #E8EFF8;
-
-  --accent-100: #E8EFF8;
-  --accent-200: #D6E2F2;
-  --accent-300: #C9D8EC;
-  --accent-400: #3F73BC;
-  --accent-500: #0E367A;
-  --accent-600: #0B2B60;
-  --accent-700: #08214B;
-
   /* 纸面与墨色 */
   --paper: #EFF4F9;
   --paper-deep: #E2EAF3;
@@ -42,35 +24,22 @@
   --line-strong: #BFCFE0;
 
   /* 浪红：仅提醒点缀 */
-  --red: #C81B1D;
   --red-deep: #A81416;
-  --red-bright: #FF8A80;
-
-  /* 语义色：成功绿只用于“已完成” */
-  --ok: #1E7A5F;
-  --ok-soft: #EEF7F3;
-  --ok-line: #BFE0D2;
-  --warn: #A81416;
-  --danger: #8E1A1A;
 
   /* 形制 */
   --radius-sm: 8px;
   --radius: 14px;
-  --radius-lg: 24px;
   --radius-chip: 999px;
 
-  /* 三层藏青调投影 */
+  /* 藏青调投影 */
   --shadow-xs: 0 1px 2px rgba(11, 31, 58, 0.06), 0 4px 12px rgba(11, 31, 58, 0.05);
   --shadow-sm: 0 2px 4px rgba(11, 31, 58, 0.07), 0 12px 28px rgba(11, 31, 58, 0.1);
-  --shadow-md: 0 8px 16px rgba(11, 31, 58, 0.1), 0 24px 46px rgba(11, 31, 58, 0.16);
-  --shadow-accent: 0 8px 20px rgba(14, 54, 122, 0.22);
 
   /* 节奏 */
   --header-h: 64px;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
   --t-fast: 120ms;
   --t-mid: 180ms;
-  --t-slow: 240ms;
 
   --font-sans: 'Source Han Sans SC', 'Noto Sans SC', 'HarmonyOS Sans SC', 'PingFang SC', 'Microsoft YaHei',
     'Segoe UI', system-ui, -apple-system, sans-serif;
@@ -194,17 +163,6 @@ kbd {
   border-color: var(--world-press);
 }
 
-.btn-navy {
-  background: var(--world);
-  border-color: var(--world);
-  color: #fff;
-}
-
-.btn-navy:hover {
-  background: var(--world-hover);
-  border-color: var(--world-hover);
-}
-
 .btn-outline {
   background: #fff;
   border-color: var(--line-strong);
@@ -215,15 +173,6 @@ kbd {
   border-color: var(--world);
   color: var(--world);
   background: #F7FAFD;
-}
-
-.btn-ghost {
-  background: transparent;
-  color: var(--world);
-}
-
-.btn-ghost:hover {
-  background: var(--navy-50);
 }
 
 .btn-sm {
@@ -239,27 +188,6 @@ kbd {
   font-size: 15px;
   border-radius: var(--radius-sm);
 }
-
-/* ---------- 徽标 ---------- */
-.badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  height: 22px;
-  padding: 0 8px;
-  border-radius: var(--radius-chip);
-  font-size: 12px;
-  font-weight: 600;
-  line-height: 1;
-  white-space: nowrap;
-}
-
-.badge-soft {
-  background: var(--navy-50);
-  color: var(--world-2);
-  font-weight: 500;
-}
-
 
 /* ---------- 页面标题区 ---------- */
 .page-head {
@@ -298,24 +226,7 @@ kbd {
   font-size: 17px;
 }
 
-.state-box .state-code {
-  font-size: 13px;
-  color: var(--ink-mute);
-  word-break: break-all;
-}
-
 /* ---------- 动效 ---------- */
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 .fade-enter-active,
 .fade-leave-active {
   transition: opacity var(--t-mid) var(--ease);

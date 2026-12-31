@@ -79,7 +79,3 @@ export function useFaq() {
     reload: loadFaq,
   }
 }
-
-export function findApp(apps: SoftwareApp[], id: string): SoftwareApp | undefined {
-  return apps.find((a) => a.id === id)
-}

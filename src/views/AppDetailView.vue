@@ -14,14 +14,12 @@ const app = computed(() => apps.value.find((a) => a.id === String(route.params.i
 const category = computed(() => categories.value.find((c) => c.id === app.value?.category))
 
 const tutorial = computed(() => {
-  const t = app.value?.tutorial as unknown
-  if (!t || typeof t !== 'object' || Array.isArray(t)) return null
-  const src = typeof (t as { src?: unknown }).src === 'string' ? (t as { src: string }).src.trim() : ''
+  const src = typeof app.value?.tutorial?.src === 'string' ? app.value.tutorial.src.trim() : ''
   return src ? { src } : null
 })
 
 watch(
-  [app, category],
+  app,
   () => {
     if (app.value) document.title = `${app.value.name} · 软件下载中心`
   },
@@ -61,14 +59,14 @@ onBeforeUnmount(() => {
       <div v-else-if="state.error && !app" class="state-box gap-top">
         <strong>软件数据加载失败</strong>
         <span>{{ state.error }}</span>
-        <RouterLink to="/" class="btn btn-navy btn-sm">返回首页</RouterLink>
+        <RouterLink to="/" class="btn btn-primary btn-sm">返回首页</RouterLink>
       </div>
 
       <!-- 未找到 -->
       <div v-else-if="!app" class="state-box gap-top">
         <strong>没有找到这款软件</strong>
         <span>它可能已下架或链接有误，请返回首页查看当前可下载的软件。</span>
-        <RouterLink to="/" class="btn btn-navy btn-sm">返回软件首页</RouterLink>
+        <RouterLink to="/" class="btn btn-primary btn-sm">返回软件首页</RouterLink>
       </div>
 
       <template v-else>
@@ -89,26 +87,18 @@ onBeforeUnmount(() => {
               <span v-else class="fallback">{{ app.name.slice(0, 1) }}</span>
             </div>
             <div class="hero-main">
-              <div class="hero-title-row">
-                <h1>{{ app.name }}</h1>
-              </div>
+              <h1>{{ app.name }}</h1>
               <p class="hero-summary">{{ app.summary }}</p>
             </div>
           </div>
 
-          <DownloadAction v-if="app.download" :item="app.download" variant="full" />
+          <DownloadAction v-if="app.download" :item="app.download" />
           <SiteNotice inline dark />
         </header>
 
-        <div class="detail-grid">
-          <!-- 主内容 -->
-          <div class="detail-main">
-            <!-- 使用教程 -->
-            <section id="tutorial" class="panel">
-              <TutorialViewer :tutorial="tutorial" heading="使用教程" />
-            </section>
-          </div>
-        </div>
+        <section id="tutorial" class="panel">
+          <TutorialViewer :tutorial="tutorial" heading="使用教程" />
+        </section>
       </template>
     </div>
 
@@ -223,20 +213,12 @@ onBeforeUnmount(() => {
   padding-top: 4px;
 }
 
-.hero-title-row {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.hero-title-row h1 {
+.hero-main h1 {
   font-size: 29px;
   font-weight: 800;
   letter-spacing: 0.01em;
   line-height: 1.25;
 }
-
 
 .hero-summary {
   margin-top: 9px;
@@ -246,54 +228,14 @@ onBeforeUnmount(() => {
   max-width: 760px;
 }
 
-/* ---------- 布局 ---------- */
-.detail-grid {
-  margin-top: 24px;
-}
-
-.detail-main {
-  display: flex;
-  flex-direction: column;
-  gap: 22px;
-  min-width: 0;
-}
-
 .panel {
+  margin-top: 24px;
   background: var(--card);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 22px;
   box-shadow: var(--shadow-xs);
-  scroll-margin-top: 88px;
 }
-
-.panel-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin-bottom: 16px;
-}
-
-.panel-title .bar {
-  width: 4px;
-  height: 18px;
-  border-radius: 2px;
-  background: var(--world);
-}
-
-.panel-title h2 {
-  font-size: 20px;
-  font-weight: 700;
-  color: var(--ink);
-}
-
-.panel-hint {
-  font-size: 12px;
-  color: var(--ink-mute);
-  margin-left: auto;
-  font-family: var(--font-mono);
-}
-
 
 /* ---------- 返回顶部 ---------- */
 .back-top {
@@ -357,7 +299,7 @@ onBeforeUnmount(() => {
     width: 56px;
     height: 56px;
   }
-  .hero-title-row h1 {
+  .hero-main h1 {
     font-size: 23px;
   }
   .panel {

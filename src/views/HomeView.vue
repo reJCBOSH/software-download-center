@@ -142,14 +142,14 @@ onMounted(() => {
       <div v-else-if="state.error" class="state-box">
         <strong>软件列表加载失败</strong>
         <span>请确认服务器上的 data/software.json 存在且格式正确（{{ state.error }}）。</span>
-        <button type="button" class="btn btn-navy btn-sm" @click="reload">重新加载</button>
+        <button type="button" class="btn btn-primary btn-sm" @click="reload">重新加载</button>
       </div>
 
       <!-- 空结果 -->
       <div v-else-if="filteredApps.length === 0" class="state-box">
         <strong>没有找到匹配的软件</strong>
         <span>换个关键词试试，或清除分类与搜索条件查看全部软件。</span>
-        <button type="button" class="btn btn-navy btn-sm" @click="clearFilters">查看全部软件</button>
+        <button type="button" class="btn btn-primary btn-sm" @click="clearFilters">查看全部软件</button>
       </div>
 
       <!-- 软件卡片网格 -->

@@ -45,17 +45,3 @@ export function kindBadge(d: DownloadItem): string {
   if (k === 'archive') return '压缩包'
   return '安装包'
 }
-
-/**
- * 展示下载项大小：JSON 中 sizeBytes 为字符串，直接按填写的文本展示（如 "128 MB"、"356 KB"）。
- * 兼容旧数据里的纯数字（按字节自动换算）。
- */
-export function formatSize(size?: string | number): string {
-  if (size === undefined || size === null) return ''
-  if (typeof size === 'string') return size.trim()
-  if (Number.isNaN(size)) return ''
-  if (size < 1024) return `${size} B`
-  if (size < 1024 * 1024) return `${(size / 1024).toFixed(size < 10240 ? 1 : 0)} KB`
-  if (size < 1024 * 1024 * 1024) return `${(size / 1024 / 1024).toFixed(1)} MB`
-  return `${(size / 1024 / 1024 / 1024).toFixed(2)} GB`
-}

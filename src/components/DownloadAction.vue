@@ -6,45 +6,22 @@ import {
   downloadButtonText,
   downloadHint,
   fileName,
-  formatSize,
   kindBadge,
 } from '../utils/format'
 
-const props = withDefaults(
-  defineProps<{
-    item: DownloadItem
-    /** compact 用于卡片；full 用于详情页下载面板 */
-    variant?: 'compact' | 'full'
-  }>(),
-  { variant: 'compact' },
-)
+const props = defineProps<{ item: DownloadItem }>()
 
 const href = computed(() => assetUrl(props.item.file))
 const name = computed(() => fileName(props.item.file))
 const buttonText = computed(() => downloadButtonText(props.item))
 const hint = computed(() => downloadHint(props.item))
 const badge = computed(() => kindBadge(props.item))
-const sizeText = computed(() => formatSize(props.item.sizeBytes))
+const sizeText = computed(() => props.item.sizeBytes?.trim() ?? '')
 const isArchiveLike = computed(() => badge.value !== '安装包')
 </script>
 
 <template>
-  <!-- 卡片内紧凑按钮 -->
-  <a
-    v-if="variant === 'compact'"
-    class="btn btn-primary btn-sm dl-compact"
-    :href="href"
-    :download="name"
-    :title="sizeText ? `${item.label}（${sizeText}）` : item.label"
-  >
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M12 3v11m0 0l-4.2-4.2M12 14l4.2-4.2M4.5 17.5v1.8c0 .7.5 1.2 1.2 1.2h12.6c.7 0 1.2-.5 1.2-1.2v-1.8" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" />
-    </svg>
-    {{ buttonText }}
-  </a>
-
-  <!-- 详情页下载区（嵌入顶部栏） -->
-  <div v-else class="dl-full" :class="{ 'is-archive': isArchiveLike }">
+  <div class="dl-full">
     <div class="dl-head">
       <div class="dl-title">
         <span class="dl-kicker">下载</span>
@@ -75,11 +52,6 @@ const isArchiveLike = computed(() => badge.value !== '安装包')
 </template>
 
 <style scoped>
-.dl-compact {
-  flex: 1;
-  min-width: 0;
-}
-
 .dl-full {
   position: relative;
   z-index: 1;
@@ -87,15 +59,8 @@ const isArchiveLike = computed(() => badge.value !== '安装包')
   align-items: center;
   gap: 28px;
   margin-top: 22px;
-  padding: 21px 0 0;
-  background: transparent;
-  border: 0;
+  padding-top: 21px;
   border-top: 1px solid rgba(239, 244, 249, 0.18);
-  border-radius: 0;
-}
-
-.dl-full + .dl-full {
-  margin-top: 12px;
 }
 
 .dl-head {
@@ -103,7 +68,6 @@ const isArchiveLike = computed(() => badge.value !== '安装包')
   min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 0;
 }
 
 .dl-title {
@@ -171,7 +135,6 @@ const isArchiveLike = computed(() => badge.value !== '安装包')
 
 .dl-btn {
   flex: none;
-  width: auto;
   min-width: 188px;
   height: 50px;
   padding: 0 26px;
